@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INPUT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>JavaScript Input Methods Demo</h1>
+    
+    <div class="section">
+        <h2>Method 1: Window Prompt</h2>
+        <p>The <code>window.prompt()</code> method displays a dialog box that prompts the user for input. 
+        When this page loads, you'll see a popup asking for your username. This is the "easy way" but 
+        not very professional for modern web apps.</p>
+        <p><strong>Status:</strong> A prompt will appear when the page loads.</p>
+    </div>
+    
+    <div class="section">
+        <h2>Method 2: HTML Form Input</h2>
+        <p>The professional way uses HTML form elements like text boxes and buttons. This gives you more 
+        control over styling, validation, and user experience. Enter your name below and click Submit.</p>
+        
+        <div class="form-container">
+            <label for="mytext">Enter username:</label>
+            <input type="text" id="mytext" placeholder="Type your name here...">
+            <button id="mysubmit">Submit</button>
+        </div>
+        
+        <p class="note"><strong>Note:</strong> Check the browser console (F12) to see the logged values!</p>
+    </div>
+   <script src="Input.js"></script>
+</body>
+</html>

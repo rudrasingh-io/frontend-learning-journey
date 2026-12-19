@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+Pro+/weather-config.js
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Stray lockfile without a root package.json
+/package-lock.json

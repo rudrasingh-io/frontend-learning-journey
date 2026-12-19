@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game - Console Edition 🎮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-description {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(120deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .console-notice {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            border-left: 5px solid #00ff00;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0, 255, 0, 0.2); }
+            50% { box-shadow: 0 10px 40px rgba(0, 255, 0, 0.4); }
+        }
+
+        .console-notice strong {
+            color: #ffff00;
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .instructions h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .instructions h2::before {
+            content: "📋 ";
+            margin-right: 10px;
+        }
+
+        .instructions ol {
+            color: #555;
+            font-size: 1.05rem;
+            padding-left: 25px;
+            line-height: 2;
+        }
+
+        .instructions ol li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+            margin-left: 20px;
+        }
+
+        .instructions ol li strong {
+            color: #667eea;
+        }
+
+        .game-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ff9800;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card h3 {
+            color: #e65100;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            color: #856404;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .start-button {
+            margin-top: 30px;
+        }
+
+        .start-button button {
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-button button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .start-button button:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .game-description {
+                font-size: 1.1rem;
+            }
+
+            .console-notice {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .instructions ol {
+                font-size: 1rem;
+            }
+
+            .game-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Number Guessing Game</h1>
+        
+        <div class="game-description">
+            <strong>🎲 Challenge yourself to guess a number between 1 and 100!</strong>
+            <p>This is a console-based interactive game that uses JavaScript prompts.</p>
+        </div>
+
+        <div class="console-notice">
+            <strong>⚡ OPEN YOUR BROWSER CONSOLE!</strong>
+            <p>Press F12 (Windows/Linux) or Cmd+Option+J (Mac)</p>
+            <p>Then refresh the page to start playing!</p>
+        </div>
+
+        <div class="instructions">
+            <h2>How to Play</h2>
+            <ol>
+                <li><strong>Open Console:</strong> Press F12 and go to Console tab</li>
+                <li><strong>Refresh Page:</strong> The game will start automatically</li>
+                <li><strong>Enter Guess:</strong> Type your guess in the popup prompt</li>
+                <li><strong>Follow Hints:</strong> The console will tell you if you're too high or too low</li>
+                <li><strong>Win:</strong> Guess the correct number within 10 attempts!</li>
+            </ol>
+        </div>
+
+        <div class="game-features">
+            <div class="feature-card">
+                <h3>🎯 Range: 1-100</h3>
+                <p>Random number generated between 1 and 100</p>
+            </div>
+            <div class="feature-card">
+                <h3>⏱️ 10 Attempts</h3>
+                <p>You have 10 tries to guess correctly</p>
+            </div>
+            <div class="feature-card">
+                <h3>💡 Smart Hints</h3>
+                <p>Get "too high" or "too low" feedback</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Attempt Tracking</h3>
+                <p>See your progress with each guess</p>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <strong>💡 Pro Tip:</strong>
+            <p>Use binary search strategy! Start with 50, then adjust by half each time. This guarantees you'll find any number within 7 attempts!</p>
+        </div>
+
+        <div class="start-button">
+            <button onclick="location.reload()">🔄 Restart Game</button>
+            <!-- location.reload() is used to refresh the page -->
+        </div>
+    </div>
+    
+    <!-- Link JavaScript file -->
+    <script src="numguess.js"></script>
+</body>
+</html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Callbacks Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: slideUp 0.6s ease;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .definition-box h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .definition-box p {
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .info-box strong {
+            color: #2196F3;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .tip-box strong {
+            color: #8bc34a;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .warning-box strong {
+            color: #ff9800;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .code-block code {
+            font-size: 0.95em;
+        }
+
+        .keyword {
+            color: #ff79c6;
+        }
+
+        .string {
+            color: #f1fa8c;
+        }
+
+        .function {
+            color: #50fa7b;
+        }
+
+        .comment {
+            color: #6272a4;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 10px 10px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .demo-button:active {
+            transform: translateY(-1px);
+        }
+
+        .output-box {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            min-height: 60px;
+            color: #333;
+        }
+
+        .output-box.active {
+            background: #e8f5e9;
+            border-color: #8bc34a;
+        }
+
+        .method-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .method-card h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+            line-height: 2;
+        }
+
+        ul li {
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .badge-forEach {
+            background: #e3f2fd;
+            color: #2196F3;
+        }
+
+        .badge-map {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+
+        .badge-filter {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .badge-reduce {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 JavaScript Callbacks Guide</h1>
+            <p>Master callback functions and array methods with interactive examples</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction Section -->
+            <div class="section">
+                <h2>📚 What is a Callback?</h2>
+                <div class="definition-box">
+                    <h4>Definition</h4>
+                    <p>A <strong>callback</strong> is a function that is passed as an argument to another function.</p>
+                    <p>It's used to handle asynchronous operations like:</p>
+                    <ul>
+                        <li>Reading a file</li>
+                        <li>Network requests</li>
+                        <li>Interacting with databases</li>
+                        <li>Timers and delays</li>
+                    </ul>
+                    <p><em>"Hey, when you're done, call this next."</em></p>
+                </div>
+
+                <h3>Basic Callback Example</h3>
+                <button class="demo-button" onclick="demoBasicCallback()">Run Basic Callback</button>
+                <div id="output-basic" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="keyword">function</span> <span class="function">greetUser</span>(name, callback) {
+    console.log(`Hello, ${name}!`);
+    <span class="function">callback</span>();
+}
+
+<span class="keyword">function</span> <span class="function">goodbye</span>() {
+    console.log(<span class="string">"Goodbye!"</span>);
+}
+
+<span class="comment">// Pass goodbye as callback</span>
+<span class="function">greetUser</span>(<span class="string">"Rudra"</span>, goodbye);</code></div>
+
+                <div class="info-box">
+                    <strong>💡 Key Point</strong>
+                    <p>When passing a function as a callback, <strong>don't add ()</strong> after the function name!</p>
+                    <p>❌ Wrong: <code>greetUser("Rudra", goodbye())</code> - calls immediately</p>
+                    <p>✅ Correct: <code>greetUser("Rudra", goodbye)</code> - passes function reference</p>
+                </div>
+
+                <h3>Asynchronous Callback</h3>
+                <button class="demo-button" onclick="demoAsyncCallback()">Run Async Demo</button>
+                <div id="output-async" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="comment">// Executes after 2 seconds</span>
+<span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+    console.log(<span class="string">"This is an asynchronous message."</span>);
+}, 2000);</code></div>
+            </div>
+
+            <!-- forEach Section -->
+            <div class="section">
+                <h2>1️⃣ forEach() Method</h2>
+                <span class="badge badge-forEach">Array Method</span>
+                <span class="badge badge-forEach">No Return Value</span>
+
+                <div class="method-card">
+                    <h3>About forEach()</h3>
+                    <p><strong>Purpose:</strong> Iterates over array elements and applies a callback function to each element.</p>
+                    <p><strong>Syntax:</strong> <code>array.forEach(callback)</code></p>
+                    <p><strong>Callback Parameters:</strong> <code>(element, index, array)</code></p>
+                    <p><strong>Returns:</strong> Nothing (undefined) - modifies in place or performs actions</p>
+                </div>
+
+                <h3>Display Elements</h3>
+                <button class="demo-button" onclick="demoForEachDisplay()">Run forEach Display</button>
+                <div id="output-forEach-display" class="output-box">Click the button to see output...</div>
+
+                <h3>Transform Array (Uppercase Example)</h3>
+                <button class="demo-button" onclick="demoForEachTransform()">Run Transform Demo</button>
+                <div id="output-forEach-transform" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="keyword">let</span> fruits = [<span class="string">"aPPle"</span>, <span class="string">"baNana"</span>, <span class="string">"chErry"</span>];
+
+fruits.<span class="function">forEach</span>(<span class="keyword">function</span>(element, index, array) {
+    array[index] = element.<span class="function">toUpperCase</span>();
+});
+
+console.log(fruits); <span class="comment">// ["APPLE", "BANANA", "CHERRY"]</span></code></div>
+
+                <div class="tip-box">
+                    <strong>✨ Use Case</strong>
+                    <p>Use forEach() when you want to perform an action on each element without creating a new array.</p>
+                </div>
+            </div>
+
+            <!-- map Section -->
+            <div class="section">
+                <h2>2️⃣ map() Method</h2>
+                <span class="badge badge-map">Array Method</span>
+                <span class="badge badge-map">Returns New Array</span>
+
+                <div class="method-card">
+                    <h3>About map()</h3>
+                    <p><strong>Purpose:</strong> Creates a NEW array with the results of calling a callback on every element.</p>
+                    <p><strong>Syntax:</strong> <code>array.map(callback)</code></p>
+                    <p><strong>Callback Parameters:</strong> <code>(element, index, array)</code></p>
+                    <p><strong>Returns:</strong> A NEW array with transformed elements</p>
+                </div>
+
+                <h3>Square Numbers</h3>
+                <button class="demo-button" onclick="demoMapSquare()">Run Square Demo</button>
+                <div id="output-map-square" class="output-box">Click the button to see output...</div>
+
+                <h3>Capitalize Names</h3>
+                <button class="demo-button" onclick="demoMapCapitalize()">Run Capitalize Demo</button>
+                <div id="output-map-capitalize" class="output-box">Click the button to see output...</div>
+
+                <h3>Apply Discount</h3>
+                <button class="demo-button" onclick="demoMapDiscount()">Run Discount Demo</button>
+                <div id="output-map-discount" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="keyword">let</span> nums = [1, 2, 3, 4, 5];
+
+<span class="keyword">let</span> squares = nums.<span class="function">map</span>(<span class="keyword">function</span>(element) {
+    <span class="keyword">return</span> element * element;
+});
+
+console.log(<span class="string">"Original:"</span>, nums);     <span class="comment">// [1, 2, 3, 4, 5]</span>
+console.log(<span class="string">"Squares:"</span>, squares);  <span class="comment">// [1, 4, 9, 16, 25]</span></code></div>
+
+                <div class="tip-box">
+                    <strong>✨ Use Case</strong>
+                    <p>Use map() when you want to transform each element and get a new array with the results.</p>
+                    <p><strong>Important:</strong> Original array remains unchanged!</p>
+                </div>
+            </div>
+
+            <!-- filter Section -->
+            <div class="section">
+                <h2>3️⃣ filter() Method</h2>
+                <span class="badge badge-filter">Array Method</span>
+                <span class="badge badge-filter">Returns New Array</span>
+
+                <div class="method-card">
+                    <h3>About filter()</h3>
+                    <p><strong>Purpose:</strong> Creates a NEW array with elements that pass a test (return true).</p>
+                    <p><strong>Syntax:</strong> <code>array.filter(callback)</code></p>
+                    <p><strong>Callback Parameters:</strong> <code>(element, index, array)</code></p>
+                    <p><strong>Returns:</strong> A NEW array with only elements that returned true</p>
+                </div>
+
+                <h3>Filter Even Numbers</h3>
+                <button class="demo-button" onclick="demoFilterEven()">Run Even Filter</button>
+                <div id="output-filter-even" class="output-box">Click the button to see output...</div>
+
+                <h3>Filter Adults (18+)</h3>
+                <button class="demo-button" onclick="demoFilterAdults()">Run Adults Filter</button>
+                <div id="output-filter-adults" class="output-box">Click the button to see output...</div>
+
+                <h3>Filter Long Words</h3>
+                <button class="demo-button" onclick="demoFilterWords()">Run Words Filter</button>
+                <div id="output-filter-words" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="keyword">let</span> ages = [12, 17, 22, 27, 34, 45, 52, 61];
+
+<span class="keyword">let</span> adults = ages.<span class="function">filter</span>(<span class="keyword">function</span>(age) {
+    <span class="keyword">return</span> age >= 18;
+});
+
+console.log(<span class="string">"Original:"</span>, ages);    <span class="comment">// [12, 17, 22, 27, 34, 45, 52, 61]</span>
+console.log(<span class="string">"Adults:"</span>, adults);    <span class="comment">// [22, 27, 34, 45, 52, 61]</span></code></div>
+
+                <div class="tip-box">
+                    <strong>✨ Use Case</strong>
+                    <p>Use filter() when you want to select specific elements based on a condition.</p>
+                    <p>The callback must return <code>true</code> (keep element) or <code>false</code> (remove element).</p>
+                </div>
+            </div>
+
+            <!-- reduce Section -->
+            <div class="section">
+                <h2>4️⃣ reduce() Method</h2>
+                <span class="badge badge-reduce">Array Method</span>
+                <span class="badge badge-reduce">Returns Single Value</span>
+
+                <div class="method-card">
+                    <h3>About reduce()</h3>
+                    <p><strong>Purpose:</strong> Reduces an array to a single value by executing a callback on each element.</p>
+                    <p><strong>Syntax:</strong> <code>array.reduce(callback, initialValue)</code></p>
+                    <p><strong>Callback Parameters:</strong> <code>(accumulator, currentValue, index, array)</code></p>
+                    <p><strong>Returns:</strong> A single accumulated value</p>
+                </div>
+
+                <h3>Sum All Numbers</h3>
+                <button class="demo-button" onclick="demoReduceSum()">Run Sum Demo</button>
+                <div id="output-reduce-sum" class="output-box">Click the button to see output...</div>
+
+                <h3>Concatenate Strings</h3>
+                <button class="demo-button" onclick="demoReduceConcat()">Run Concat Demo</button>
+                <div id="output-reduce-concat" class="output-box">Click the button to see output...</div>
+
+                <h3>Find Maximum</h3>
+                <button class="demo-button" onclick="demoReduceMax()">Run Max Demo</button>
+                <div id="output-reduce-max" class="output-box">Click the button to see output...</div>
+
+                <div class="code-block"><code><span class="keyword">let</span> numbers = [1, 2, 3, 4, 5];
+
+<span class="keyword">let</span> sum = numbers.<span class="function">reduce</span>(<span class="keyword">function</span>(accumulator, currentValue) {
+    <span class="keyword">return</span> accumulator + currentValue;
+}, 0); <span class="comment">// initialValue = 0</span>
+
+console.log(<span class="string">"Sum:"</span>, sum); <span class="comment">// 15</span></code></div>
+
+                <div class="info-box">
+                    <strong>How reduce() Works</strong>
+                    <p>1. <strong>Accumulator</strong>: Stores the accumulated result from previous iterations</p>
+                    <p>2. <strong>Current Value</strong>: The current element being processed</p>
+                    <p>3. <strong>Initial Value</strong>: Starting value for the accumulator (optional but recommended)</p>
+                </div>
+
+                <div class="tip-box">
+                    <strong>✨ Use Case</strong>
+                    <p>Use reduce() when you want to calculate a single value from all array elements.</p>
+                    <p>Common uses: sum, average, max/min, concatenation, grouping objects.</p>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="section">
+                <h2>📊 Method Comparison</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Purpose</th>
+                            <th>Returns</th>
+                            <th>Modifies Original?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>forEach()</strong></td>
+                            <td>Perform action on each element</td>
+                            <td>undefined</td>
+                            <td>Can modify (not recommended)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>map()</strong></td>
+                            <td>Transform each element</td>
+                            <td>New array</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>filter()</strong></td>
+                            <td>Select elements by condition</td>
+                            <td>New array (subset)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>reduce()</strong></td>
+                            <td>Combine to single value</td>
+                            <td>Single value</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="section">
+                <h2>✅ Best Practices</h2>
+                
+                <div class="tip-box">
+                    <strong>When to Use Each Method</strong>
+                    <p>🔹 <strong>forEach()</strong> - When you need to perform side effects (logging, DOM updates)</p>
+                    <p>🔹 <strong>map()</strong> - When you need to transform data</p>
+                    <p>🔹 <strong>filter()</strong> - When you need to select specific items</p>
+                    <p>🔹 <strong>reduce()</strong> - When you need to calculate a single result</p>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Common Mistakes</strong>
+                    <p>❌ Calling callback immediately: <code>func(callback())</code></p>
+                    <p>✅ Passing callback reference: <code>func(callback)</code></p>
+                    <br>
+                    <p>❌ Forgetting to return in map/filter/reduce</p>
+                    <p>✅ Always return the transformed/filtered value</p>
+                    <br>
+                    <p>❌ Using forEach() when you need a new array</p>
+                    <p>✅ Use map() or filter() instead</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Pro Tips</strong>
+                    <p>✨ Chain methods for powerful data transformations</p>
+                    <p>✨ Use arrow functions for cleaner syntax</p>
+                    <p>✨ Prefer immutability - don't modify original arrays</p>
+                    <p>✨ Always provide initialValue in reduce()</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🚀 Master JavaScript Callbacks | Interactive Learning Guide</p>
+            <p>Open browser console (F12) to see additional output</p>
+        </footer>
+    </div>
+
+    <script src="callbackeg.js"></script>
+    <script>
+        // Demo Functions for Interactive Examples
+
+        function demoBasicCallback() {
+            const output = document.getElementById('output-basic');
+            output.classList.add('active');
+            
+            let result = '';
+            function greetUser(name, callback) {
+                result += `Hello, ${name}!\n`;
+                callback();
+            }
+            
+            function goodbye() {
+                result += 'Goodbye!';
+            }
+            
+            greetUser("Rudra", goodbye);
+            output.textContent = result;
+        }
+
+        function demoAsyncCallback() {
+            const output = document.getElementById('output-async');
+            output.textContent = 'Waiting for 2 seconds...\n';
+            output.classList.add('active');
+            
+            setTimeout(function() {
+                output.textContent += 'This is an asynchronous message.\n';
+                output.textContent += '✅ Callback executed after 2 seconds!';
+            }, 2000);
+        }
+
+        function demoForEachDisplay() {
+            const output = document.getElementById('output-forEach-display');
+            output.classList.add('active');
+            
+            let numbers = [1, 2, 3, 4, 5];
+            let result = 'Original array: [' + numbers.join(', ') + ']\n\n';
+            result += 'Using forEach():\n';
+            
+            numbers.forEach(function(element, index) {
+                result += `  [${index}]: ${element}\n`;
+            });
+            
+            output.textContent = result;
+        }
+
+        function demoForEachTransform() {
+            const output = document.getElementById('output-forEach-transform');
+            output.classList.add('active');
+            
+            let fruits = ["aPPle", "baNana", "chErry"];
+            let result = 'Original: [' + fruits.join(', ') + ']\n\n';
+            
+            result += 'Applying toUpperCase()...\n\n';
+            fruits.forEach(function(element, index, array) {
+                array[index] = element.toUpperCase();
+            });
+            
+            result += 'Result: [' + fruits.join(', ') + ']';
+            output.textContent = result;
+        }
+
+        function demoMapSquare() {
+            const output = document.getElementById('output-map-square');
+            output.classList.add('active');
+            
+            let nums = [1, 2, 3, 4, 5];
+            let squares = nums.map(function(element) {
+                return element * element;
+            });
+            
+            let result = 'Original array: [' + nums.join(', ') + ']\n\n';
+            result += 'After map(square):\n';
+            result += 'Squares: [' + squares.join(', ') + ']\n\n';
+            result += '✓ Original array unchanged!';
+            
+            output.textContent = result;
+        }
+
+        function demoMapCapitalize() {
+            const output = document.getElementById('output-map-capitalize');
+            output.classList.add('active');
+            
+            let names = ["alIce", "BOb", "cHarLie"];
+            let capitalized = names.map(function(element) {
+                return element.charAt(0).toUpperCase() + element.slice(1).toLowerCase();
+            });
+            
+            let result = 'Original: [' + names.join(', ') + ']\n\n';
+            result += 'Capitalized: [' + capitalized.join(', ') + ']';
+            
+            output.textContent = result;
+        }
+
+        function demoMapDiscount() {
+            const output = document.getElementById('output-map-discount');
+            output.classList.add('active');
+            
+            let prices = [100, 200, 300, 400, 500];
+            let discounted = prices.map(function(price) {
+                return price * 0.9;
+            });
+            
+            let result = 'Original prices: $' + prices.join(', $') + '\n\n';
+            result += 'After 10% discount:\n';
+            result += 'Discounted: $' + discounted.join(', $');
+            
+            output.textContent = result;
+        }
+
+        function demoFilterEven() {
+            const output = document.getElementById('output-filter-even');
+            output.classList.add('active');
+            
+            let numbers = [10, 15, 20, 25, 30, 35, 40];
+            let even = numbers.filter(function(num) {
+                return num % 2 === 0;
+            });
+            
+            let result = 'Original: [' + numbers.join(', ') + ']\n\n';
+            result += 'Even numbers: [' + even.join(', ') + ']\n\n';
+            result += '✓ Filtered ' + even.length + ' out of ' + numbers.length + ' elements';
+            
+            output.textContent = result;
+        }
+
+        function demoFilterAdults() {
+            const output = document.getElementById('output-filter-adults');
+            output.classList.add('active');
+            
+            let ages = [12, 17, 22, 27, 34, 45, 52, 61];
+            let adults = ages.filter(function(age) {
+                return age >= 18;
+            });
+            
+            let result = 'All ages: [' + ages.join(', ') + ']\n\n';
+            result += 'Adults (18+): [' + adults.join(', ') + ']\n\n';
+            result += '✓ Found ' + adults.length + ' adults';
+            
+            output.textContent = result;
+        }
+
+        function demoFilterWords() {
+            const output = document.getElementById('output-filter-words');
+            output.classList.add('active');
+            
+            let words = ["apple", "banana", "cherry", "date", "fig", "grape"];
+            let longWords = words.filter(function(word) {
+                return word.length > 4;
+            });
+            
+            let result = 'All words: [' + words.join(', ') + ']\n\n';
+            result += 'Long words (> 4 letters): [' + longWords.join(', ') + ']';
+            
+            output.textContent = result;
+        }
+
+        function demoReduceSum() {
+            const output = document.getElementById('output-reduce-sum');
+            output.classList.add('active');
+            
+            let prices = [100, 200, 300, 400, 500];
+            let total = prices.reduce(function(accumulator, element) {
+                return accumulator + element;
+            }, 0);
+            
+            let result = 'Prices: $' + prices.join(', $') + '\n\n';
+            result += 'Total: $' + total;
+            
+            output.textContent = result;
+        }
+
+        function demoReduceConcat() {
+            const output = document.getElementById('output-reduce-concat');
+            output.classList.add('active');
+            
+            let words = ["Hello", "world", "this", "is", "JavaScript"];
+            let sentence = words.reduce(function(accumulator, word) {
+                return accumulator + " " + word;
+            }, "");
+            
+            let result = 'Words array:\n[' + words.join(', ') + ']\n\n';
+            result += 'Concatenated sentence:\n"' + sentence.trim() + '"';
+            
+            output.textContent = result;
+        }
+
+        function demoReduceMax() {
+            const output = document.getElementById('output-reduce-max');
+            output.classList.add('active');
+            
+            let grades = [75, 50, 90, 80, 65, 95];
+            let maximum = grades.reduce(function(acc, el) {
+                return Math.max(acc, el);
+            });
+            let minimum = grades.reduce(function(acc, el) {
+                return Math.min(acc, el);
+            });
+            
+            let result = 'Grades: [' + grades.join(', ') + ']\n\n';
+            result += 'Maximum: ' + maximum + '\n';
+            result += 'Minimum: ' + minimum;
+            
+            output.textContent = result;
+        }
+    </script>
+</body>
+</html>

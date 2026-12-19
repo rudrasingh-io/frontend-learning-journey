@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse & Keyboard Events - Interactive Demo</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            line-height: 2;
+            color: #555;
+        }
+
+        .info-box code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #d63384;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Interactive Box */
+        #myBox {
+            background: white;
+            width: 300px;
+            height: 200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            user-select: none;
+        }
+
+        #myBox:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Button Styling */
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Input Styling */
+        #myInput {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        #myInput:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Event Display Panel */
+        .event-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .event-panel h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        #eventLog {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Link Styling */
+        #myLink {
+            color: white;
+            font-size: 1.2em;
+            text-decoration: underline;
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        #myLink:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        /* Grid Layout */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .demo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .demo-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Mouse Coordinates Display */
+        #coordinates {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            #myBox {
+                width: 250px;
+                height: 150px;
+                font-size: 1.2em;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Event Type Badges */
+        .event-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .event-badge.click {
+            background: #28a745;
+            color: white;
+        }
+
+        .event-badge.hover {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .event-badge.keyboard {
+            background: #ffc107;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ Mouse Events - Interactive Demo</h1>
+
+        <!-- Event Information -->
+        <div class="info-box">
+            <h3>📚 About Mouse Event Listeners</h3>
+            <ul>
+                <li><strong>Event Listener:</strong> A function that waits for a specific event to occur on an element</li>
+                <li><strong>Syntax:</strong> <code>element.addEventListener(event, callback)</code></li>
+                <li><strong>Mouse Events:</strong> <code>click</code>, <code>dblclick</code>, <code>contextmenu</code>, <code>mouseenter</code>, <code>mouseleave</code>, <code>mouseover</code>, <code>mouseout</code>, <code>mousemove</code></li>
+                <li><strong>Event Object:</strong> Contains information about the event (target, type, coordinates, buttons pressed)</li>
+                <li><strong>Mouse Buttons:</strong> 0 = Left, 1 = Middle (wheel), 2 = Right</li>
+            </ul>
+        </div>
+
+        <!-- Mouse Coordinates Display -->
+        <div id="coordinates">
+            <div><strong>Mouse Position:</strong></div>
+            <div>X: <span id="mouseX">0</span></div>
+            <div>Y: <span id="mouseY">0</span></div>
+        </div>
+
+        <!-- Interactive Box Demo -->
+        <h2>🎯 Interactive Box Demo</h2>
+        <div class="info-box">
+            <p style="text-align: center; color: #666; margin: 0;">
+                <strong>Try these actions:</strong> Click the box | Hover over it | Move mouse out
+            </p>
+        </div>
+        <div id="myBox">Click Me! 👆</div>
+
+        <!-- Button Demo -->
+        <h2>🔘 Button Mouse Events Demo</h2>
+        <div style="text-align: center;">
+            <button id="myButton">Click Me! ✔️</button>
+        </div>
+
+        <!-- Mouse Event Log -->
+        <h2>📊 Mouse Event Log</h2>
+        <div class="event-panel">
+            <h3>Mouse events will be logged here:</h3>
+            <div id="eventLog" style="margin-top: 15px; background: #f8f9fa; padding: 15px; border-radius: 5px; max-height: 300px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9em;">
+                <strong>Event Log:</strong> (Interact with elements to see events)
+            </div>
+        </div>
+
+        <!-- Demo Grid -->
+        <div class="demo-grid">
+            <!-- Click Events -->
+            <div class="demo-box">
+                <h4>Click Events <span class="event-badge click">CLICK</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>click</code> - Single left click</li>
+                    <li><code>dblclick</code> - Double click</li>
+                    <li><code>contextmenu</code> - Right click</li>
+                    <li><code>mousedown</code> - Mouse button pressed</li>
+                    <li><code>mouseup</code> - Mouse button released</li>
+                </ul>
+            </div>
+
+            <!-- Hover Events -->
+            <div class="demo-box">
+                <h4>Hover Events <span class="event-badge hover">HOVER</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>mouseenter</code> - Mouse enters (no bubble)</li>
+                    <li><code>mouseleave</code> - Mouse leaves (no bubble)</li>
+                    <li><code>mouseover</code> - Mouse over (bubbles)</li>
+                    <li><code>mouseout</code> - Mouse out (bubbles)</li>
+                </ul>
+            </div>
+
+            <!-- Movement Events -->
+            <div class="demo-box">
+                <h4>Movement Events <span class="event-badge hover">MOVE</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>mousemove</code> - Mouse moves over element</li>
+                    <li><code>wheel</code> - Mouse wheel scrolled</li>
+                    <li><strong>Tracking:</strong> clientX, clientY</li>
+                    <li><strong>Tracking:</strong> pageX, pageY</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Event Object Properties -->
+        <div class="info-box">
+            <h3>🔍 Mouse Event Object Properties</h3>
+            <div class="demo-grid">
+                <div>
+                    <h4 style="color: #667eea;">Position Properties:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>event.clientX</code> - X coordinate (viewport)</li>
+                        <li><code>event.clientY</code> - Y coordinate (viewport)</li>
+                        <li><code>event.pageX</code> - X coordinate (document)</li>
+                        <li><code>event.pageY</code> - Y coordinate (document)</li>
+                        <li><code>event.screenX</code> - X coordinate (screen)</li>
+                        <li><code>event.screenY</code> - Y coordinate (screen)</li>
+                        <li><code>event.offsetX</code> - X relative to target</li>
+                        <li><code>event.offsetY</code> - Y relative to target</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">Button & Modifier Properties:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>event.button</code> - Which button: 0/1/2</li>
+                        <li><code>event.buttons</code> - Bitmask of buttons</li>
+                        <li><code>event.altKey</code> - Alt key pressed?</li>
+                        <li><code>event.ctrlKey</code> - Ctrl key pressed?</li>
+                        <li><code>event.shiftKey</code> - Shift key pressed?</li>
+                        <li><code>event.metaKey</code> - Meta/Win key pressed?</li>
+                        <li><code>event.type</code> - Event type name</li>
+                        <li><code>event.target</code> - Element clicked</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Properties -->
+        <div class="info-box">
+            <h3>⚙️ Common Mouse Event Properties & Methods</h3>
+            <ul>
+                <li><code>event.type</code> - Type of event (e.g., "click", "dblclick", "mouseover")</li>
+                <li><code>event.target</code> - Element that triggered the event (what you clicked)</li>
+                <li><code>event.currentTarget</code> - Element the listener is attached to</li>
+                <li><code>event.timeStamp</code> - Time when the event occurred</li>
+                <li><code>event.bubbles</code> - Does this event bubble up the DOM?</li>
+                <li><code>event.preventDefault()</code> - Prevent default browser behavior (e.g., link navigation, context menu)</li>
+                <li><code>event.stopPropagation()</code> - Stop event from bubbling to parent elements</li>
+            </ul>
+        </div>
+
+        <!-- Link Demo -->
+        <h2>🔗 Prevent Default Demo</h2>
+        <div class="info-box" style="text-align: center;">
+            <p style="color: #666; margin-bottom: 10px;">This link has preventDefault() - it won't navigate</p>
+            <a href="https://www.google.com" id="myLink" target="_blank">
+                Click this link (default prevented) 🚫
+            </a>
+        </div>
+
+        <!-- Mouse Button Values -->
+        <div class="info-box">
+            <h3>🖱️ Mouse Button Values</h3>
+            <div class="demo-grid">
+                <div>
+                    <h4 style="color: #667eea;">event.button Values:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><strong>0</strong> - Left mouse button</li>
+                        <li><strong>1</strong> - Middle button (wheel)</li>
+                        <li><strong>2</strong> - Right mouse button</li>
+                        <li><strong>3</strong> - Browser back button</li>
+                        <li><strong>4</strong> - Browser forward button</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">Usage Example:</h4>
+                    <pre style="background: #f8f9fa; padding: 10px; border-radius: 5px; font-size: 0.9em;"><code>element.addEventListener('mousedown', (e) => {
+    if (e.button === 0) {
+        console.log('Left click');
+    } else if (e.button === 2) {
+        console.log('Right click');
+    }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Example -->
+        <div class="info-box">
+            <h3>💻 Mouse Event Code Examples</h3>
+            <pre style="background: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto; line-height: 1.6;"><code>// Basic Click Listener
+element.addEventListener('click', function(event) {
+    console.log('Clicked at:', event.clientX, event.clientY);
+    console.log('Target:', event.target);
+});
+
+// Double Click
+element.addEventListener('dblclick', (event) => {
+    console.log('Double clicked!');
+});
+
+// Hover Effect
+element.addEventListener('mouseenter', (event) => {
+    event.target.style.backgroundColor = 'lightblue';
+});
+
+element.addEventListener('mouseleave', (event) => {
+    event.target.style.backgroundColor = 'white';
+});
+
+// Track Mouse Movement
+element.addEventListener('mousemove', (event) => {
+    console.log(`X: ${event.clientX}, Y: ${event.clientY}`);
+});
+
+// Right Click with Prevention
+element.addEventListener('contextmenu', (event) => {
+    event.preventDefault(); // Prevent default menu
+    console.log('Custom right-click action');
+});
+
+// Remove Event Listener (must use named function)
+function handleClick(event) {
+    console.log('Clicked!');
+}
+element.addEventListener('click', handleClick);
+element.removeEventListener('click', handleClick);</code></pre>
+        </div>
+    </div>
+
+    <script src="MouseEvent.js"></script>
+</body>
+</html>

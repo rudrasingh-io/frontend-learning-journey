@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Getters & Setters Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section > p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.9em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .definition-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .error-box {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 2;
+            letter-spacing: 0.3px;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: 500;
+        }
+
+        .string {
+            color: #ce9178;
+            font-weight: 400;
+        }
+
+        .function {
+            color: #dcdcaa;
+            font-weight: 500;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .number {
+            color: #b5cea8;
+            font-weight: 500;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+        }
+
+        .output-box {
+            background: #f5f5f5;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 50px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+            border: 2px solid #667eea;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .comparison-card .code-block {
+            margin-top: 10px;
+        }
+
+        .comparison-card .code-block code {
+            font-size: 1em;
+            line-height: 1.9;
+        }
+
+        .visual-diagram {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-box {
+            display: inline-block;
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .diagram-box.getter {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .diagram-box.setter {
+            border-color: #ff9800;
+            background: #fff3e0;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .step-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            color: #e83e8c;
+            font-weight: 500;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 JavaScript Getters & Setters</h1>
+            <p>Control Access to Object Properties with Validation</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction -->
+            <section class="section">
+                <h2>📚 What are Getters & Setters?</h2>
+                <div class="definition-box">
+                    <h3>Definition</h3>
+                    <p><strong>Getter:</strong> A special method that makes a property <strong>readable</strong></p>
+                    <p><strong>Setter:</strong> A special method that makes a property <strong>writable</strong></p>
+                    <p style="margin-top: 15px;"><strong>Purpose:</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li>Create computed properties (calculated from other properties)</li>
+                        <li>Add validation logic when reading/writing properties</li>
+                        <li>Control access to private properties</li>
+                        <li>Add side effects when properties change</li>
+                    </ul>
+                </div>
+
+                <div class="visual-diagram">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Getter & Setter Flow</h3>
+                    <div class="diagram-box getter">
+                        <strong>GET (Read)</strong><br>
+                        <small>obj.property</small><br>
+                        <small>↓</small><br>
+                        <small>getter method</small>
+                    </div>
+                    <div class="diagram-box setter">
+                        <strong>SET (Write)</strong><br>
+                        <small>obj.property = value</small><br>
+                        <small>↓</small><br>
+                        <small>setter method</small>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Key Concepts:</strong>
+                    <ul>
+                        <li>Access like properties, but execute like methods</li>
+                        <li>Use <code>_propertyName</code> convention for internal storage</li>
+                        <li>Getters return values, setters receive values</li>
+                        <li>Enables encapsulation and data validation</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Problem Without Getters/Setters -->
+            <section class="section">
+                <h2>❌ Problem: Without Validation</h2>
+                <p>Without getters and setters, any value can be assigned to properties:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Rectangle</span> {
+    <span class="function">constructor</span>(height, width) {
+        <span class="keyword">this</span>.height = height;
+        <span class="keyword">this</span>.width = width;
+    }
+}
+
+<span class="keyword">const</span> rect1 = <span class="keyword">new</span> Rectangle(
+    <span class="number">10</span>, 
+    <span class="number">20</span>
+);
+
+<span class="keyword">console</span>.log(rect1.height);
+<span class="comment">// 10 ✓</span>
+
+<span class="keyword">console</span>.log(rect1.width);
+<span class="comment">// 20 ✓</span>
+
+<span class="comment">// ❌ Problem: No validation!</span>
+<span class="keyword">const</span> rect2 = <span class="keyword">new</span> Rectangle(
+    <span class="number">-1000000</span>, 
+    <span class="string">"pizza"</span>
+);
+
+<span class="keyword">console</span>.log(rect2.height);
+<span class="comment">// -1000000 (Invalid!)</span>
+
+<span class="keyword">console</span>.log(rect2.width);
+<span class="comment">// "pizza" (Invalid!)</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoProblem()">▶ Run Problem Demo</button>
+                <div class="output-box" id="output1"></div>
+
+                <div class="error-box">
+                    <strong>⚠️ Issues:</strong>
+                    <ul>
+                        <li>No validation - negative numbers accepted</li>
+                        <li>Wrong data types allowed (strings instead of numbers)</li>
+                        <li>Invalid rectangles can be created</li>
+                        <li>No control over property access</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Solution with Getters/Setters -->
+            <section class="section">
+                <h2>✅ Solution: With Getters & Setters</h2>
+                <p>Add validation and control using getters and setters:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Rectangle</span> {
+    <span class="function">constructor</span>(height, width) {
+        <span class="keyword">this</span>.height = height;
+        <span class="comment">// Calls setter</span>
+        
+        <span class="keyword">this</span>.width = width;
+        <span class="comment">// Calls setter</span>
+    }
+    
+    <span class="comment">// SETTER for width (with validation)</span>
+    <span class="keyword">set</span> <span class="function">width</span>(newWidth) {
+        <span class="keyword">if</span> (newWidth <= <span class="number">0</span>) {
+            <span class="keyword">console</span>.error(
+                <span class="string">"Width must be positive"</span>
+            );
+            <span class="keyword">this</span>._width = <span class="number">1</span>;
+            <span class="comment">// Default value</span>
+        } <span class="keyword">else</span> {
+            <span class="keyword">this</span>._width = newWidth;
+        }
+    }
+    
+    <span class="comment">// SETTER for height (with validation)</span>
+    <span class="keyword">set</span> <span class="function">height</span>(newHeight) {
+        <span class="keyword">if</span> (newHeight <= <span class="number">0</span>) {
+            <span class="keyword">console</span>.error(
+                <span class="string">"Height must be positive"</span>
+            );
+            <span class="keyword">this</span>._height = <span class="number">1</span>;
+        } <span class="keyword">else</span> {
+            <span class="keyword">this</span>._height = newHeight;
+        }
+    }
+    
+    <span class="comment">// GETTER for width</span>
+    <span class="keyword">get</span> <span class="function">width</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._width.toFixed(<span class="number">2</span>);
+        <span class="comment">// Format to 2 decimals</span>
+    }
+    
+    <span class="comment">// GETTER for height</span>
+    <span class="keyword">get</span> <span class="function">height</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._height.toFixed(<span class="number">2</span>);
+    }
+}
+
+<span class="keyword">const</span> rect = <span class="keyword">new</span> Rectangle(
+    <span class="number">10</span>, 
+    <span class="number">20</span>
+);
+
+<span class="keyword">console</span>.log(rect.width);
+<span class="comment">// "20.00" ✓</span>
+
+<span class="keyword">console</span>.log(rect.height);
+<span class="comment">// "10.00" ✓</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoSolution()">▶ Run Solution Demo</button>
+                <div class="output-box" id="output2"></div>
+
+                <div class="success-box">
+                    <strong>✅ Benefits:</strong>
+                    <ul>
+                        <li>Validation ensures only valid values</li>
+                        <li>Automatic formatting (2 decimal places)</li>
+                        <li>Default values for invalid input</li>
+                        <li>Controlled property access</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Computed Properties -->
+            <section class="section">
+                <h2>🧮 Computed Properties with Getters</h2>
+                <p>Create properties that are calculated from other properties:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Rectangle</span> {
+    <span class="function">constructor</span>(height, width) {
+        <span class="keyword">this</span>.height = height;
+        <span class="keyword">this</span>.width = width;
+    }
+    
+    <span class="keyword">set</span> <span class="function">width</span>(newWidth) {
+        <span class="keyword">if</span> (newWidth <= <span class="number">0</span>) {
+            <span class="keyword">this</span>._width = <span class="number">1</span>;
+        } <span class="keyword">else</span> {
+            <span class="keyword">this</span>._width = newWidth;
+        }
+    }
+    
+    <span class="keyword">set</span> <span class="function">height</span>(newHeight) {
+        <span class="keyword">if</span> (newHeight <= <span class="number">0</span>) {
+            <span class="keyword">this</span>._height = <span class="number">1</span>;
+        } <span class="keyword">else</span> {
+            <span class="keyword">this</span>._height = newHeight;
+        }
+    }
+    
+    <span class="keyword">get</span> <span class="function">width</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._width;
+    }
+    
+    <span class="keyword">get</span> <span class="function">height</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._height;
+    }
+    
+    <span class="comment">// COMPUTED PROPERTY: Area</span>
+    <span class="keyword">get</span> <span class="function">area</span>() {
+        <span class="keyword">return</span> (<span class="keyword">this</span>._height * <span class="keyword">this</span>._width).toFixed(<span class="number">2</span>);
+    }
+    
+    <span class="comment">// COMPUTED PROPERTY: Perimeter</span>
+    <span class="keyword">get</span> <span class="function">perimeter</span>() {
+        <span class="keyword">return</span> (<span class="number">2</span> * (<span class="keyword">this</span>._height + <span class="keyword">this</span>._width)).toFixed(<span class="number">2</span>);
+    }
+}
+
+<span class="keyword">const</span> rect = <span class="keyword">new</span> Rectangle(
+    <span class="number">10</span>, 
+    <span class="number">20</span>
+);
+
+<span class="keyword">console</span>.log(rect.width);
+<span class="comment">// 20</span>
+
+<span class="keyword">console</span>.log(rect.height);
+<span class="comment">// 10</span>
+
+<span class="keyword">console</span>.log(rect.area);
+<span class="comment">// "200.00" (computed!)</span>
+
+<span class="keyword">console</span>.log(rect.perimeter);
+<span class="comment">// "60.00" (computed!)</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoComputed()">▶ Run Computed Properties Demo</button>
+                <div class="output-box" id="output3"></div>
+
+                <div class="tip-box">
+                    <strong>💡 Important Note:</strong>
+                    <p><code>area</code> and <code>perimeter</code> are <strong>not</strong> defined in the constructor, but we can access them as properties using getters!</p>
+                    <ul>
+                        <li>They don't exist as stored properties</li>
+                        <li>They're calculated on-the-fly when accessed</li>
+                        <li>Always reflect current width and height values</li>
+                        <li>No need to manually update them</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Person Example -->
+            <section class="section">
+                <h2>👤 Practical Example: Person Class</h2>
+                <p>Validation and formatting in a real-world scenario:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Person</span> {
+    <span class="function">constructor</span>(firstName, lastName, age) {
+        <span class="keyword">this</span>.firstName = firstName;
+        <span class="keyword">this</span>.lastName = lastName;
+        <span class="keyword">this</span>.age = age;
+    }
+    
+    <span class="comment">// GETTER: Full name (computed)</span>
+    <span class="keyword">get</span> <span class="function">fullName</span>() {
+        <span class="keyword">return</span> <span class="string">`${<span class="keyword">this</span>._firstName} ${<span class="keyword">this</span>._lastName}`</span>;
+    }
+    
+    <span class="comment">// SETTER: Full name (splits into first and last)</span>
+    <span class="keyword">set</span> <span class="function">fullName</span>(name) {
+        <span class="keyword">const</span> parts = name.split(<span class="string">" "</span>);
+        <span class="keyword">this</span>._firstName = parts[<span class="number">0</span>] || <span class="string">""</span>;
+        <span class="keyword">this</span>._lastName = parts[<span class="number">1</span>] || <span class="string">""</span>;
+    }
+    
+    <span class="comment">// SETTER: First name (capitalize)</span>
+    <span class="keyword">set</span> <span class="function">firstName</span>(name) {
+        <span class="keyword">this</span>._firstName = name.charAt(<span class="number">0</span>).toUpperCase() + 
+                          name.slice(<span class="number">1</span>).toLowerCase();
+    }
+    
+    <span class="comment">// GETTER: First name</span>
+    <span class="keyword">get</span> <span class="function">firstName</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._firstName;
+    }
+    
+    <span class="comment">// SETTER: Last name (capitalize)</span>
+    <span class="keyword">set</span> <span class="function">lastName</span>(name) {
+        <span class="keyword">this</span>._lastName = name.charAt(<span class="number">0</span>).toUpperCase() + 
+                         name.slice(<span class="number">1</span>).toLowerCase();
+    }
+    
+    <span class="comment">// GETTER: Last name</span>
+    <span class="keyword">get</span> <span class="function">lastName</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._lastName;
+    }
+    
+    <span class="comment">// SETTER: Age (validation)</span>
+    <span class="keyword">set</span> <span class="function">age</span>(newAge) {
+        <span class="keyword">if</span> (newAge < <span class="number">0</span> || newAge > <span class="number">150</span>) {
+            <span class="keyword">console</span>.error(
+                <span class="string">"Age must be between 0 and 150"</span>
+            );
+            <span class="keyword">this</span>._age = <span class="number">0</span>;
+        } <span class="keyword">else</span> {
+            <span class="keyword">this</span>._age = newAge;
+        }
+    }
+    
+    <span class="comment">// GETTER: Age</span>
+    <span class="keyword">get</span> <span class="function">age</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._age;
+    }
+    
+    <span class="comment">// GETTER: Birth year (computed)</span>
+    <span class="keyword">get</span> <span class="function">birthYear</span>() {
+        <span class="keyword">const</span> currentYear = <span class="keyword">new</span> Date().getFullYear();
+        <span class="keyword">return</span> currentYear - <span class="keyword">this</span>._age;
+    }
+}
+
+<span class="keyword">const</span> person = <span class="keyword">new</span> Person(
+    <span class="string">"john"</span>, 
+    <span class="string">"DOE"</span>, 
+    <span class="number">30</span>
+);
+
+<span class="keyword">console</span>.log(person.firstName);
+<span class="comment">// "John" (capitalized)</span>
+
+<span class="keyword">console</span>.log(person.lastName);
+<span class="comment">// "Doe" (capitalized)</span>
+
+<span class="keyword">console</span>.log(person.fullName);
+<span class="comment">// "John Doe" (computed)</span>
+
+<span class="keyword">console</span>.log(person.birthYear);
+<span class="comment">// 1995 (computed)</span>
+
+person.fullName = <span class="string">"jane smith"</span>;
+<span class="keyword">console</span>.log(person.firstName);
+<span class="comment">// "Jane"</span>
+
+<span class="keyword">console</span>.log(person.lastName);
+<span class="comment">// "Smith"</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoPerson()">▶ Run Person Demo</button>
+                <div class="output-box" id="output4"></div>
+            </section>
+
+            <!-- Comparison -->
+            <section class="section">
+                <h2>📊 Direct Access vs Getters/Setters</h2>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>❌ Direct Property Access</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">class</span> <span class="function">User</span> {
+    <span class="function">constructor</span>(age) {
+        <span class="keyword">this</span>.age = age;
+    }
+}
+
+<span class="keyword">const</span> user = <span class="keyword">new</span> User(<span class="number">25</span>);
+
+<span class="comment">// ❌ No validation</span>
+user.age = -<span class="number">100</span>;
+user.age = <span class="string">"invalid"</span>;
+
+<span class="comment">// ❌ No control</span>
+<span class="keyword">console</span>.log(user.age);
+                            </code>
+                        </div>
+                        <p><strong>Problems:</strong></p>
+                        <ul>
+                            <li>No validation</li>
+                            <li>No formatting</li>
+                            <li>No side effects</li>
+                            <li>No computed values</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>✅ With Getters/Setters</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">class</span> <span class="function">User</span> {
+    <span class="keyword">set</span> <span class="function">age</span>(value) {
+        <span class="keyword">if</span> (value > <span class="number">0</span>) {
+            <span class="keyword">this</span>._age = value;
+        }
+    }
+    
+    <span class="keyword">get</span> <span class="function">age</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>._age;
+    }
+}
+
+<span class="keyword">const</span> user = <span class="keyword">new</span> User();
+
+<span class="comment">// ✅ Validated</span>
+user.age = <span class="number">25</span>;
+
+<span class="comment">// ✅ Controlled</span>
+<span class="keyword">console</span>.log(user.age);
+                            </code>
+                        </div>
+                        <p><strong>Benefits:</strong></p>
+                        <ul>
+                            <li>✓ Validation</li>
+                            <li>✓ Formatting</li>
+                            <li>✓ Side effects</li>
+                            <li>✓ Computed values</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="section">
+                <h2>📋 Getter & Setter Features</h2>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Validation</strong></td>
+                        <td>Check values before setting</td>
+                        <td><code>if (value > 0) this._age = value</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Formatting</strong></td>
+                        <td>Format values when getting</td>
+                        <td><code>return this._value.toFixed(2)</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Computed Properties</strong></td>
+                        <td>Calculate from other properties</td>
+                        <td><code>get area() { return w * h }</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Encapsulation</strong></td>
+                        <td>Hide internal implementation</td>
+                        <td><code>_propertyName (private convention)</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Side Effects</strong></td>
+                        <td>Trigger actions on change</td>
+                        <td><code>set age(v) { this.updateUI() }</code></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="section">
+                <h2>✅ Best Practices</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>✅ DO</h4>
+                        <ul>
+                            <li>Use <code>_propertyName</code> for internal storage</li>
+                            <li>Validate input in setters</li>
+                            <li>Keep getters/setters simple and fast</li>
+                            <li>Use getters for computed properties</li>
+                            <li>Provide default values for invalid input</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>❌ DON'T</h4>
+                        <ul>
+                            <li>Don't perform heavy operations in getters</li>
+                            <li>Don't modify state in getters</li>
+                            <li>Don't return different types each time</li>
+                            <li>Don't create circular dependencies</li>
+                            <li>Don't forget error handling</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>💡 Tips</h4>
+                        <ul>
+                            <li>Getters should have no parameters</li>
+                            <li>Setters should have exactly one parameter</li>
+                            <li>Use for validation, not just storage</li>
+                            <li>Document expected value ranges</li>
+                            <li>Consider using TypeScript for type safety</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="section">
+                <h2>🎯 Quick Reference</h2>
+                <div class="info-box">
+                    <h3>Syntax Cheat Sheet</h3>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Syntax</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Define Getter</strong></td>
+                            <td><code>get propertyName() { }</code></td>
+                            <td><code>get age() { return this._age; }</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Define Setter</strong></td>
+                            <td><code>set propertyName(value) { }</code></td>
+                            <td><code>set age(v) { this._age = v; }</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Use Getter</strong></td>
+                            <td><code>obj.propertyName</code></td>
+                            <td><code>person.age</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Use Setter</strong></td>
+                            <td><code>obj.propertyName = value</code></td>
+                            <td><code>person.age = 30</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Private Storage</strong></td>
+                            <td><code>this._propertyName</code></td>
+                            <td><code>this._age</code></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="success-box">
+                    <h3>Remember:</h3>
+                    <ul>
+                        <li><strong>Getter:</strong> Access like a property → <code>obj.prop</code></li>
+                        <li><strong>Setter:</strong> Assign like a property → <code>obj.prop = value</code></li>
+                        <li><strong>Internal storage:</strong> Use underscore → <code>_prop</code></li>
+                        <li><strong>Computed properties:</strong> Only need getters (no setters)</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>💻 Open the Browser Console (F12) to see all the examples in action!</strong></p>
+            <p>Master getters & setters for better encapsulation! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Demo 1: Problem without validation
+        function demoProblem() {
+            const output = document.getElementById('output1');
+            
+            class Rectangle {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+            }
+            
+            const rect1 = new Rectangle(10, 20);
+            const rect2 = new Rectangle(-1000000, "pizza");
+            
+            output.textContent = 
+                `Rectangle 1:\n` +
+                `height: ${rect1.height} ✓\n` +
+                `width: ${rect1.width} ✓\n\n` +
+                `Rectangle 2 (INVALID):\n` +
+                `height: ${rect2.height} ❌ (negative!)\n` +
+                `width: ${rect2.width} ❌ (string!)\n\n` +
+                `❌ No validation - invalid values accepted!`;
+            
+            console.log("Demo 1 - Problem:", {rect1, rect2});
+        }
+
+        // Demo 2: Solution with getters/setters
+        function demoSolution() {
+            const output = document.getElementById('output2');
+            
+            class Rectangle {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+                
+                set width(newWidth) {
+                    if (newWidth <= 0) {
+                        console.error("Width must be positive");
+                        this._width = 1;
+                    } else {
+                        this._width = newWidth;
+                    }
+                }
+                
+                set height(newHeight) {
+                    if (newHeight <= 0) {
+                        console.error("Height must be positive");
+                        this._height = 1;
+                    } else {
+                        this._height = newHeight;
+                    }
+                }
+                
+                get width() {
+                    return this._width.toFixed(2);
+                }
+                
+                get height() {
+                    return this._height.toFixed(2);
+                }
+            }
+            
+            const rect1 = new Rectangle(10, 20);
+            const rect2 = new Rectangle(-1000000, "pizza");
+            
+            output.textContent = 
+                `Rectangle 1:\n` +
+                `height: ${rect1.height} ✓\n` +
+                `width: ${rect1.width} ✓\n\n` +
+                `Rectangle 2 (Fixed by validation):\n` +
+                `height: ${rect2.height} (default 1.00)\n` +
+                `width: NaN (invalid input handled)\n\n` +
+                `✅ Validation prevents invalid values!`;
+            
+            console.log("Demo 2 - Solution:", {rect1, rect2});
+        }
+
+        // Demo 3: Computed properties
+        function demoComputed() {
+            const output = document.getElementById('output3');
+            
+            class Rectangle {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+                
+                set width(newWidth) {
+                    this._width = newWidth <= 0 ? 1 : newWidth;
+                }
+                
+                set height(newHeight) {
+                    this._height = newHeight <= 0 ? 1 : newHeight;
+                }
+                
+                get width() {
+                    return this._width;
+                }
+                
+                get height() {
+                    return this._height;
+                }
+                
+                get area() {
+                    return (this._height * this._width).toFixed(2);
+                }
+                
+                get perimeter() {
+                    return (2 * (this._height + this._width)).toFixed(2);
+                }
+            }
+            
+            const rect = new Rectangle(10, 20);
+            
+            output.textContent = 
+                `Rectangle Properties:\n` +
+                `width: ${rect.width}\n` +
+                `height: ${rect.height}\n\n` +
+                `Computed Properties:\n` +
+                `area: ${rect.area} (width × height)\n` +
+                `perimeter: ${rect.perimeter} (2 × (w + h))\n\n` +
+                `✅ Area and perimeter calculated automatically!`;
+            
+            console.log("Demo 3 - Computed:", rect);
+        }
+
+        // Demo 4: Person example
+        function demoPerson() {
+            const output = document.getElementById('output4');
+            
+            class Person {
+                constructor(firstName, lastName, age) {
+                    this.firstName = firstName;
+                    this.lastName = lastName;
+                    this.age = age;
+                }
+                
+                get fullName() {
+                    return `${this._firstName} ${this._lastName}`;
+                }
+                
+                set fullName(name) {
+                    const parts = name.split(" ");
+                    this._firstName = parts[0] || "";
+                    this._lastName = parts[1] || "";
+                }
+                
+                set firstName(name) {
+                    this._firstName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+                }
+                
+                get firstName() {
+                    return this._firstName;
+                }
+                
+                set lastName(name) {
+                    this._lastName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+                }
+                
+                get lastName() {
+                    return this._lastName;
+                }
+                
+                set age(newAge) {
+                    if (newAge < 0 || newAge > 150) {
+                        this._age = 0;
+                    } else {
+                        this._age = newAge;
+                    }
+                }
+                
+                get age() {
+                    return this._age;
+                }
+                
+                get birthYear() {
+                    const currentYear = new Date().getFullYear();
+                    return currentYear - this._age;
+                }
+            }
+            
+            const person = new Person("john", "DOE", 30);
+            
+            output.textContent = 
+                `Original Input:\n` +
+                `firstName: "john" → "${person.firstName}" (capitalized)\n` +
+                `lastName: "DOE" → "${person.lastName}" (capitalized)\n` +
+                `age: 30\n\n` +
+                `Computed Properties:\n` +
+                `fullName: "${person.fullName}"\n` +
+                `birthYear: ${person.birthYear}\n\n`;
+            
+            person.fullName = "jane smith";
+            
+            output.textContent += 
+                `After setting fullName = "jane smith":\n` +
+                `firstName: "${person.firstName}"\n` +
+                `lastName: "${person.lastName}"\n\n` +
+                `✅ Automatic capitalization and computed values!`;
+            
+            console.log("Demo 4 - Person:", person);
+        }
+    </script>
+    <script src="GettterSetter.js"></script>
+</body>
+</html>

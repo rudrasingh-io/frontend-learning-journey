@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Super Keyword Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .section > p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.9em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .definition-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 2;
+            letter-spacing: 0.3px;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: 500;
+        }
+
+        .string {
+            color: #ce9178;
+            font-weight: 400;
+        }
+
+        .function {
+            color: #dcdcaa;
+            font-weight: 500;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .number {
+            color: #b5cea8;
+            font-weight: 500;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+        }
+
+        .output-box {
+            background: #f5f5f5;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 50px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+            border: 2px solid #667eea;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .comparison-card .code-block {
+            margin-top: 10px;
+        }
+        
+        .comparison-card .code-block code {
+            font-size: 1em;
+            line-height: 1.9;
+        }
+
+        .visual-diagram {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-box {
+            display: inline-block;
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .diagram-box.parent {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .diagram-box.child {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .step-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            color: #e83e8c;
+            font-weight: 500;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⭐ JavaScript Super Keyword</h1>
+            <p>Access Parent Class Properties and Methods</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction -->
+            <section class="section">
+                <h2>📚 What is the Super Keyword?</h2>
+                <div class="definition-box">
+                    <h3>Definition</h3>
+                    <p>The <code>super</code> keyword is used in classes to call the constructor or access properties and methods of a parent class (superclass).</p>
+                    <p style="margin-top: 15px;"><strong>Simple Analogy:</strong></p>
+                    <ul style="margin-top: 10px;">
+                        <li><code>this</code> = refers to <strong>this object</strong> (current instance)</li>
+                        <li><code>super</code> = refers to <strong>the parent</strong> (superclass)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Two Main Uses of super:</strong>
+                    <ul>
+                        <li><strong>super()</strong> - Call the parent class constructor</li>
+                        <li><strong>super.method()</strong> - Call parent class methods</li>
+                    </ul>
+                </div>
+
+                <div class="visual-diagram">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Super Keyword Flow</h3>
+                    <div class="diagram-box parent">
+                        <strong>Parent Class</strong><br>
+                        <small>constructor & methods</small>
+                    </div>
+                    <div class="arrow">⬇ super ⬇</div>
+                    <div class="diagram-box child">
+                        <strong>Child Class</strong><br>
+                        <small>calls parent via super</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- super() in Constructor -->
+            <section class="section">
+                <h2>1️⃣ super() - Calling Parent Constructor</h2>
+                <p>Use <code>super()</code> in the child class constructor to initialize parent class properties:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Animal</span> {
+    <span class="function">constructor</span>(name, age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+        <span class="keyword">this</span>.alive = <span class="keyword">true</span>;
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Rabbit</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, runSpeed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="comment">// Call parent constructor</span>
+        
+        <span class="keyword">this</span>.runSpeed = runSpeed;
+        <span class="comment">// Add child property</span>
+    }
+}
+
+<span class="keyword">const</span> rabbit = <span class="keyword">new</span> Rabbit(
+    <span class="string">"Bunny"</span>, 
+    <span class="number">2</span>, 
+    <span class="number">25</span>
+);
+
+<span class="keyword">console</span>.log(rabbit.name);
+<span class="comment">// "Bunny" (from parent)</span>
+
+<span class="keyword">console</span>.log(rabbit.age);
+<span class="comment">// 2 (from parent)</span>
+
+<span class="keyword">console</span>.log(rabbit.runSpeed);
+<span class="comment">// 25 (from child)</span>
+
+<span class="keyword">console</span>.log(rabbit.alive);
+<span class="comment">// true (from parent)</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoSuperConstructor()">▶ Run super() Constructor Demo</button>
+                <div class="output-box" id="output1"></div>
+
+                <div class="step-container">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">How super() Works:</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Child constructor called</strong><br>
+                            <code>new Rabbit("Bunny", 2, 25)</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>super() calls parent constructor</strong><br>
+                            Parent sets <code>name</code> and <code>age</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Child sets own properties</strong><br>
+                            Child adds <code>runSpeed</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Object created</strong><br>
+                            Instance has both parent and child properties
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important Rules:</strong>
+                    <ul>
+                        <li><code>super()</code> must be called <strong>before</strong> using <code>this</code> in child constructor</li>
+                        <li>Pass parent constructor parameters to <code>super()</code></li>
+                        <li>If child has no constructor, <code>super()</code> is called automatically</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- super.method() -->
+            <section class="section">
+                <h2>2️⃣ super.method() - Calling Parent Methods</h2>
+                <p>Use <code>super.methodName()</code> to call parent class methods from child class:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Animal</span> {
+    <span class="function">constructor</span>(name, age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+    
+    <span class="function">move</span>(speed) {
+        <span class="keyword">console</span>.log(
+            <span class="string">`${<span class="keyword">this</span>.name} is moving at ${speed} km/h`</span>
+        );
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Rabbit</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, runSpeed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="keyword">this</span>.runSpeed = runSpeed;
+    }
+    
+    <span class="function">run</span>() {
+        <span class="keyword">console</span>.log(
+            <span class="string">`${<span class="keyword">this</span>.name} is running at ${<span class="keyword">this</span>.runSpeed} km/h`</span>
+        );
+        
+        <span class="keyword">super</span>.move(<span class="keyword">this</span>.runSpeed);
+        <span class="comment">// Call parent method</span>
+    }
+}
+
+<span class="keyword">const</span> rabbit = <span class="keyword">new</span> Rabbit(
+    <span class="string">"Bunny"</span>, 
+    <span class="number">2</span>, 
+    <span class="number">25</span>
+);
+
+rabbit.run();
+
+<span class="comment">// Output:</span>
+<span class="comment">// Bunny is running at 25 km/h</span>
+<span class="comment">// Bunny is moving at 25 km/h (from parent)</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoSuperMethod()">▶ Run super.method() Demo</button>
+                <div class="output-box" id="output2"></div>
+
+                <div class="success-box">
+                    <strong>✅ Benefits of super.method():</strong>
+                    <ul>
+                        <li>Reuse parent functionality without duplicating code</li>
+                        <li>Extend parent behavior with additional actions</li>
+                        <li>Maintain parent logic while customizing child behavior</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Multiple Animals Example -->
+            <section class="section">
+                <h2>3️⃣ Practical Example: Animal Hierarchy</h2>
+                <p>Multiple child classes using <code>super</code> to share common behavior:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Animal</span> {
+    <span class="function">constructor</span>(name, age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+        <span class="keyword">this</span>.alive = <span class="keyword">true</span>;
+    }
+    
+    <span class="function">move</span>(speed) {
+        <span class="keyword">console</span>.log(
+            <span class="string">`${<span class="keyword">this</span>.name} is moving at ${speed} km/h`</span>
+        );
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Rabbit</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, runSpeed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="keyword">this</span>.runSpeed = runSpeed;
+    }
+    
+    <span class="function">run</span>() {
+        <span class="keyword">console</span>.log(
+            <span class="string">`🐰 ${<span class="keyword">this</span>.name} is running!`</span>
+        );
+        <span class="keyword">super</span>.move(<span class="keyword">this</span>.runSpeed);
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Fish</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, swimSpeed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="keyword">this</span>.swimSpeed = swimSpeed;
+    }
+    
+    <span class="function">swim</span>() {
+        <span class="keyword">console</span>.log(
+            <span class="string">`🐟 ${<span class="keyword">this</span>.name} is swimming!`</span>
+        );
+        <span class="keyword">super</span>.move(<span class="keyword">this</span>.swimSpeed);
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Hawk</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, flySpeed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="keyword">this</span>.flySpeed = flySpeed;
+    }
+    
+    <span class="function">fly</span>() {
+        <span class="keyword">console</span>.log(
+            <span class="string">`🦅 ${<span class="keyword">this</span>.name} is flying!`</span>
+        );
+        <span class="keyword">super</span>.move(<span class="keyword">this</span>.flySpeed);
+    }
+}
+
+<span class="keyword">const</span> rabbit = <span class="keyword">new</span> Rabbit(
+    <span class="string">"Bunny"</span>, 
+    <span class="number">2</span>, 
+    <span class="number">25</span>
+);
+
+<span class="keyword">const</span> fish = <span class="keyword">new</span> Fish(
+    <span class="string">"Nemo"</span>, 
+    <span class="number">1</span>, 
+    <span class="number">5</span>
+);
+
+<span class="keyword">const</span> hawk = <span class="keyword">new</span> Hawk(
+    <span class="string">"Eagle"</span>, 
+    <span class="number">4</span>, 
+    <span class="number">50</span>
+);
+
+rabbit.run();
+fish.swim();
+hawk.fly();
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoAnimalHierarchy()">▶ Run Animal Hierarchy Demo</button>
+                <div class="output-box" id="output3"></div>
+
+                <div class="tip-box">
+                    <strong>💡 Why Use super Here?</strong>
+                    <ul>
+                        <li>All animals share the same <code>move()</code> logic</li>
+                        <li>Each child adds specific behavior (run, swim, fly)</li>
+                        <li>Avoids duplicating <code>move()</code> code in each child</li>
+                        <li>Changes to parent <code>move()</code> affect all children automatically</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section class="section">
+                <h2>4️⃣ Without super vs With super</h2>
+                <p>Understanding the difference when super is not used:</p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>❌ Without super</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">class</span> <span class="function">Rabbit</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, speed) {
+        <span class="comment">// ❌ Error! Must call super()</span>
+        
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+        <span class="keyword">this</span>.speed = speed;
+    }
+}
+
+<span class="comment">// Results in error:</span>
+<span class="comment">// ReferenceError: Must call</span>
+<span class="comment">// super constructor before</span>
+<span class="comment">// accessing 'this'</span>
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>✅ With super</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">class</span> <span class="function">Rabbit</span> <span class="keyword">extends</span> Animal {
+    <span class="function">constructor</span>(name, age, speed) {
+        <span class="keyword">super</span>(name, age);
+        <span class="comment">// ✅ Correct!</span>
+        
+        <span class="keyword">this</span>.speed = speed;
+    }
+}
+
+<span class="comment">// Works perfectly:</span>
+<span class="keyword">const</span> r = <span class="keyword">new</span> Rabbit(
+    <span class="string">"Bunny"</span>, 
+    <span class="number">2</span>, 
+    <span class="number">25</span>
+);
+
+<span class="comment">// All properties set correctly</span>
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Method Overriding with super -->
+            <section class="section">
+                <h2>5️⃣ Method Overriding with super</h2>
+                <p>Override a parent method while still using the parent's implementation:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Person</span> {
+    <span class="function">constructor</span>(name) {
+        <span class="keyword">this</span>.name = name;
+    }
+    
+    <span class="function">greet</span>() {
+        <span class="keyword">return</span> <span class="string">`Hello, I'm ${<span class="keyword">this</span>.name}`</span>;
+    }
+}
+
+<span class="keyword">class</span> <span class="function">Student</span> <span class="keyword">extends</span> Person {
+    <span class="function">constructor</span>(name, grade) {
+        <span class="keyword">super</span>(name);
+        <span class="keyword">this</span>.grade = grade;
+    }
+    
+    <span class="function">greet</span>() {
+        <span class="comment">// Use parent method AND add more</span>
+        <span class="keyword">const</span> parentGreeting = <span class="keyword">super</span>.greet();
+        
+        <span class="keyword">return</span> <span class="string">`${parentGreeting} and I'm in grade ${<span class="keyword">this</span>.grade}`</span>;
+    }
+}
+
+<span class="keyword">const</span> student = <span class="keyword">new</span> Student(
+    <span class="string">"Alice"</span>, 
+    <span class="string">"10"</span>
+);
+
+<span class="keyword">console</span>.log(student.greet());
+
+<span class="comment">// Output:</span>
+<span class="comment">// "Hello, I'm Alice and I'm in grade 10"</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoMethodOverride()">▶ Run Method Override Demo</button>
+                <div class="output-box" id="output4"></div>
+
+                <div class="info-box">
+                    <strong>💡 Pattern:</strong> Override a method but call <code>super.method()</code> to:
+                    <ul>
+                        <li>Keep parent's logic</li>
+                        <li>Add child-specific enhancements</li>
+                        <li>Avoid code duplication</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="section">
+                <h2>📊 Super Keyword Usage Summary</h2>
+                <table>
+                    <tr>
+                        <th>Usage</th>
+                        <th>Syntax</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Call Parent Constructor</strong></td>
+                        <td><code>super(params)</code></td>
+                        <td>Initialize parent properties</td>
+                        <td><code>super(name, age)</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Call Parent Method</strong></td>
+                        <td><code>super.methodName()</code></td>
+                        <td>Execute parent method</td>
+                        <td><code>super.move(speed)</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Access Parent Property</strong></td>
+                        <td><code>super.propertyName</code></td>
+                        <td>Get parent property value</td>
+                        <td><code>super.name</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Override with Extension</strong></td>
+                        <td><code>super.method() + extra</code></td>
+                        <td>Extend parent behavior</td>
+                        <td><code>super.greet() + " more"</code></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="section">
+                <h2>✅ Best Practices</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>✅ DO</h4>
+                        <ul>
+                            <li>Always call <code>super()</code> first in child constructors</li>
+                            <li>Pass all required parent parameters to <code>super()</code></li>
+                            <li>Use <code>super.method()</code> to reuse parent logic</li>
+                            <li>Call <code>super()</code> before accessing <code>this</code></li>
+                            <li>Document when and why you use <code>super</code></li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>❌ DON'T</h4>
+                        <ul>
+                            <li>Don't use <code>this</code> before calling <code>super()</code></li>
+                            <li>Don't forget to call <code>super()</code> if parent has constructor</li>
+                            <li>Don't pass wrong parameters to <code>super()</code></li>
+                            <li>Don't duplicate parent code instead of using <code>super</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Pro Tips:</strong>
+                    <ul>
+                        <li><strong>Order Matters:</strong> <code>super()</code> must be first in constructor</li>
+                        <li><strong>Partial Override:</strong> Use <code>super.method()</code> to keep parent logic and add more</li>
+                        <li><strong>Debugging:</strong> If you get "Must call super" error, check constructor order</li>
+                        <li><strong>Code Reuse:</strong> <code>super</code> is key to avoiding duplication in inheritance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="section">
+                <h2>🎯 Quick Reference</h2>
+                <div class="info-box">
+                    <h3>Super Keyword Cheat Sheet</h3>
+                    <table>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Code</th>
+                            <th>Explanation</th>
+                        </tr>
+                        <tr>
+                            <td>Basic Constructor</td>
+                            <td><code>super(name, age)</code></td>
+                            <td>Call parent constructor with parameters</td>
+                        </tr>
+                        <tr>
+                            <td>Call Parent Method</td>
+                            <td><code>super.move(speed)</code></td>
+                            <td>Execute parent method from child</td>
+                        </tr>
+                        <tr>
+                            <td>Get Parent Property</td>
+                            <td><code>super.propertyName</code></td>
+                            <td>Access parent property (rare usage)</td>
+                        </tr>
+                        <tr>
+                            <td>Extend Parent Method</td>
+                            <td><code>super.greet() + " extra"</code></td>
+                            <td>Use parent result and add more</td>
+                        </tr>
+                        <tr>
+                            <td>Check Instance</td>
+                            <td><code>obj instanceof ParentClass</code></td>
+                            <td>Verify inheritance relationship</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="success-box">
+                    <h3>Remember:</h3>
+                    <ul>
+                        <li><code>this</code> = current object (child)</li>
+                        <li><code>super</code> = parent class</li>
+                        <li><code>super()</code> = call parent constructor</li>
+                        <li><code>super.method()</code> = call parent method</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>💻 Open the Browser Console (F12) to see all the examples in action!</strong></p>
+            <p>Master super to build powerful class hierarchies! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Demo 1: super() Constructor
+        function demoSuperConstructor() {
+            const output = document.getElementById('output1');
+            
+            class Animal {
+                constructor(name, age) {
+                    this.name = name;
+                    this.age = age;
+                    this.alive = true;
+                }
+            }
+            
+            class Rabbit extends Animal {
+                constructor(name, age, runSpeed) {
+                    super(name, age);
+                    this.runSpeed = runSpeed;
+                }
+            }
+            
+            const rabbit = new Rabbit("Bunny", 2, 25);
+            
+            output.textContent = 
+                `Created: new Rabbit("Bunny", 2, 25)\n\n` +
+                `Properties:\n` +
+                `name: "${rabbit.name}" (from parent via super)\n` +
+                `age: ${rabbit.age} (from parent via super)\n` +
+                `alive: ${rabbit.alive} (from parent via super)\n` +
+                `runSpeed: ${rabbit.runSpeed} (child's own property)\n\n` +
+                `✅ super(name, age) initialized parent properties!`;
+            
+            console.log("Demo 1 - super() Constructor:", rabbit);
+        }
+
+        // Demo 2: super.method()
+        function demoSuperMethod() {
+            const output = document.getElementById('output2');
+            
+            class Animal {
+                constructor(name, age) {
+                    this.name = name;
+                    this.age = age;
+                }
+                
+                move(speed) {
+                    return `${this.name} is moving at ${speed} km/h`;
+                }
+            }
+            
+            class Rabbit extends Animal {
+                constructor(name, age, runSpeed) {
+                    super(name, age);
+                    this.runSpeed = runSpeed;
+                }
+                
+                run() {
+                    const childMsg = `${this.name} is running at ${this.runSpeed} km/h`;
+                    const parentMsg = super.move(this.runSpeed);
+                    return `${childMsg}\n${parentMsg} (called via super.move())`;
+                }
+            }
+            
+            const rabbit = new Rabbit("Bunny", 2, 25);
+            
+            output.textContent = rabbit.run();
+            console.log("Demo 2 - super.method()");
+        }
+
+        // Demo 3: Animal Hierarchy
+        function demoAnimalHierarchy() {
+            const output = document.getElementById('output3');
+            
+            class Animal {
+                constructor(name, age) {
+                    this.name = name;
+                    this.age = age;
+                    this.alive = true;
+                }
+                
+                move(speed) {
+                    return `${this.name} is moving at ${speed} km/h`;
+                }
+            }
+            
+            class Rabbit extends Animal {
+                constructor(name, age, runSpeed) {
+                    super(name, age);
+                    this.runSpeed = runSpeed;
+                }
+                
+                run() {
+                    return `🐰 ${this.name} is running!\n` + super.move(this.runSpeed);
+                }
+            }
+            
+            class Fish extends Animal {
+                constructor(name, age, swimSpeed) {
+                    super(name, age);
+                    this.swimSpeed = swimSpeed;
+                }
+                
+                swim() {
+                    return `🐟 ${this.name} is swimming!\n` + super.move(this.swimSpeed);
+                }
+            }
+            
+            class Hawk extends Animal {
+                constructor(name, age, flySpeed) {
+                    super(name, age);
+                    this.flySpeed = flySpeed;
+                }
+                
+                fly() {
+                    return `🦅 ${this.name} is flying!\n` + super.move(this.flySpeed);
+                }
+            }
+            
+            const rabbit = new Rabbit("Bunny", 2, 25);
+            const fish = new Fish("Nemo", 1, 5);
+            const hawk = new Hawk("Eagle", 4, 50);
+            
+            output.textContent = 
+                rabbit.run() + '\n\n' +
+                fish.swim() + '\n\n' +
+                hawk.fly() + '\n\n' +
+                `✅ All use super.move() to reuse parent logic!`;
+            
+            console.log("Demo 3 - Animal Hierarchy:", {rabbit, fish, hawk});
+        }
+
+        // Demo 4: Method Override
+        function demoMethodOverride() {
+            const output = document.getElementById('output4');
+            
+            class Person {
+                constructor(name) {
+                    this.name = name;
+                }
+                
+                greet() {
+                    return `Hello, I'm ${this.name}`;
+                }
+            }
+            
+            class Student extends Person {
+                constructor(name, grade) {
+                    super(name);
+                    this.grade = grade;
+                }
+                
+                greet() {
+                    const parentGreeting = super.greet();
+                    return `${parentGreeting} and I'm in grade ${this.grade}`;
+                }
+            }
+            
+            const person = new Person("John");
+            const student = new Student("Alice", "10");
+            
+            output.textContent = 
+                `Parent greeting:\n${person.greet()}\n\n` +
+                `Child greeting (with super):\n${student.greet()}\n\n` +
+                `✅ Child uses super.greet() and adds more info!`;
+            
+            console.log("Demo 4 - Method Override:", {person, student});
+        }
+    </script>
+    <script src="super.js"></script>
+</body>
+</html>

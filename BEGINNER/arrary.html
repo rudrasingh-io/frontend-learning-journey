@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays - Complete Guide 📚</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1::before {
+            content: "📚 ";
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "📌 ";
+            margin-right: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+            padding: 15px;
+            background: linear-gradient(120deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .intro-box {
+            background: linear-gradient(120deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+        }
+
+        .intro-box p {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .intro-box strong {
+            color: #667eea;
+        }
+
+        .array-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #764ba2;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .array-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-left: 5px solid #667eea;
+            margin: 15px 0;
+        }
+
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .output {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            color: #1976d2;
+            font-family: 'Courier New', monospace;
+        }
+
+        .output::before {
+            content: "💻 Output: ";
+            font-weight: bold;
+            color: #1565c0;
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        ul li {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+
+        ul li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        ul li strong {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .method-card {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ff9800;
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .method-card h4 {
+            color: #e65100;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .method-card h4::before {
+            content: "🔸 ";
+        }
+
+        .method-card p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #e7f9ed;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #2e7d32;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #1b5e20;
+        }
+
+        .tip-box strong::before {
+            content: "💡 ";
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #e65100;
+        }
+
+        .warning-box {
+            background: #ffeef0;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #c62828;
+        }
+
+        .warning-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .warning-box strong::before {
+            content: "⚠️ ";
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JavaScript Arrays</h1>
+            <p>Master arrays - the most versatile data structure in JavaScript for storing and manipulating collections of data!</p>
+        </div>
+
+        <div class="content">
+            <div class="intro-box">
+                <p><strong>What is an Array?</strong></p>
+                <p>An array is a special variable that can hold more than one value at a time. Arrays are ordered collections where each element has a numeric index starting from 0.</p>
+                <p><strong>Why use Arrays?</strong> Store multiple values, organize related data, iterate through collections, and use powerful built-in methods!</p>
+            </div>
+
+            <h2>Creating an Array</h2>
+            <div class="array-section">
+                <h3>Array Declaration Methods</h3>
+                <pre><code>// Method 1: Array literal (most common)
+let fruits = ["Apple", "Banana", "Cherry"];
+
+// Method 2: Array constructor
+let numbers = new Array(1, 2, 3, 4, 5);
+
+// Method 3: Empty array
+let emptyArray = [];</code></pre>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+            </div>
+
+            <h2>Accessing Array Elements</h2>
+            <div class="array-section">
+                <h3>Index-Based Access</h3>
+                <p>Arrays are zero-indexed, meaning the first element is at index 0.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+console.log(fruits[0]);  // First element
+console.log(fruits[1]);  // Second element
+console.log(fruits[2]);  // Third element
+console.log(fruits[fruits.length - 1]);  // Last element</code></pre>
+                <div class="output">Apple</div>
+                <div class="output">Banana</div>
+                <div class="output">Cherry</div>
+                <div class="output">Cherry</div>
+            </div>
+
+            <div class="method-grid">
+                <div class="method-card">
+                    <h4>push()</h4>
+                    <p>Adds one or more elements to the end of the array.</p>
+                    <code>arr.push(element)</code>
+                </div>
+                <div class="method-card">
+                    <h4>pop()</h4>
+                    <p>Removes the last element from the array and returns it.</p>
+                    <code>arr.pop()</code>
+                </div>
+                <div class="method-card">
+                    <h4>shift()</h4>
+                    <p>Removes the first element from the array and returns it.</p>
+                    <code>arr.shift()</code>
+                </div>
+                <div class="method-card">
+                    <h4>unshift()</h4>
+                    <p>Adds one or more elements to the beginning of the array.</p>
+                    <code>arr.unshift(element)</code>
+                </div>
+                <div class="method-card">
+                    <h4>length</h4>
+                    <p>Returns the number of elements in the array.</p>
+                    <code>arr.length</code>
+                </div>
+                <div class="method-card">
+                    <h4>indexOf()</h4>
+                    <p>Returns the first index of an element, or -1 if not found.</p>
+                    <code>arr.indexOf(element)</code>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>Push & Pop Examples</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+// Adding to the end
+fruits.push("Orange");
+console.log(fruits);
+// Output: ["Apple", "Banana", "Cherry", "Orange"]
+
+// Removing from the end
+let lastFruit = fruits.pop();
+console.log(lastFruit);  // Output: Orange
+console.log(fruits);     // Output: ["Apple", "Banana", "Cherry"]</code></pre>
+                <div class="output">["Apple", "Banana", "Cherry", "Orange"]</div>
+                <div class="output">Orange</div>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>Shift & Unshift Examples</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+// Adding to the beginning
+fruits.unshift("Mango");
+console.log(fruits);
+// Output: ["Mango", "Apple", "Banana", "Cherry"]
+
+// Removing from the beginning
+let firstFruit = fruits.shift();
+console.log(firstFruit);  // Output: Mango
+console.log(fruits);      // Output: ["Apple", "Banana", "Cherry"]</code></pre>
+                <div class="output">["Mango", "Apple", "Banana", "Cherry"]</div>
+                <div class="output">Mango</div>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>Array Length</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+console.log(fruits.length);  // Output: 3
+
+// Length is dynamic
+fruits.push("Orange");
+console.log(fruits.length);  // Output: 4</code></pre>
+                <div class="output">3</div>
+                <div class="output">4</div>
+            </div>
+
+            <h2>Printing Arrays Using Loops</h2>
+            <p>Different ways to iterate and print array elements - from traditional loops to modern shortcuts.</p>
+
+            <div class="array-section">
+                <h3>1. Traditional for Loop (Without Shortcut)</h3>
+                <p>The classic way using index-based iteration. Full control over the loop.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// Traditional for loop with index
+for (let i = 0; i < fruits.length; i++) {
+    console.log(i + ": " + fruits[i]);
+}
+
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry
+// 3: Orange</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">3: Orange</div>
+                
+                <div class="info-box">
+                    <strong>When to use</strong>
+                    <p>✓ Need access to index</p>
+                    <p>✓ Need to skip elements or iterate backwards</p>
+                    <p>✓ Need precise control over loop increment</p>
+                    <p>✓ Maximum flexibility</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>2. for...of Loop (Shortcut - Modern)</h3>
+                <p>ES6 shortcut that directly iterates over array values without using index.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// Modern for...of loop (shortcut)
+for (let fruit of fruits) {
+    console.log(fruit);
+}
+
+// Output:
+// Apple
+// Banana
+// Cherry
+// Orange</code></pre>
+                <div class="output">Apple</div>
+                <div class="output">Banana</div>
+                <div class="output">Cherry</div>
+                <div class="output">Orange</div>
+                
+                <div class="tip-box">
+                    <strong>Benefits</strong>
+                    <p>✅ Cleaner and more readable</p>
+                    <p>✅ No need to manage index</p>
+                    <p>✅ Works with any iterable (arrays, strings, Sets, etc.)</p>
+                    <p>✅ Less error-prone</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>3. while Loop (Without Shortcut)</h3>
+                <p>Traditional loop using a counter variable.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// While loop with index
+let i = 0;
+while (i < fruits.length) {
+    console.log(i + ": " + fruits[i]);
+    i++;
+}
+
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry
+// 3: Orange</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">3: Orange</div>
+            </div>
+
+            <div class="array-section">
+                <h3>4. forEach() Method (Shortcut - Array Method)</h3>
+                <p>Built-in array method that executes a function for each element.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// forEach shortcut
+fruits.forEach(function(fruit, index) {
+    console.log(index + ": " + fruit);
+});
+
+// With arrow function (even shorter!)
+fruits.forEach((fruit, index) => {
+    console.log(index + ": " + fruit);
+});
+
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry
+// 3: Orange</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">3: Orange</div>
+                
+                <div class="tip-box">
+                    <strong>Advantages</strong>
+                    <p>✅ Most readable for simple iterations</p>
+                    <p>✅ Provides element, index, and array automatically</p>
+                    <p>✅ Cannot accidentally create infinite loop</p>
+                    <p>⚠️ Cannot use break or continue statements</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>5. do...while Loop (Without Shortcut)</h3>
+                <p>Executes at least once, then checks condition.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// do...while loop
+let j = 0;
+do {
+    console.log(j + ": " + fruits[j]);
+    j++;
+} while (j < fruits.length);
+
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry
+// 3: Orange</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">3: Orange</div>
+            </div>
+
+            <div class="array-section">
+                <h3>6. for...in Loop (Not Recommended for Arrays)</h3>
+                <p>Iterates over enumerable properties. Better for objects, not arrays.</p>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// for...in loop (returns indexes as strings)
+for (let index in fruits) {
+    console.log(index + ": " + fruits[index]);
+}
+
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry
+// 3: Orange</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">3: Orange</div>
+                
+                <div class="warning-box">
+                    <strong>Warning</strong>
+                    <p>❌ for...in is designed for objects, not arrays</p>
+                    <p>❌ Returns index as STRING, not number</p>
+                    <p>❌ May include inherited properties</p>
+                    <p>✅ Use for...of or forEach() instead for arrays</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>7. Advanced Loop Techniques</h3>
+                
+                <h4>Reverse Iteration (Traditional)</h4>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Orange"];
+
+// Loop backwards
+for (let i = fruits.length - 1; i >= 0; i--) {
+    console.log(i + ": " + fruits[i]);
+}
+
+// Output:
+// 3: Orange
+// 2: Cherry
+// 1: Banana
+// 0: Apple</code></pre>
+                <div class="output">3: Orange</div>
+                <div class="output">2: Cherry</div>
+                <div class="output">1: Banana</div>
+                <div class="output">0: Apple</div>
+
+                <h4>Step by 2 (Skip Elements)</h4>
+                <pre><code>let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+// Print every second element
+for (let i = 0; i < numbers.length; i += 2) {
+    console.log(numbers[i]);
+}
+
+// Output: 1, 3, 5, 7, 9</code></pre>
+                <div class="output">1</div>
+                <div class="output">3</div>
+                <div class="output">5</div>
+                <div class="output">7</div>
+                <div class="output">9</div>
+            </div>
+
+            <div class="array-section">
+                <h3>8. Comparison Table</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Loop Type</th>
+                            <th>Shortcut?</th>
+                            <th>Access Index?</th>
+                            <th>Break/Continue?</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>for loop</strong></td>
+                            <td>❌ No</td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                            <td>Full control, complex logic</td>
+                        </tr>
+                        <tr>
+                            <td><strong>for...of</strong></td>
+                            <td>✅ Yes</td>
+                            <td>❌ No</td>
+                            <td>✅ Yes</td>
+                            <td>Simple iteration, clean code</td>
+                        </tr>
+                        <tr>
+                            <td><strong>forEach()</strong></td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes (2nd param)</td>
+                            <td>❌ No</td>
+                            <td>Functional programming style</td>
+                        </tr>
+                        <tr>
+                            <td><strong>while loop</strong></td>
+                            <td>❌ No</td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                            <td>Unknown iteration count</td>
+                        </tr>
+                        <tr>
+                            <td><strong>for...in</strong></td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes (as string)</td>
+                            <td>✅ Yes</td>
+                            <td>Objects (not arrays!)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <strong>Quick Decision Guide</strong>
+                <p><strong>Need index and full control?</strong> → Use traditional <code>for</code> loop</p>
+                <p><strong>Just want values, simple iteration?</strong> → Use <code>for...of</code> loop</p>
+                <p><strong>Need both value and index easily?</strong> → Use <code>forEach()</code> method</p>
+                <p><strong>Need to break/continue?</strong> → Use <code>for</code> or <code>for...of</code></p>
+                <p><strong>Functional style?</strong> → Use <code>forEach()</code>, <code>map()</code>, or <code>filter()</code></p>
+            </div>
+
+            <div class="tip-box">
+                <strong>Modern JavaScript Best Practices</strong>
+                <p>✅ <strong>Prefer shortcuts</strong> when possible: <code>for...of</code>, <code>forEach()</code></p>
+                <p>✅ Use traditional <code>for</code> loop only when you need index control</p>
+                <p>✅ Avoid <code>for...in</code> for arrays (use it for objects instead)</p>
+                <p>✅ Use <code>map()</code> when transforming arrays</p>
+                <p>✅ Use <code>filter()</code> when selecting elements</p>
+            </div>
+
+            <h2>Array Iteration Methods</h2>
+            <p>Powerful methods to loop through and transform array data.</p>
+
+            <div class="array-section">
+                <h3>forEach() - Execute Function for Each Element</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+fruits.forEach(function(item, index) {
+    console.log(index + ": " + item);
+});
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Cherry</code></pre>
+                <div class="output">0: Apple</div>
+                <div class="output">1: Banana</div>
+                <div class="output">2: Cherry</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>forEach() is great for performing actions on each element, but it doesn't return a new array.</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>map() - Transform Each Element</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+let upperFruits = fruits.map(function(item) {
+    return item.toUpperCase();
+});
+
+console.log(upperFruits);
+// Output: ["APPLE", "BANANA", "CHERRY"]
+
+// Original array unchanged
+console.log(fruits);
+// Output: ["Apple", "Banana", "Cherry"]</code></pre>
+                <div class="output">["APPLE", "BANANA", "CHERRY"]</div>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>map() creates a NEW array with transformed values. The original array remains unchanged!</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>filter() - Select Elements That Match Condition</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Blueberry"];
+
+let filteredFruits = fruits.filter(function(item) {
+    return item.startsWith("B");
+});
+
+console.log(filteredFruits);
+// Output: ["Banana", "Blueberry"]</code></pre>
+                <div class="output">["Banana", "Blueberry"]</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>filter() creates a NEW array containing only elements that pass the test. Great for searching and filtering data!</p>
+                </div>
+            </div>
+            <h2>Array Manipulation</h2>
+            <p>Advanced methods to modify, copy, and merge arrays.</p>
+
+            <div class="array-section">
+                <h3>splice() - Add or Remove Elements</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Date"];
+
+// Remove 1 element at index 1
+fruits.splice(1, 1);
+console.log(fruits);
+// Output: ["Apple", "Cherry", "Date"]
+
+// Add element at index 1
+fruits.splice(1, 0, "Blueberry");
+console.log(fruits);
+// Output: ["Apple", "Blueberry", "Cherry", "Date"]
+
+// Replace element at index 2
+fruits.splice(2, 1, "Cranberry");
+console.log(fruits);
+// Output: ["Apple", "Blueberry", "Cranberry", "Date"]</code></pre>
+                <div class="output">["Apple", "Cherry", "Date"]</div>
+                <div class="output">["Apple", "Blueberry", "Cherry", "Date"]</div>
+                <div class="output">["Apple", "Blueberry", "Cranberry", "Date"]</div>
+                
+                <div class="warning-box">
+                    <strong>Warning</strong>
+                    <p>splice() MODIFIES the original array! Use with caution.</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>slice() - Get Portion of Array</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+
+// Get elements from index 1 to 3 (not including 3)
+let portion = fruits.slice(1, 3);
+console.log(portion);
+// Output: ["Banana", "Cherry"]
+
+// Original array unchanged
+console.log(fruits);
+// Output: ["Apple", "Banana", "Cherry", "Date", "Elderberry"]
+
+// Get last 2 elements
+let lastTwo = fruits.slice(-2);
+console.log(lastTwo);
+// Output: ["Date", "Elderberry"]</code></pre>
+                <div class="output">["Banana", "Cherry"]</div>
+                <div class="output">["Apple", "Banana", "Cherry", "Date", "Elderberry"]</div>
+                <div class="output">["Date", "Elderberry"]</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>slice() does NOT modify the original array. It returns a new array with the specified elements.</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>concat() - Merge Arrays</h3>
+                <pre><code>let fruits = ["Apple", "Cherry"];
+let berries = ["Strawberry", "Blueberry"];
+let citrus = ["Orange", "Lemon"];
+
+// Merge two arrays
+let allFruits = fruits.concat(berries);
+console.log(allFruits);
+// Output: ["Apple", "Cherry", "Strawberry", "Blueberry"]
+
+// Merge multiple arrays
+let allTypes = fruits.concat(berries, citrus);
+console.log(allTypes);
+// Output: ["Apple", "Cherry", "Strawberry", "Blueberry", "Orange", "Lemon"]</code></pre>
+                <div class="output">["Apple", "Cherry", "Strawberry", "Blueberry"]</div>
+                <div class="output">["Apple", "Cherry", "Strawberry", "Blueberry", "Orange", "Lemon"]</div>
+            </div>
+
+            <h2>Spread Operator (...)</h2>
+            <p>The spread operator (...) is a modern, elegant way to work with arrays. It "spreads" array elements into individual values.</p>
+
+            <div class="array-section">
+                <h3>1. Copying Arrays</h3>
+                <pre><code>let fruits = ["Apple", "Banana", "Cherry"];
+
+// Spread operator creates a shallow copy
+let fruitsCopy = [...fruits];
+console.log(fruitsCopy);
+// Output: ["Apple", "Banana", "Cherry"]
+
+// Modifying copy doesn't affect original
+fruitsCopy.push("Orange");
+console.log(fruits);      // Output: ["Apple", "Banana", "Cherry"]
+console.log(fruitsCopy);  // Output: ["Apple", "Banana", "Cherry", "Orange"]</code></pre>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+                <div class="output">["Apple", "Banana", "Cherry", "Orange"]</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>The spread operator creates a shallow copy. It's cleaner than using slice() or Array.from().</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>2. Merging Arrays</h3>
+                <pre><code>let fruits = ["Apple", "Banana"];
+let berries = ["Strawberry", "Blueberry"];
+let citrus = ["Orange", "Lemon"];
+
+// Merge with spread operator (modern way)
+let allFruits = [...fruits, ...berries];
+console.log(allFruits);
+// Output: ["Apple", "Banana", "Strawberry", "Blueberry"]
+
+// Merge multiple arrays
+let allTypes = [...fruits, ...berries, ...citrus];
+console.log(allTypes);
+// Output: ["Apple", "Banana", "Strawberry", "Blueberry", "Orange", "Lemon"]
+
+// Add elements while merging
+let mixed = ["Start", ...fruits, "Middle", ...berries, "End"];
+console.log(mixed);
+// Output: ["Start", "Apple", "Banana", "Middle", "Strawberry", "Blueberry", "End"]</code></pre>
+                <div class="output">["Apple", "Banana", "Strawberry", "Blueberry"]</div>
+                <div class="output">["Apple", "Banana", "Strawberry", "Blueberry", "Orange", "Lemon"]</div>
+                <div class="output">["Start", "Apple", "Banana", "Middle", "Strawberry", "Blueberry", "End"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>3. Passing Array Elements as Function Arguments</h3>
+                <pre><code>// Function that takes multiple parameters
+function addNumbers(a, b, c) {
+    return a + b + c;
+}
+
+let numbers = [5, 10, 15];
+
+// Without spread (traditional way)
+let result1 = addNumbers(numbers[0], numbers[1], numbers[2]);
+console.log(result1);  // Output: 30
+
+// With spread operator (elegant way)
+let result2 = addNumbers(...numbers);
+console.log(result2);  // Output: 30
+
+// Works with Math functions
+let nums = [3, 1, 4, 1, 5, 9, 2, 6];
+console.log(Math.max(...nums));  // Output: 9
+console.log(Math.min(...nums));  // Output: 1</code></pre>
+                <div class="output">30</div>
+                <div class="output">30</div>
+                <div class="output">9</div>
+                <div class="output">1</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>The spread operator unpacks array elements as individual arguments. Perfect for Math.max(), Math.min(), and custom functions!</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>4. Adding Elements to Arrays</h3>
+                <pre><code>let fruits = ["Banana", "Cherry"];
+
+// Add to beginning
+let withStart = ["Apple", ...fruits];
+console.log(withStart);
+// Output: ["Apple", "Banana", "Cherry"]
+
+// Add to end
+let withEnd = [...fruits, "Orange"];
+console.log(withEnd);
+// Output: ["Banana", "Cherry", "Orange"]
+
+// Add to both ends
+let withBoth = ["Apple", ...fruits, "Orange"];
+console.log(withBoth);
+// Output: ["Apple", "Banana", "Cherry", "Orange"]
+
+// Add in the middle
+let withMiddle = [...fruits.slice(0, 1), "Mango", ...fruits.slice(1)];
+console.log(withMiddle);
+// Output: ["Banana", "Mango", "Cherry"]</code></pre>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+                <div class="output">["Banana", "Cherry", "Orange"]</div>
+                <div class="output">["Apple", "Banana", "Cherry", "Orange"]</div>
+                <div class="output">["Banana", "Mango", "Cherry"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>5. Converting String to Array</h3>
+                <pre><code>let word = "Hello";
+
+// Spread string into array of characters
+let letters = [...word];
+console.log(letters);
+// Output: ["H", "e", "l", "l", "o"]
+
+// Works with any iterable
+let numbers = [...new Set([1, 2, 2, 3, 3, 3, 4])];
+console.log(numbers);
+// Output: [1, 2, 3, 4] (removes duplicates)</code></pre>
+                <div class="output">["H", "e", "l", "l", "o"]</div>
+                <div class="output">[1, 2, 3, 4]</div>
+                
+                <div class="tip-box">
+                    <strong>Tip</strong>
+                    <p>The spread operator works with any iterable: strings, Sets, Maps, NodeLists, and more!</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>6. Removing Duplicates</h3>
+                <pre><code>let numbers = [1, 2, 3, 2, 4, 3, 5, 1, 6];
+
+// Combine Set (removes duplicates) with spread operator
+let uniqueNumbers = [...new Set(numbers)];
+console.log(uniqueNumbers);
+// Output: [1, 2, 3, 4, 5, 6]
+
+// Works with strings too
+let fruits = ["Apple", "Banana", "Apple", "Cherry", "Banana"];
+let uniqueFruits = [...new Set(fruits)];
+console.log(uniqueFruits);
+// Output: ["Apple", "Banana", "Cherry"]</code></pre>
+                <div class="output">[1, 2, 3, 4, 5, 6]</div>
+                <div class="output">["Apple", "Banana", "Cherry"]</div>
+                
+                <div class="info-box">
+                    <strong>How it works</strong>
+                    <p>1. <code>new Set(array)</code> creates a Set object (automatically removes duplicates)</p>
+                    <p>2. <code>[...set]</code> spreads the Set back into an array</p>
+                    <p>This is the most concise way to remove duplicates in JavaScript!</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>Important: Shallow vs Deep Copy</strong>
+                <p>The spread operator creates a <strong>shallow copy</strong>. This means:</p>
+                <p>✓ Works perfectly for arrays of primitive values (numbers, strings, booleans)</p>
+                <p>⚠️ For nested arrays or objects, only the top level is copied. Nested references are shared!</p>
+                <pre><code>let original = [[1, 2], [3, 4]];
+let copy = [...original];
+
+copy[0][0] = 99;
+console.log(original[0][0]);  // Output: 99 (affected!)
+
+// For deep copy of nested arrays, use:
+let deepCopy = JSON.parse(JSON.stringify(original));</code></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>Spread Operator vs Other Methods</strong>
+                <p><strong>Copying:</strong> <code>[...arr]</code> vs <code>arr.slice()</code> vs <code>Array.from(arr)</code></p>
+                <p><strong>Merging:</strong> <code>[...arr1, ...arr2]</code> vs <code>arr1.concat(arr2)</code></p>
+                <p><strong>Why use spread?</strong> More readable, flexible, and modern syntax! ✨</p>
+            </div>
+
+            <h2>Rest Parameter (...)</h2>
+            <p>The rest parameter collects multiple elements INTO an array. It's the opposite of spread: spread expands OUT, rest collects IN!</p>
+
+            <div class="intro-box">
+                <p><strong>Key Difference: Spread vs Rest</strong></p>
+                <p><strong>Spread (...):</strong> Expands array elements OUT → Used when CALLING functions or CREATING arrays</p>
+                <p><strong>Rest (...):</strong> Collects elements IN → Used in function PARAMETERS or DESTRUCTURING</p>
+                <p>Same syntax, different purpose based on WHERE you use it!</p>
+                <pre>ALLOW FUNCTION WORK WITH VARIABLE NUMBER OF ARGUMENT BY BUNDLING THEM AN ARRAY</pre>
+            </div>
+
+            <div class="array-section">
+                <h3>1. Basic Rest Parameter in Functions</h3>
+                <pre><code>// Rest parameter collects all arguments into an array
+function sum(...numbers) {
+    console.log(numbers);  // It's an array!
+    let total = 0;
+    for (let num of numbers) {
+        total += num;
+    }
+    return total;
+}
+
+console.log(sum(1, 2, 3));           // Output: 6
+console.log(sum(1, 2, 3, 4, 5));     // Output: 15
+console.log(sum(10, 20));            // Output: 30
+
+//Can add as many argument as we want
+
+console.log(sum());                  // Output: 0</code></pre>
+
+                <div class="output">[1, 2, 3]</div>
+                <div class="output">6</div>
+                <div class="output">[1, 2, 3, 4, 5]</div>
+                <div class="output">15</div>
+                
+                <div class="tip-box">
+                    <strong>How it works</strong>
+                    <p><code>...numbers</code> collects all arguments into a single array: <code>[1, 2, 3]</code></p>
+                    <p>The function receives ONE array parameter, not multiple separate parameters!</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>2. Rest with Named Parameters</h3>
+                <pre><code>// First parameters are named, rest collects remaining
+function greet(greeting, ...names) {
+    console.log("Greeting:", greeting);
+    console.log("Names:", names);
+    
+    names.forEach(name => {
+        console.log(`${greeting}, ${name}!`);
+    });
+}
+
+greet("Hello", "Alice", "Bob", "Charlie");
+// Output:
+// Greeting: Hello
+// Names: ["Alice", "Bob", "Charlie"]
+// Hello, Alice!
+// Hello, Bob!
+// Hello, Charlie!</code></pre>
+                <div class="output">Greeting: Hello</div>
+                <div class="output">Names: ["Alice", "Bob", "Charlie"]</div>
+                <div class="output">Hello, Alice!</div>
+                <div class="output">Hello, Bob!</div>
+                <div class="output">Hello, Charlie!</div>
+                
+                <div class="warning-box">
+                    <strong>Important Rule</strong>
+                    <p>Rest parameter MUST be the LAST parameter in a function!</p>
+                    <p>✅ Valid: <code>function(a, b, ...rest)</code></p>
+                    <p>❌ Invalid: <code>function(...rest, a, b)</code></p>
+                    <p>Only ONE rest parameter is allowed per function.</p>
+                </div>
+            </div>
+
+            <div class="array-section">
+                <h3>3. Rest in Array Destructuring</h3>
+                <pre><code>let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+// Rest collects remaining elements
+let [first, second, ...remaining] = numbers;
+
+console.log(first);       // Output: 1
+console.log(second);      // Output: 2
+console.log(remaining);   // Output: [3, 4, 5, 6, 7, 8, 9, 10]
+
+// Real-world example
+let tasks = ["Wake up", "Exercise", "Breakfast", "Work", "Lunch", "More work"];
+let [morning, exercise, ...dailyTasks] = tasks;
+
+console.log(morning);      // Output: Wake up
+console.log(exercise);     // Output: Exercise
+console.log(dailyTasks);   // Output: ["Breakfast", "Work", "Lunch", "More work"]</code></pre>
+                <div class="output">1</div>
+                <div class="output">2</div>
+                <div class="output">[3, 4, 5, 6, 7, 8, 9, 10]</div>
+                <div class="output">Wake up</div>
+                <div class="output">Exercise</div>
+                <div class="output">["Breakfast", "Work", "Lunch", "More work"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>4. Rest in Object Destructuring</h3>
+                <pre><code>let person = {
+    name: "Alice",
+    age: 25,
+    city: "New York",
+    country: "USA",
+    occupation: "Developer"
+};
+
+// Rest collects remaining properties
+let { name, age, ...otherInfo } = person;
+
+console.log(name);        // Output: Alice
+console.log(age);         // Output: 25
+console.log(otherInfo);   // Output: { city: "New York", country: "USA", occupation: "Developer" }
+
+// Practical: Separating sensitive data
+let user = {
+    username: "alice123",
+    password: "secret",
+    email: "alice@example.com",
+    avatar: "profile.jpg"
+};
+
+let { password, ...publicProfile } = user;
+console.log(publicProfile);  // Without password!
+// Output: { username: "alice123", email: "alice@example.com", avatar: "profile.jpg" }</code></pre>
+                <div class="output">Alice</div>
+                <div class="output">25</div>
+                <div class="output">{ city: "New York", country: "USA", occupation: "Developer" }</div>
+                <div class="output">{ username: "alice123", email: "alice@example.com", avatar: "profile.jpg" }</div>
+            </div>
+
+            <div class="array-section">
+                <h3>5. Practical Example - Shopping List</h3>
+                <pre><code>function createList(title, ...items) {
+    console.log(`${title}:`);
+    console.log(`Total items: ${items.length}`);
+    
+    items.forEach((item, index) => {
+        console.log(`  ${index + 1}. ${item}`);
+    });
+}
+
+createList("Shopping List", "Milk", "Bread", "Eggs", "Butter");
+// Output:
+// Shopping List:
+// Total items: 4
+//   1. Milk
+//   2. Bread
+//   3. Eggs
+//   4. Butter</code></pre>
+                <div class="output">Shopping List:</div>
+                <div class="output">Total items: 4</div>
+                <div class="output">  1. Milk</div>
+                <div class="output">  2. Bread</div>
+                <div class="output">  3. Eggs</div>
+                <div class="output">  4. Butter</div>
+            </div>
+
+            <div class="array-section">
+                <h3>6. Combining Spread and Rest</h3>
+                <pre><code>// Rest collects arguments, spread expands array
+function filterNumbers(minValue, ...numbers) {
+    console.log("Min value:", minValue);
+    console.log("Numbers (rest collected):", numbers);
+    
+    return numbers.filter(num => num >= minValue);
+}
+
+let myNumbers = [10, 25, 50, 75, 100];
+let filtered = filterNumbers(50, ...myNumbers);  // Spread array, rest collects
+
+console.log("Filtered:", filtered);
+// Output: [50, 75, 100]</code></pre>
+                <div class="output">Min value: 50</div>
+                <div class="output">Numbers (rest collected): [10, 25, 50, 75, 100]</div>
+                <div class="output">Filtered: [50, 75, 100]</div>
+                
+                <div class="tip-box">
+                    <strong>Understanding the Flow</strong>
+                    <p>1. <code>...myNumbers</code> spreads array into: <code>10, 25, 50, 75, 100</code></p>
+                    <p>2. <code>...numbers</code> collects them back into: <code>[10, 25, 50, 75, 100]</code></p>
+                    <p>Same syntax, different contexts!</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>🎯 Spread vs Rest - Quick Comparison</strong>
+                <table style="width: 100%; margin-top: 15px; background: white;">
+                    <thead>
+                        <tr>
+                            <th style="text-align: left; padding: 10px;">Aspect</th>
+                            <th style="text-align: left; padding: 10px;">Spread (...)</th>
+                            <th style="text-align: left; padding: 10px;">Rest (...)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Purpose</strong></td>
+                            <td style="padding: 10px;">Expands/Unpacks</td>
+                            <td style="padding: 10px;">Collects/Packs</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Direction</strong></td>
+                            <td style="padding: 10px;">Array → Elements (OUT)</td>
+                            <td style="padding: 10px;">Elements → Array (IN)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Used In</strong></td>
+                            <td style="padding: 10px;">Function calls, Array/Object literals</td>
+                            <td style="padding: 10px;">Function parameters, Destructuring</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Example</strong></td>
+                            <td style="padding: 10px;"><code>func(...arr)</code></td>
+                            <td style="padding: 10px;"><code>function(...args)</code></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Position</strong></td>
+                            <td style="padding: 10px;">Can use multiple times</td>
+                            <td style="padding: 10px;">Must be last parameter</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip-box">
+                <strong>Memory Trick</strong>
+                <p><strong>SPREAD = EXPLOSION 💥</strong> - One thing becomes many (expands outward)</p>
+                <p><strong>REST = COLLECTION 📦</strong> - Many things become one (gathers inward)</p>
+                <p><strong>Context matters:</strong> Same <code>...</code> syntax, but WHERE you use it determines behavior!</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>Common Mistakes to Avoid</strong>
+                <p>❌ <code>function(...rest, a, b)</code> - Rest must be LAST</p>
+                <p>❌ <code>function(...rest1, ...rest2)</code> - Only ONE rest parameter</p>
+                <p>❌ <code>let arr = ...numbers;</code> - Can't spread into variable directly</p>
+                <p>✅ <code>function(a, b, ...rest)</code> - Correct rest usage</p>
+                <p>✅ <code>let arr = [...numbers];</code> - Correct spread usage</p>
+            </div>
+
+            <h2>Array Sorting</h2>
+            <p>Sort arrays alphabetically, numerically, or with custom logic.</p>
+
+            <div class="array-section">
+                <h3>Sorting Strings</h3>
+                <pre><code>let names = ["Charlie", "Alice", "Bob", "David"];
+
+// Sort alphabetically
+names.sort();
+console.log(names);
+// Output: ["Alice", "Bob", "Charlie", "David"]
+
+// Reverse sort
+names.reverse();
+console.log(names);
+// Output: ["David", "Charlie", "Bob", "Alice"]</code></pre>
+                <div class="output">["Alice", "Bob", "Charlie", "David"]</div>
+                <div class="output">["David", "Charlie", "Bob", "Alice"]</div>
+            </div>
+
+            <div class="array-section">
+                <h3>Sorting Numbers</h3>
+                <pre><code>let numbers = [3, 1, 4, 1, 5, 9, 2, 6];
+
+// WRONG: Default sort converts to strings
+numbers.sort();
+console.log(numbers);
+// Output: [1, 1, 2, 3, 4, 5, 6, 9] (works but unreliable for larger numbers)
+
+// CORRECT: Use compare function for numbers
+numbers.sort(function(a, b) {
+    return a - b; // Ascending order
+});
+console.log(numbers);
+// Output: [1, 1, 2, 3, 4, 5, 6, 9]
+
+// Descending order
+numbers.sort(function(a, b) {
+    return b - a; // Descending order
+});
+console.log(numbers);
+// Output: [9, 6, 5, 4, 3, 2, 1, 1]</code></pre>
+                <div class="output">[1, 1, 2, 3, 4, 5, 6, 9]</div>
+                <div class="output">[1, 1, 2, 3, 4, 5, 6, 9]</div>
+                <div class="output">[9, 6, 5, 4, 3, 2, 1, 1]</div>
+                
+                <div class="warning-box">
+                    <strong>Important</strong>
+                    <p>Always use a compare function for sorting numbers! Without it, numbers are converted to strings and sorted alphabetically (10 comes before 2).</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>🎯 Array Methods Summary</strong>
+                <p><strong>Mutating (change original):</strong> push, pop, shift, unshift, splice, sort, reverse</p>
+                <p><strong>Non-mutating (return new array):</strong> slice, concat, map, filter</p>
+                <p><strong>Iteration:</strong> forEach, map, filter</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>Best Practices</strong>
+                <p>✓ Use const for arrays you don't want to reassign</p>
+                <p>✓ Prefer non-mutating methods when possible</p>
+                <p>✓ Use map() for transformations, filter() for selections</p>
+                <p>✓ Always use compare function when sorting numbers</p>
+                <p>✓ Check array length before accessing elements</p>
+            </div>
+        </div>
+    </div>
+
+<script src="arrary.js"></script>
+</body>
+</html>
+   

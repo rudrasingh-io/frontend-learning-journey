@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add & Change Elements with JavaScript</title>
+    <link rel="stylesheet" href="add&change.css">
+    <style>
+        /* Base Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Header Styling */
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Box Container Styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Box Styling */
+        div[id^="box"] {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        div[id^="box"]:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        div[id^="box"] p {
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* List Styling */
+        #myList {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            list-style-position: inside;
+        }
+
+        #myList li {
+            font-size: 1.2em;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        #myList li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Special Classes for Dynamic Elements */
+        .highlight {
+            background-color: #fff3cd !important;
+            border: 2px solid #ffc107 !important;
+        }
+
+        .rounded {
+            border-radius: 15px !important;
+        }
+
+        .myClass {
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            div[id^="box"], #myList {
+                padding: 15px;
+            }
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Add & Change Elements Demo</h1>
+        
+        <div class="info-box">
+            <h3>📚 What This Demo Shows:</h3>
+            <ul>
+                <li>Creating new HTML elements dynamically</li>
+                <li>Adding attributes and inline styles with JavaScript</li>
+                <li>Appending, prepending, and inserting elements</li>
+                <li>Modifying existing element content and styles</li>
+                <li>Working with CSS classes dynamically</li>
+            </ul>
+        </div>
+
+        <div id="box1">
+            <p>This is Box1.</p>
+        </div>
+        
+        <div id="box2">
+            <p>This is Box2.</p>
+        </div>
+        
+        <div id="box3">
+            <p>This is Box3.</p>
+        </div>
+        
+        <div id="box4">
+            <p>This is Box4.</p>
+        </div>
+
+        <h2>🍎 Fruit List</h2>
+
+        <ol id="myList">
+            <li id="apple">Apple</li>
+            <li id="orange">Orange</li>
+            <li id="banana">Banana</li>
+            <li id="cherry">Cherry</li>
+        </ol>
+    </div>
+
+    <script src="add&change.js"></script>
+</body>
+</html>

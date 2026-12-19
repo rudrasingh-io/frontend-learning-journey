@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Methods in JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header > p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .method-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "📌";
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .method-card > p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-left: 5px solid #667eea;
+            margin: 10px 0;
+        }
+
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .info-box strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #856404;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .quick-ref {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .quick-ref:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-ref h3 {
+            color: #667eea;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .quick-ref p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .method-card {
+                padding: 15px;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 15px;
+            }
+
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 String Methods in JavaScript</h1>
+            <p>JavaScript provides a variety of built-in methods to manipulate and work with strings. Master these essential string operations!</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <strong>💡 About String Methods</strong>
+                <p>Strings in JavaScript are immutable, meaning these methods return new strings rather than modifying the original. Below are 25 commonly used string methods with examples.</p>
+            </div>
+
+    <h2>1. length</h2>
+    <p>Returns the length of the string.</p>
+    <pre><code>let str = "Hello, World!";
+     console.log(str.length); // Output: 13</code></pre>
+
+            <div class="method-card">
+                <h2>2. toUpperCase()</h2>
+                <p>Converts the string to uppercase letters.</p>
+                <pre><code>let str2 = "Hello, World!";
+console.log(str2.toUpperCase()); // Output: "HELLO, WORLD!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>3. toLowerCase()</h2>
+                <p>Converts the string to lowercase letters.</p>
+                <pre><code>let str3 = "Hello, World!";
+console.log(str3.toLowerCase()); // Output: "hello, world!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>4. charAt(index)</h2>
+                <p>Returns the character at the specified index.</p>
+                <pre><code>let str4 = "Hello, World!";
+console.log(str4.charAt(0)); // Output: "H"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>5. indexOf(substring)</h2>
+                <p>Returns the index of the first occurrence of the specified substring, or -1 if not found.</p>
+                <pre><code>let str5 = "Hello, World!";
+console.log(str5.indexOf("World")); // Output: 7</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>6. slice(start, end)</h2>
+                <p>Extracts a section of the string and returns it as a new string.</p>
+                <pre><code>let str6 = "Hello, World!";
+console.log(str6.slice(0, 5)); // Output: "Hello"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>7. replace(searchValue, newValue)</h2>
+                <p>Replaces the first occurrence of a specified value with another value.</p>
+                <pre><code>let str7 = "Hello, World!";
+console.log(str7.replace("World", "JavaScript")); // Output: "Hello, JavaScript!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>8. split(separator)</h2>
+                <p>Splits the string into an array of substrings based on the specified separator.</p>
+                <pre><code>let str8 = "Hello, World!";
+console.log(str8.split(", ")); // Output: ["Hello", "World!"]</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>9. trim()</h2>
+                <p>Removes whitespace from both ends of the string.</p>
+                <pre><code>let str9 = "   Hello, World!   ";
+console.log(str9.trim()); // Output: "Hello, World!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>10. includes(substring)</h2>
+                <p>Checks if the string contains the specified substring and returns true or false.</p>
+                <pre><code>let str10 = "Hello, World!";
+console.log(str10.includes("World")); // Output: true</code></pre>
+            </div>
+            <div class="method-card">
+                <h2>11. repeat(count)</h2>
+                <p>Returns a new string that repeats the original string a specified number of times.</p>
+                <pre><code>let str11 = "Hello! ";
+console.log(str11.repeat(3)); // Output: "Hello! Hello! Hello! "</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>12. startsWith(substring)</h2>
+                <p>Checks if the string starts with the specified substring and returns true or false.</p>
+                <pre><code>let str12 = "Hello, World!";
+console.log(str12.startsWith("Hello")); // Output: true</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>13. endsWith(substring)</h2>
+                <p>Checks if the string ends with the specified substring and returns true or false.</p>
+                <pre><code>let str13 = "Hello, World!";
+console.log(str13.endsWith("World!")); // Output: true</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>14. substring(start, end)</h2>
+                <p>Returns a portion of the string between the specified start and end indices.</p>
+                <pre><code>let str14 = "Hello, World!";
+console.log(str14.substring(0, 5)); // Output: "Hello"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>15. concat(string1, string2, ...)</h2>
+                <p>Combines two or more strings and returns a new string.</p>
+                <pre><code>let str15a = "Hello, ";
+let str15b = "World!";
+console.log(str15a.concat(str15b)); // Output: "Hello, World!"</code></pre>
+            </div>
+            <div class="method-card">
+                <h2>16. match(regex)</h2>
+                <p>Retrieves the matches of a string against a regular expression.</p>
+                <pre><code>let str16 = "The rain in SPAIN stays mainly in the plain";
+console.log(str16.match(/ain/g)); // Output: ["ain", "ain", "ain"]</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>17. search(regex)</h2>
+                <p>Searches for a match between the string and a regular expression, returning the index of the first match or -1 if not found.</p>
+                <pre><code>let str17 = "The rain in SPAIN stays mainly in the plain";
+console.log(str17.search(/SPAIN/)); // Output: 12</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>18. toString()</h2>
+                <p>Converts a string object to a primitive string.</p>
+                <pre><code>let str18 = new String("Hello, World!");
+console.log(str18.toString()); // Output: "Hello, World!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>19. valueOf()</h2>
+                <p>Returns the primitive value of a string object.</p>
+                <pre><code>let str19 = new String("Hello, World!");
+console.log(str19.valueOf()); // Output: "Hello, World!"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>20. padStart(targetLength, padString)</h2>
+                <p>Pads the current string with another string (multiple times, if needed) until the resulting string reaches the given length. The padding is applied from the start of the current string.</p>
+                <pre><code>let str20 = "5";
+console.log(str20.padStart(3, '0')); // Output: "005"</code></pre>
+            </div>
+            <div class="method-card">
+                <h2>21. padEnd(targetLength, padString)</h2>
+                <p>Pads the current string with another string (multiple times, if needed) until the resulting string reaches the given length. The padding is applied from the end of the current string.</p>
+                <pre><code>let str21 = "5";
+console.log(str21.padEnd(3, '0')); // Output: "500"</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>22. localeCompare(otherString)</h2>
+                <p>Compares two strings in the current locale and returns a number indicating whether the reference string comes before, after, or is the same as the given string.</p>
+                <pre><code>let str22a = "apple";
+let str22b = "banana";
+console.log(str22a.localeCompare(str22b)); // Output: -1 (apple comes before banana)</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>23. lastIndexOf(substring)</h2>
+                <p>Returns the index of the last occurrence of the specified substring, or -1 if not found.</p>
+                <pre><code>let str23 = "Hello, World! Hello!";
+console.log(str23.lastIndexOf("Hello")); // Output: 13</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>24. search(regex)</h2>
+                <p>Searches for a match between the string and a regular expression, returning the index of the first match or -1 if not found.</p>
+                <pre><code>let str24 = "The rain in SPAIN stays mainly in the plain";
+console.log(str24.search(/SPAIN/)); // Output: 12</code></pre>
+            </div>
+
+            <div class="method-card">
+                <h2>25. matchAll(regex)</h2>
+                <p>Returns an iterator of all results matching a string against a regular expression, including capturing groups.</p>
+                <pre><code>let str25 = "The rain in SPAIN stays mainly in the plain";
+let regex = /ain/g;
+let matches = str25.matchAll(regex);
+for (const match of matches) {
+    console.log(match[0]); // Output: "ain" (three times)
+}</code></pre>
+            </div>
+
+            <div class="method-card" style="background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); border-left: 5px solid #9c27b0;">
+                <h2 style="color: #9c27b0;">🔗 Method Chaining</h2>
+                <p>Multiple methods can be called in sequence (chained together). Each method returns a new string that the next method operates on. This creates powerful one-line transformations!</p>
+                <pre><code>// Example: Clean and transform user input
+let input = "  Hello, World!  ";
+let result = input.trim().toUpperCase().replace('WORLD', 'JAVASCRIPT').split(', ')[1];
+console.log(result); // Output: "JAVASCRIPT!"
+
+// Step-by-step breakdown:
+// 1. trim() removes spaces: "Hello, World!"
+// 2. toUpperCase() converts: "HELLO, WORLD!"
+// 3. replace() changes: "HELLO, JAVASCRIPT!"
+// 4. split(', ') creates array: ["HELLO", "JAVASCRIPT!"]
+// 5. [1] gets second element: "JAVASCRIPT!"</code></pre>
+            </div>
+
+            <div class="interactive-section" style="margin-top: 40px; padding-top: 40px; border-top: 3px solid #e0e0e0;">
+                <h2 style="text-align: center; color: #667eea; margin-bottom: 30px; font-size: 2rem;">🎮 Try Method Chaining!</h2>
+                
+                <div class="method-card" style="background: white; border: 3px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Interactive String Transformer</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Enter any text and see how method chaining transforms it step by step:</p>
+                    
+                    <input type="text" id="chainInput" placeholder="Enter text (e.g., '  hello world  ')" 
+                           style="width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; margin-bottom: 15px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                    
+                    <button id="transformBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 30px; font-size: 1.05rem; font-weight: 600; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); width: 100%; margin-bottom: 20px; transition: all 0.3s ease;">
+                        ✨ Transform with Method Chaining
+                    </button>
+                    
+                    <div id="chainSteps" style="background: #f8f9fa; padding: 20px; border-radius: 10px; display: none;">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">🔄 Transformation Steps:</h4>
+                        <div id="stepsList" style="font-family: 'Courier New', monospace; line-height: 2;"></div>
+                        <div id="finalResult" style="margin-top: 20px; padding: 15px; background: white; border: 3px solid #667eea; border-radius: 8px; font-size: 1.2rem; font-weight: 600; text-align: center; color: #667eea;"></div>
+                    </div>
+
+                    <div style="margin-top: 25px; padding: 15px; background: #e7f3ff; border-left: 4px solid #2196f3; border-radius: 8px;">
+                        <strong style="color: #1976d2; display: block; margin-bottom: 8px;">💡 Method Chain Applied:</strong>
+                        <code style="background: white; color: #d63384; padding: 8px; display: block; border-radius: 5px; font-size: 0.9rem;">
+                            input.trim().toLowerCase().replace(' ', '-').toUpperCase().slice(0, 10)
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Console Output Available!</strong>
+                <p>Press <code style="background: white; color: #856404; border: 1px solid #856404;">F12</code> to open Developer Tools and see all string method examples in action in the console!</p>
+            </div>
+        </div>
+    </div>
+
+<script src="stringmethord.js"></script>
+<script>
+// Interactive Method Chaining Demo
+const chainInput = document.getElementById('chainInput');
+const transformBtn = document.getElementById('transformBtn');
+const chainSteps = document.getElementById('chainSteps');
+const stepsList = document.getElementById('stepsList');
+const finalResult = document.getElementById('finalResult');
+
+transformBtn.onclick = function() {
+    const input = chainInput.value;
+    
+    if (!input) {
+        alert('⚠️ Please enter some text first!');
+        return;
+    }
+    
+    // Show the steps container
+    chainSteps.style.display = 'block';
+    
+    // Clear previous steps
+    stepsList.innerHTML = '';
+    
+    // Step-by-step transformation
+    let step1 = input;
+    let step2 = step1.trim();
+    let step3 = step2.toLowerCase();
+    let step4 = step3.replace(' ', '-');
+    let step5 = step4.toUpperCase();
+    let step6 = step5.slice(0, 10);
+    
+    // Create step-by-step display
+    const steps = [
+        { num: 0, method: 'Original', result: `"${step1}"`, color: '#666' },
+        { num: 1, method: '.trim()', result: `"${step2}"`, color: '#667eea', desc: 'Removes whitespace from both ends' },
+        { num: 2, method: '.toLowerCase()', result: `"${step3}"`, color: '#4caf50', desc: 'Converts to lowercase' },
+        { num: 3, method: `.replace(' ', '-')`, result: `"${step4}"`, color: '#ff9800', desc: 'Replaces first space with hyphen' },
+        { num: 4, method: '.toUpperCase()', result: `"${step5}"`, color: '#f44336', desc: 'Converts to uppercase' },
+        { num: 5, method: '.slice(0, 10)', result: `"${step6}"`, color: '#9c27b0', desc: 'Takes first 10 characters' }
+    ];
+    
+    steps.forEach(step => {
+        const stepDiv = document.createElement('div');
+        stepDiv.style.marginBottom = '12px';
+        stepDiv.style.padding = '10px';
+        stepDiv.style.background = 'white';
+        stepDiv.style.borderRadius = '6px';
+        stepDiv.style.borderLeft = `4px solid ${step.color}`;
+        
+        if (step.num === 0) {
+            stepDiv.innerHTML = `
+                <strong style="color: ${step.color};">📝 ${step.method}:</strong><br>
+                <span style="color: #333;">${step.result}</span>
+            `;
+        } else {
+            stepDiv.innerHTML = `
+                <strong style="color: ${step.color};">Step ${step.num}: ${step.method}</strong><br>
+                <span style="color: #666; font-size: 0.85rem;">${step.desc}</span><br>
+                <span style="color: #333;">Result: ${step.result}</span>
+            `;
+        }
+        
+        stepsList.appendChild(stepDiv);
+    });
+    
+    // Show final result
+    finalResult.innerHTML = `🎯 Final Result: <span style="color: #9c27b0;">"${step6}"</span>`;
+    
+    // Add animation
+    chainSteps.style.animation = 'popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+    
+    console.log('=== METHOD CHAINING EXAMPLE ===');
+    console.log('Original:', step1);
+    console.log('After trim():', step2);
+    console.log('After toLowerCase():', step3);
+    console.log('After replace():', step4);
+    console.log('After toUpperCase():', step5);
+    console.log('After slice():', step6);
+};
+
+// Enter key support
+chainInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') transformBtn.click();
+});
+
+// Add hover effect to button
+transformBtn.onmouseover = function() {
+    this.style.transform = 'translateY(-2px)';
+    this.style.boxShadow = '0 8px 25px rgba(102, 126, 234, 0.5)';
+};
+
+transformBtn.onmouseout = function() {
+    this.style.transform = 'translateY(0)';
+    this.style.boxShadow = '0 5px 15px rgba(102, 126, 234, 0.4)';
+};
+</script>
+</body>
+</html>
+</body>
+</html>

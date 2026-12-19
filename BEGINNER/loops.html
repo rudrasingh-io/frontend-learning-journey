@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Loops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin: 30px 0 20px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "🔁";
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+            padding: 15px;
+            background: linear-gradient(120deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        ul li {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+
+        ul li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        ul li strong {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-left: 5px solid #667eea;
+            margin: 15px 0;
+        }
+
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .loop-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #764ba2;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .loop-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .advantage-disadvantage {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .advantage {
+            background: #e7f9ed;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .advantage h4 {
+            color: #4caf50;
+        }
+
+        .advantage h4::before {
+            content: "✅ ";
+        }
+
+        .disadvantage {
+            background: #ffeef0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+        }
+
+        .disadvantage h4 {
+            color: #f44336;
+        }
+
+        .disadvantage h4::before {
+            content: "⚠️ ";
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .info-box strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #856404;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .best-practices {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin: 30px 0;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .example {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 20px;
+        }
+
+        .keyword-section {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #ff9800;
+            margin: 30px 0;
+        }
+
+        .keyword-section strong {
+            color: #e65100;
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .keyword-section p {
+            margin-bottom: 20px;
+        }
+
+        .keyword-section h4 {
+            color: #ff9800;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .advantage-disadvantage {
+                grid-template-columns: 1fr;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Loops in JavaScript</h1>
+            <p>Loops are used to execute a block of code repeatedly until a specified condition is met. Master the three main loop types!</p>
+        </div>
+
+        <div class="content">
+            <h2>Types of Loops</h2>
+            <ul>
+                <li><strong>for loop</strong>: Executes a block of code a specific number of times.</li>
+                <li><strong>while loop</strong>: Executes a block of code as long as a specified condition is true.</li>
+                <li><strong>do...while loop</strong>: Executes a block of code once, and then repeats the loop as long as a specified condition is true.</li>
+            </ul>
+
+            <h2>📝 Loop Examples & Details</h2>
+
+            <div class="loop-section">
+                <h3>1️⃣ For Loop</h3>
+                <pre><code>for (let i = 0; i < 5; i++) {
+    console.log("Iteration:", i);
+}</code></pre>
+                <p>This loop will print the numbers 0 to 4.</p>
+                
+                <div class="advantage-disadvantage">
+                    <div class="advantage">
+                        <h4>Advantages</h4>
+                        <p>The for loop is concise and easy to read, making it a good choice for iterating a specific number of times.</p>
+                    </div>
+                    <div class="disadvantage">
+                        <h4>Disadvantages</h4>
+                        <p>If the number of iterations is not known beforehand, a while loop may be more appropriate.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loop-section">
+                <h3>2️⃣ While Loop</h3>
+                <pre><code>let j = 0;
+while (j < 5) {
+    console.log("Iteration:", j);
+    j++;
+}</code></pre>
+                <p>This loop will also print the numbers 0 to 4.</p>
+                
+                <div class="advantage-disadvantage">
+                    <div class="advantage">
+                        <h4>Advantages</h4>
+                        <p>The while loop is flexible and can be used when the number of iterations is not known beforehand.</p>
+                    </div>
+                    <div class="disadvantage">
+                        <h4>Disadvantages</h4>
+                        <p>If the condition never becomes false, it can lead to an infinite loop, which can crash the program.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loop-section">
+                <h3>3️⃣ Do...While Loop</h3>
+                <pre><code>let k = 0;
+do {
+    console.log("Iteration:", k);
+    k++;
+} while (k < 5);</code></pre>
+                <p>This loop will print the numbers 0 to 4 as well.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Important Note:</strong>
+                    <p>The <code style="background: white; color: #1976d2; border: 1px solid #2196f3;">do...while</code> loop guarantees that the code block will execute at least once, even if the condition is false initially.</p>
+                </div>
+                
+                <div class="advantage-disadvantage">
+                    <div class="advantage">
+                        <h4>Advantages</h4>
+                        <p>The do...while loop is useful when you want to ensure that the code block runs at least once, regardless of the condition.</p>
+                    </div>
+                    <div class="disadvantage">
+                        <h4>Disadvantages</h4>
+                        <p>It can lead to unexpected behavior if the condition is not carefully managed, as it will always execute the code block at least once.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="best-practices">
+                <h2>✨ Best Practices for Using Loops</h2>
+                <ul>
+                    <li>Always ensure that the loop has a valid termination condition to avoid infinite loops.</li>
+                    <li>Keep the loop body concise and focused on a single task.</li>
+                    <li>Consider using <code style="background: white; color: #667eea; border: 1px solid #667eea;">break</code> and <code style="background: white; color: #667eea; border: 1px solid #667eea;">continue</code> statements judiciously to control loop execution.</li>
+                </ul>
+            </div>
+
+            <h2>🔍 Difference Between Loop Types</h2>
+            <p>Each loop type has its own use cases and advantages:</p>
+            <ul>
+                <li><strong>for loop</strong>: Best when the number of iterations is known.</li>
+                <li><strong>while loop</strong>: Ideal for situations where the number of iterations is not known and depends on a condition.</li>
+                <li><strong>do...while loop</strong>: Useful when you want to ensure the loop body is executed at least once.</li>
+            </ul>
+
+            <h2>💡 Practical Example: While vs Do...While</h2>
+            
+            <div class="loop-section">
+                <h3>🔸 While Loop Example</h3>
+                <pre><code>let username = "";
+
+// If username is not defined, the loop will not run
+// Example: let username; (undefined) - won't run the loop
+
+// If username is defined (even as empty string), it will check condition first
+while (username !== "") {
+    username = prompt("Enter your username:");
+    if (username === "admin") {
+        console.log("Welcome, admin!");
+    }
+}
+
+// Note: If username is empty (""), the condition is false
+// So the loop body NEVER executes</code></pre>
+                <p><strong>Key Point:</strong> The while loop checks the condition BEFORE executing. If the initial value doesn't meet the condition, the loop never runs.</p>
+            </div>
+
+            <div class="loop-section">
+                <h3>🔸 Do...While Loop Example</h3>
+                <pre><code>// Case 1: undefined variable
+let username;
+// or
+// Case 2: defined but empty string
+// let username = "";
+
+// Will run at least once even if username is undefined or defined
+// This guarantees the prompt appears at least once
+do {
+    username = prompt("Enter your username:");
+    if (username === "admin") {
+        console.log("Welcome, admin!");
+    }
+} while (username !== "");
+
+// Note: The code block executes FIRST, then checks condition
+// This ensures the prompt shows up at least once</code></pre>
+                <p><strong>Key Point:</strong> The do...while loop executes the code FIRST, then checks the condition. It always runs at least once, making it perfect for user input scenarios.</p>
+            </div>
+
+            <h2>⚡ Loop Control: Break & Continue</h2>
+            
+            <div class="keyword-section">
+                <strong>🎯 What are Break and Continue?</strong>
+                <p>The <code style="background: white; color: #ff9800; border: 1px solid #ff9800;">continue</code> statement skips the current iteration and moves to the next one, while the <code style="background: white; color: #ff9800; border: 1px solid #ff9800;">break</code> statement exits the loop entirely.</p>
+            </div>
+
+            <div class="loop-section">
+                <h3>🔸 Continue Statement Example</h3>
+                <p><strong>Purpose:</strong> Skip specific iterations but continue looping.</p>
+                <pre><code>// Skip even numbers and only log odd numbers
+for (let i = 0; i < 10; i++) {
+    if (i % 2 === 0) {
+        continue; // Skip even numbers
+    }
+    console.log(i); // Only odd numbers will be logged
+}</code></pre>
+                <p><strong>Output:</strong> 1, 3, 5, 7, 9</p>
+                <p><strong>Explanation:</strong> When <code style="background: white; color: #667eea; border: 1px solid #667eea;">continue</code> is encountered, the loop skips the remaining code in the current iteration and jumps to the next iteration.</p>
+            </div>
+
+            <div class="loop-section">
+                <h3>🔸 Break Statement Example</h3>
+                <p><strong>Purpose:</strong> Exit the loop completely when a condition is met.</p>
+                <pre><code>// Exit the loop when i reaches 5
+for (let i = 0; i < 10; i++) {
+    if (i === 5) {
+        break; // Exit the loop when i is 5
+    }
+    console.log(i);
+}</code></pre>
+                <p><strong>Output:</strong> 0, 1, 2, 3, 4</p>
+                <p><strong>Explanation:</strong> When <code style="background: white; color: #667eea; border: 1px solid #667eea;">break</code> is encountered, the loop terminates immediately, and no further iterations occur.</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Pro Tip: When to Use Break vs Continue</strong>
+                <ul style="margin-top: 15px; padding-left: 20px;">
+                    <li style="background: transparent; border: none; padding: 5px 0; margin: 10px 0;">Use <code style="background: white; color: #856404; border: 1px solid #ffc107;">break</code> when you've found what you're looking for and want to stop searching.</li>
+                    <li style="background: transparent; border: none; padding: 5px 0; margin: 10px 0;">Use <code style="background: white; color: #856404; border: 1px solid #ffc107;">continue</code> when you want to skip certain items but keep processing others.</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <strong>🎯 Conclusion</strong>
+                <p>Loops are essential for performing repetitive tasks in programming. Understanding how to use them effectively can greatly enhance your coding skills.</p>
+                <p>For more information, refer to the <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration" target="_blank">MDN Web Docs on Loops and Iteration</a>.</p>
+            </div>
+        </div>
+    </div>
+<script src="loops.js"></script>
+</body>
+</html>

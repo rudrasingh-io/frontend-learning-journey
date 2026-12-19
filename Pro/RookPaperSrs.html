@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Rock Paper Scissors - Classic Game</title>
+    <link rel="stylesheet" href="RookPaperSrs.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <h1>🎮 Rock Paper Scissors</h1>
+        <p class="tagline">The Classic Hand Game - Can You Beat the Computer?</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Game Info Section -->
+        <section class="info-section">
+            <h2>📚 About the Game</h2>
+            <div class="info-content">
+                <p>
+                    <strong>Rock Paper Scissors</strong> (also known as Roshambo) is a hand game usually played 
+                    between two people, in which each player simultaneously forms one of three shapes. 
+                    It's a game of chance with simple rules that has been popular for decades!
+                </p>
+                
+                <div class="history">
+                    <h3>🌍 Origin</h3>
+                    <p>
+                        The game originated in China and spread to Japan, where it's called "Jan-ken". 
+                        It became popular worldwide in the 20th century as a quick decision-making tool.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Rules Section -->
+        <section class="rules-section">
+            <h2>📖 Game Rules</h2>
+            <div class="rules-grid">
+                <div class="rule-card rock-card">
+                    <div class="icon">👊</div>
+                    <h3>Rock</h3>
+                    <p class="beats">Beats: Scissors ✂️</p>
+                    <p class="loses">Loses to: Paper 📄</p>
+                    <p class="description">Rock crushes scissors</p>
+                </div>
+
+                <div class="rule-card paper-card">
+                    <div class="icon">📄</div>
+                    <h3>Paper</h3>
+                    <p class="beats">Beats: Rock 👊</p>
+                    <p class="loses">Loses to: Scissors ✂️</p>
+                    <p class="description">Paper covers rock</p>
+                </div>
+
+                <div class="rule-card scissors-card">
+                    <div class="icon">✂️</div>
+                    <h3>Scissors</h3>
+                    <p class="beats">Beats: Paper 📄</p>
+                    <p class="loses">Loses to: Rock 👊</p>
+                    <p class="description">Scissors cut paper</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Play Section -->
+        <section class="how-to-play">
+            <h2>🎯 How to Play</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        <h3>Choose Your Move</h3>
+                        <p>Click on Rock 👊, Paper 📄, or Scissors ✂️ button</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        <h3>Computer Makes Choice</h3>
+                        <p>The computer randomly selects its move</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        <h3>Winner Determined</h3>
+                        <p>The winner is determined based on the rules above</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <div class="step-content">
+                        <h3>Score Updated</h3>
+                        <p>Your score or computer's score increases by 1</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Play Area -->
+        <section class="game-area">
+            <h2>🎲 Play Now!</h2>
+            
+            <!-- Score Display -->
+            <div class="score-display">
+                <div class="score-card player-score">
+                    <div class="score-label">👤 Your Score</div>
+                    <div class="score-value" id="user-score">0</div>
+                </div>
+                
+                <div class="score-divider">VS</div>
+                
+                <div class="score-card computer-score">
+                    <div class="score-label">🤖 Computer Score</div>
+                    <div class="score-value" id="computer-score">0</div>
+                </div>
+            </div>
+
+            <!-- Choice Buttons -->
+            <div class="choices">
+                <button class="choice" id="rock" title="Choose Rock">
+                    <span class="choice-icon">👊</span>
+                    <span class="choice-text">Rock</span>
+                </button>
+                <button class="choice" id="paper" title="Choose Paper">
+                    <span class="choice-icon">📄</span>
+                    <span class="choice-text">Paper</span>
+                </button>
+                <button class="choice" id="scissors" title="Choose Scissors">
+                    <span class="choice-icon">✂️</span>
+                    <span class="choice-text">Scissors</span>
+                </button>
+            </div>
+
+            <!-- Result Display -->
+            <div class="result-container">
+                <div id="result" class="result">
+                    <p class="result-text">Make your choice to start the game!</p>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="reset-btn" id="reset-btn" title="Reset the game">
+                🔄 Reset Game
+            </button>
+        </section>
+
+        <!-- Game Functionality Section -->
+        <section class="functionality-section">
+            <h2>⚙️ Game Functionality</h2>
+            <div class="functionality-grid">
+                <div class="func-card">
+                    <div class="func-icon">🎲</div>
+                    <h3>Random Selection</h3>
+                    <p>Computer uses <code>Math.random()</code> to randomly choose Rock, Paper, or Scissors</p>
+                </div>
+
+                <div class="func-card">
+                    <div class="func-icon">🧮</div>
+                    <h3>Winner Logic</h3>
+                    <p>The game compares player and computer choices using conditional statements (if/else)</p>
+                </div>
+
+                <div class="func-card">
+                    <div class="func-icon">📊</div>
+                    <h3>Score Tracking</h3>
+                    <p>Scores are stored in a JavaScript object and updated after each round</p>
+                </div>
+
+                <div class="func-card">
+                    <div class="func-icon">🎨</div>
+                    <h3>DOM Manipulation</h3>
+                    <p>Game uses <code>querySelector</code> and <code>addEventListener</code> to handle user interactions</p>
+                </div>
+
+                <div class="func-card">
+                    <div class="func-icon">🔄</div>
+                    <h3>Event Handling</h3>
+                    <p>Click events trigger game logic, update display, and calculate results</p>
+                </div>
+
+                <div class="func-card">
+                    <div class="func-icon">📝</div>
+                    <h3>Dynamic Updates</h3>
+                    <p>Results and scores update in real-time using <code>innerHTML</code> and <code>textContent</code></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Details -->
+        <section class="tech-section">
+            <h2>💻 Technical Implementation</h2>
+            <div class="tech-content">
+                <div class="tech-item">
+                    <h3>JavaScript Concepts Used:</h3>
+                    <ul>
+                        <li>✅ <strong>DOM Selection:</strong> <code>querySelector()</code>, <code>querySelectorAll()</code>, <code>getElementById()</code></li>
+                        <li>✅ <strong>Event Listeners:</strong> <code>addEventListener('click', callback)</code></li>
+                        <li>✅ <strong>Array Methods:</strong> <code>forEach()</code> for iteration</li>
+                        <li>✅ <strong>Random Generation:</strong> <code>Math.random()</code>, <code>Math.floor()</code></li>
+                        <li>✅ <strong>Conditional Logic:</strong> if/else statements for winner determination</li>
+                        <li>✅ <strong>Object Management:</strong> Score tracking with object properties</li>
+                        <li>✅ <strong>Template Literals:</strong> Dynamic string creation with backticks</li>
+                        <li>✅ <strong>Functions:</strong> Modular code organization</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <h3>HTML Features:</h3>
+                    <ul>
+                        <li>✅ Semantic HTML5 elements (section, header)</li>
+                        <li>✅ Accessible button elements with titles</li>
+                        <li>✅ Proper structure and organization</li>
+                    </ul>
+                </div>
+
+                <div class="tech-item">
+                    <h3>CSS Features:</h3>
+                    <ul>
+                        <li>✅ CSS Grid and Flexbox layouts</li>
+                        <li>✅ Gradient backgrounds</li>
+                        <li>✅ Animations and transitions</li>
+                        <li>✅ Responsive design</li>
+                        <li>✅ Interactive hover effects</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Statistics -->
+        <section class="stats-section">
+            <h2>📈 Game Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Games</div>
+                    <div class="stat-value" id="total-games">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value" id="win-rate">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Ties</div>
+                    <div class="stat-value" id="tie-count">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Info -->
+        <footer class="footer">
+            <p>🎮 Built with HTML, CSS, and JavaScript | Practice Project</p>
+            <p>Perfect for learning DOM manipulation and event handling!</p>
+        </footer>
+    </div>
+
+    <script src="RookPaperSrs.js"></script>
+</body>
+</html>

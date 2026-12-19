@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Events - Interactive Demo</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            line-height: 2;
+            color: #555;
+        }
+
+        .info-box code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #d63384;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Interactive Box */
+        #mybox {
+            background: white;
+            width: 300px;
+            height: 200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: move;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            user-select: none;
+            position: relative;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #mybox:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        /* Input Styling */
+        .input-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Event Log Panel */
+        .event-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .event-panel h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        #eventLog {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Key Display */
+        #keyDisplay {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid Layout */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .demo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .demo-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Status Display */
+        .status-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        .status-label {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .status-value {
+            color: #555;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Event Badges */
+        .event-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .event-badge.keyboard {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .event-badge.modifier {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .event-badge.arrow {
+            background: #28a745;
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Instructions */
+        .instructions {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed #667eea;
+            text-align: center;
+        }
+
+        .instructions p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .instructions strong {
+            color: #667eea;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            #mybox {
+                width: 250px;
+                height: 150px;
+                font-size: 1.2em;
+            }
+
+            #keyDisplay {
+                font-size: 2em;
+                padding: 30px;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Position Display */
+        #positionDisplay {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Keyboard Events - Interactive Demo</h1>
+
+        <!-- Event Information -->
+        <div class="info-box">
+            <h3>📚 About Keyboard Event Listeners</h3>
+            <ul>
+                <li><strong>Event Listener:</strong> A function that waits for keyboard events to occur</li>
+                <li><strong>Syntax:</strong> <code>document.addEventListener(event, callback)</code></li>
+                <li><strong>Keyboard Events:</strong> <code>keydown</code>, <code>keyup</code>, <code>keypress</code> (deprecated)</li>
+                <li><strong>Event Object Properties:</strong> <code>event.key</code>, <code>event.code</code>, <code>event.keyCode</code></li>
+                <li><strong>Modifier Keys:</strong> <code>event.ctrlKey</code>, <code>event.altKey</code>, <code>event.shiftKey</code>, <code>event.metaKey</code></li>
+            </ul>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <p><strong>👉 Try This:</strong></p>
+            <p>Press any key on your keyboard | Use Arrow Keys to move the box | Try Ctrl, Alt, Shift combinations</p>
+        </div>
+
+        <!-- Position Display -->
+        <div id="positionDisplay">
+            <div><strong>Box Position:</strong></div>
+            <div>X: <span id="posX">0</span>px</div>
+            <div>Y: <span id="posY">0</span>px</div>
+        </div>
+
+        <!-- Key Display -->
+        <h2>🎹 Press Any Key</h2>
+        <div id="keyDisplay">Press a key...</div>
+
+        <!-- Interactive Box Demo -->
+        <h2>🎮 Arrow Keys - Move the Box</h2>
+        <div class="info-box" style="text-align: center;">
+            <p style="color: #666; margin: 0;">
+                <strong>Use Arrow Keys (↑ ↓ ← →) to move the box around!</strong>
+            </p>
+        </div>
+        <div id="mybox">Use Arrow Keys ⬆️⬇️⬅️➡️</div>
+
+        <!-- Input Field Demo -->
+        <h2>✍️ Type in the Input Field</h2>
+        <div class="input-container">
+            <h3 style="color: #667eea; margin-bottom: 15px;">Live Keyboard Input</h3>
+            <input type="text" id="textInput" class="input-field" placeholder="Type something here...">
+            <textarea id="textArea" class="input-field" rows="4" placeholder="Or type in this textarea..."></textarea>
+        </div>
+
+        <!-- Event Status -->
+        <h2>📊 Keyboard Event Status</h2>
+        <div class="status-display">
+            <div class="status-item">
+                <span class="status-label">Last Event:</span>
+                <span class="status-value" id="lastEvent">None</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Key Pressed:</span>
+                <span class="status-value" id="keyPressed">None</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Key Code:</span>
+                <span class="status-value" id="keyCode">None</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Ctrl Key:</span>
+                <span class="status-value" id="ctrlKey">false</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Alt Key:</span>
+                <span class="status-value" id="altKey">false</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Shift Key:</span>
+                <span class="status-value" id="shiftKey">false</span>
+            </div>
+        </div>
+
+        <!-- Event Log -->
+        <h2>📝 Keyboard Event Log</h2>
+        <div class="event-panel">
+            <h3>Live Event Stream:</h3>
+            <div id="eventLog">
+                <strong>Event Log:</strong> (Press any key to see events)
+            </div>
+        </div>
+
+        <!-- Demo Grid -->
+        <div class="demo-grid">
+            <!-- Keyboard Events -->
+            <div class="demo-box">
+                <h4>Keyboard Events <span class="event-badge keyboard">KEY</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>keydown</code> - Key pressed down (repeats)</li>
+                    <li><code>keyup</code> - Key released</li>
+                    <li><code>keypress</code> - Deprecated, don't use</li>
+                </ul>
+            </div>
+
+            <!-- Modifier Keys -->
+            <div class="demo-box">
+                <h4>Modifier Keys <span class="event-badge modifier">MOD</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>event.ctrlKey</code> - Ctrl pressed?</li>
+                    <li><code>event.altKey</code> - Alt pressed?</li>
+                    <li><code>event.shiftKey</code> - Shift pressed?</li>
+                    <li><code>event.metaKey</code> - Win/Cmd pressed?</li>
+                </ul>
+            </div>
+
+            <!-- Arrow Keys -->
+            <div class="demo-box">
+                <h4>Arrow Keys <span class="event-badge arrow">ARROW</span></h4>
+                <ul style="line-height: 1.8; color: #555;">
+                    <li><code>ArrowUp</code> - Move up ⬆️</li>
+                    <li><code>ArrowDown</code> - Move down ⬇️</li>
+                    <li><code>ArrowLeft</code> - Move left ⬅️</li>
+                    <li><code>ArrowRight</code> - Move right ➡️</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Event Properties -->
+        <div class="info-box">
+            <h3>🔍 Keyboard Event Object Properties</h3>
+            <div class="demo-grid">
+                <div>
+                    <h4 style="color: #667eea;">Key Properties:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>event.key</code> - Character value ("a", "Enter")</li>
+                        <li><code>event.code</code> - Physical key ("KeyA")</li>
+                        <li><code>event.keyCode</code> - Numeric (deprecated)</li>
+                        <li><code>event.which</code> - Numeric (deprecated)</li>
+                        <li><code>event.repeat</code> - Is key held down?</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">Common Properties:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>event.type</code> - "keydown" or "keyup"</li>
+                        <li><code>event.target</code> - Element focused</li>
+                        <li><code>event.timeStamp</code> - When occurred</li>
+                        <li><code>event.preventDefault()</code> - Stop default</li>
+                        <li><code>event.stopPropagation()</code> - Stop bubble</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Keys -->
+        <div class="info-box">
+            <h3>🔑 Common Key Values</h3>
+            <div class="demo-grid">
+                <div>
+                    <h4 style="color: #667eea;">Special Keys:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>"Enter"</code> - Enter/Return key</li>
+                        <li><code>"Escape"</code> - Escape key</li>
+                        <li><code>" "</code> - Spacebar (single space)</li>
+                        <li><code>"Tab"</code> - Tab key</li>
+                        <li><code>"Backspace"</code> - Backspace</li>
+                        <li><code>"Delete"</code> - Delete key</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #667eea;">Arrow & Modifier Keys:</h4>
+                    <ul style="line-height: 1.8; color: #555;">
+                        <li><code>"ArrowUp"</code>, <code>"ArrowDown"</code></li>
+                        <li><code>"ArrowLeft"</code>, <code>"ArrowRight"</code></li>
+                        <li><code>"Shift"</code>, <code>"Control"</code></li>
+                        <li><code>"Alt"</code>, <code>"Meta"</code></li>
+                        <li>Letters: <code>"a"</code> to <code>"z"</code></li>
+                        <li>Numbers: <code>"0"</code> to <code>"9"</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="info-box">
+            <h3>💻 Keyboard Event Code Examples</h3>
+            <pre style="background: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto; line-height: 1.6;"><code>// Basic Keydown Listener
+document.addEventListener('keydown', (event) => {
+    console.log('Key pressed:', event.key);
+    console.log('Key code:', event.code);
+});
+
+// Detect Specific Key
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        console.log('Enter key pressed!');
+    }
+});
+
+// Keyboard Shortcuts (Ctrl + S)
+document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey && event.key === 's') {
+        event.preventDefault(); // Prevent browser save
+        console.log('Save shortcut triggered!');
+    }
+});
+
+// Arrow Key Movement
+document.addEventListener('keydown', (event) => {
+    if (event.key.startsWith('Arrow')) {
+        event.preventDefault(); // Prevent scrolling
+        
+        switch(event.key) {
+            case 'ArrowUp':
+                moveUp();
+                break;
+            case 'ArrowDown':
+                moveDown();
+                break;
+            case 'ArrowLeft':
+                moveLeft();
+                break;
+            case 'ArrowRight':
+                moveRight();
+                break;
+        }
+    }
+});
+
+// Input Field Event
+input.addEventListener('keyup', (event) => {
+    console.log('Input value:', event.target.value);
+});</code></pre>
+        </div>
+    </div>
+
+    <script src="KeyEvent.js"></script>
+</body>
+</html>

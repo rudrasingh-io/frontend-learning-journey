@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Array of Objects Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section > p {
+            font-size: 1.1em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.9em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .definition-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-block code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 2;
+            letter-spacing: 0.3px;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: 500;
+        }
+
+        .string {
+            color: #ce9178;
+            font-weight: 400;
+        }
+
+        .function {
+            color: #dcdcaa;
+            font-weight: 500;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .number {
+            color: #b5cea8;
+            font-weight: 500;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+        }
+
+        .output-box {
+            background: #f5f5f5;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 50px;
+        }
+
+        .visual-diagram {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-box {
+            display: inline-block;
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .array-item {
+            background: #e3f2fd;
+            border: 2px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .object-item {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px;
+            display: block;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .method-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+
+        .method-card h4 {
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.05em;
+            color: #e83e8c;
+            font-weight: 500;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 JavaScript Array of Objects</h1>
+            <p>Master Arrays Containing Object Elements</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction -->
+            <section class="section">
+                <h2>📚 What is an Array of Objects?</h2>
+                <div class="definition-box">
+                    <h3>Definition</h3>
+                    <p><strong>Array of Objects</strong> is a data structure where each element in the array is an object. This allows you to store collections of related data with multiple properties per item.</p>
+                    <p style="margin-top: 15px;"><strong>Structure:</strong></p>
+                    <code style="background: rgba(255,255,255,0.2); color: white; padding: 10px; display: block; margin-top: 10px; border-radius: 5px;">
+                        const array = [<br>
+                        &nbsp;&nbsp;{ prop1: value1, prop2: value2 },<br>
+                        &nbsp;&nbsp;{ prop1: value3, prop2: value4 }<br>
+                        ];
+                    </code>
+                </div>
+
+                <div class="visual-diagram">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">Array of Objects Structure</h3>
+                    <div class="array-item">
+                        <strong>Index 0</strong>
+                        <div class="object-item">{ name: "Apple", color: "red", calories: 95 }</div>
+                    </div>
+                    <div class="array-item">
+                        <strong>Index 1</strong>
+                        <div class="object-item">{ name: "Banana", color: "yellow", calories: 105 }</div>
+                    </div>
+                    <div class="array-item">
+                        <strong>Index 2</strong>
+                        <div class="object-item">{ name: "Cherry", color: "red", calories: 50 }</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Why Use Arrays of Objects?</strong>
+                    <ul>
+                        <li>Store structured data collections</li>
+                        <li>Represent lists of items with multiple properties</li>
+                        <li>Easy to iterate and manipulate</li>
+                        <li>Perfect for API data and databases</li>
+                        <li>Use powerful array methods (map, filter, reduce)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Creating Arrays of Objects -->
+            <section class="section">
+                <h2>🔨 Example 1: Creating an Array of Objects</h2>
+                <p>Let's create a fruits array where each fruit is an object:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">const</span> fruits = [
+    { 
+        name: <span class="string">"Apple"</span>, 
+        color: <span class="string">"red"</span>, 
+        calories: <span class="number">95</span> 
+    },
+    { 
+        name: <span class="string">"Banana"</span>, 
+        color: <span class="string">"yellow"</span>, 
+        calories: <span class="number">105</span> 
+    },
+    { 
+        name: <span class="string">"Cherry"</span>, 
+        color: <span class="string">"red"</span>, 
+        calories: <span class="number">50</span> 
+    }
+];
+
+<span class="comment">// Access array elements</span>
+<span class="keyword">console</span>.log(fruits[<span class="number">0</span>]);
+<span class="comment">// { name: "Apple", color: "red", calories: 95 }</span>
+
+<span class="comment">// Access object properties</span>
+<span class="keyword">console</span>.log(fruits[<span class="number">0</span>].name);
+<span class="comment">// "Apple"</span>
+
+<span class="keyword">console</span>.log(fruits[<span class="number">1</span>].color);
+<span class="comment">// "yellow"</span>
+
+<span class="keyword">console</span>.log(fruits[<span class="number">2</span>].calories);
+<span class="comment">// 50</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoCreate()">▶ Run Create Demo</button>
+                <div class="output-box" id="output1"></div>
+
+                <div class="tip-box">
+                    <strong>💡 Access Syntax:</strong>
+                    <ul>
+                        <li><code>array[index]</code> → Access the object at index</li>
+                        <li><code>array[index].property</code> → Access property of object at index</li>
+                        <li><code>array[0].name</code> → "Apple"</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Array Manipulation Methods -->
+            <section class="section">
+                <h2>🔧 Example 2: Array Manipulation Methods</h2>
+                <p>Add, remove, and modify elements in the array:</p>
+
+                <div class="method-card">
+                    <h4>push() - Add to End</h4>
+                    <div class="code-block">
+                        <code>
+fruits.<span class="function">push</span>({ 
+    name: <span class="string">"Grape"</span>, 
+    color: <span class="string">"purple"</span>, 
+    calories: <span class="number">70</span> 
+});
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>pop() - Remove from End</h4>
+                    <div class="code-block">
+                        <code>
+<span class="keyword">const</span> removed = fruits.<span class="function">pop</span>();
+<span class="comment">// Removes last element</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>unshift() - Add to Start</h4>
+                    <div class="code-block">
+                        <code>
+fruits.<span class="function">unshift</span>({ 
+    name: <span class="string">"Mango"</span>, 
+    color: <span class="string">"orange"</span>, 
+    calories: <span class="number">60</span> 
+});
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>shift() - Remove from Start</h4>
+                    <div class="code-block">
+                        <code>
+<span class="keyword">const</span> removed = fruits.<span class="function">shift</span>();
+<span class="comment">// Removes first element</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>splice() - Add/Remove at Position</h4>
+                    <div class="code-block">
+                        <code>
+<span class="comment">// Remove 1 element at index 2</span>
+fruits.<span class="function">splice</span>(<span class="number">2</span>, <span class="number">1</span>);
+
+<span class="comment">// Add element at index 1</span>
+fruits.<span class="function">splice</span>(
+    <span class="number">1</span>, 
+    <span class="number">0</span>, 
+    { name: <span class="string">"Kiwi"</span>, color: <span class="string">"green"</span>, calories: <span class="number">42</span> }
+);
+                        </code>
+                    </div>
+                </div>
+
+                <button class="demo-button" onclick="demoManipulation()">▶ Run Manipulation Demo</button>
+                <div class="output-box" id="output2"></div>
+            </section>
+
+            <!-- Array Methods -->
+            <section class="section">
+                <h2>🎯 Example 3: Powerful Array Methods</h2>
+                <p>Use functional programming methods to work with arrays of objects:</p>
+
+                <div class="method-card">
+                    <h4>map() - Transform Each Element</h4>
+                    <div class="code-block">
+                        <code>
+<span class="comment">// Extract all names</span>
+<span class="keyword">const</span> fruitNames = fruits.<span class="function">map</span>(fruit => fruit.name);
+<span class="comment">// ["Apple", "Banana", "Cherry"]</span>
+
+<span class="comment">// Extract all colors</span>
+<span class="keyword">const</span> colors = fruits.<span class="function">map</span>(fruit => fruit.color);
+<span class="comment">// ["red", "yellow", "red"]</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>filter() - Find Matching Elements</h4>
+                    <div class="code-block">
+                        <code>
+<span class="comment">// Get all red fruits</span>
+<span class="keyword">const</span> redFruits = fruits.<span class="function">filter</span>(
+    fruit => fruit.color === <span class="string">"red"</span>
+);
+
+<span class="comment">// Get low-calorie fruits (< 80)</span>
+<span class="keyword">const</span> lowCal = fruits.<span class="function">filter</span>(
+    fruit => fruit.calories < <span class="number">80</span>
+);
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>find() - Find First Match</h4>
+                    <div class="code-block">
+                        <code>
+<span class="comment">// Find Cherry</span>
+<span class="keyword">const</span> cherry = fruits.<span class="function">find</span>(
+    fruit => fruit.name === <span class="string">"Cherry"</span>
+);
+<span class="comment">// { name: "Cherry", color: "red", calories: 50 }</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h4>forEach() - Iterate Through All</h4>
+                    <div class="code-block">
+                        <code>
+<span class="comment">// Loop through each fruit</span>
+fruits.<span class="function">forEach</span>(fruit => {
+    <span class="keyword">console</span>.log(
+        <span class="string">`${fruit.name} is ${fruit.color}`</span>
+    );
+});
+                        </code>
+                    </div>
+                </div>
+
+                <button class="demo-button" onclick="demoMethods()">▶ Run Array Methods Demo</button>
+                <div class="output-box" id="output3"></div>
+            </section>
+
+            <!-- Reduce Method -->
+            <section class="section">
+                <h2>🔢 Example 4: reduce() Method</h2>
+                <p>Aggregate data from arrays of objects:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="comment">// Find maximum calories</span>
+<span class="keyword">const</span> maxCalories = fruits.<span class="function">reduce</span>((max, fruit) => {
+    <span class="keyword">return</span> Math.<span class="function">max</span>(max, fruit.calories);
+}, <span class="number">0</span>);
+<span class="comment">// 105</span>
+
+<span class="comment">// Find minimum calories</span>
+<span class="keyword">const</span> minCalories = fruits.<span class="function">reduce</span>((min, fruit) => {
+    <span class="keyword">return</span> Math.<span class="function">min</span>(min, fruit.calories);
+}, <span class="number">Infinity</span>);
+<span class="comment">// 50</span>
+
+<span class="comment">// Calculate total calories</span>
+<span class="keyword">const</span> totalCalories = fruits.<span class="function">reduce</span>((sum, fruit) => {
+    <span class="keyword">return</span> sum + fruit.calories;
+}, <span class="number">0</span>);
+<span class="comment">// 250</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoReduce()">▶ Run Reduce Demo</button>
+                <div class="output-box" id="output4"></div>
+
+                <div class="info-box">
+                    <strong>💡 reduce() Syntax:</strong>
+                    <p><code>array.reduce((accumulator, currentItem) => { ... }, initialValue)</code></p>
+                    <ul>
+                        <li><strong>accumulator</strong> - The accumulated result</li>
+                        <li><strong>currentItem</strong> - Current element being processed</li>
+                        <li><strong>initialValue</strong> - Starting value for accumulator</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Sorting -->
+            <section class="section">
+                <h2>↕️ Example 5: Sorting Arrays of Objects</h2>
+                <p>Sort objects by their properties:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="comment">// Sort by calories (ascending)</span>
+<span class="keyword">const</span> sortedByCalories = fruits
+    .<span class="function">slice</span>()
+    .<span class="function">sort</span>((a, b) => a.calories - b.calories);
+
+<span class="comment">// Sort by name (alphabetically)</span>
+<span class="keyword">const</span> sortedByName = fruits
+    .<span class="function">slice</span>()
+    .<span class="function">sort</span>((a, b) => 
+        a.name.<span class="function">localeCompare</span>(b.name)
+    );
+
+<span class="comment">// Sort by color (reverse alphabetically)</span>
+<span class="keyword">const</span> sortedByColor = fruits
+    .<span class="function">slice</span>()
+    .<span class="function">sort</span>((a, b) => 
+        b.color.<span class="function">localeCompare</span>(a.color)
+    );
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoSort()">▶ Run Sort Demo</button>
+                <div class="output-box" id="output5"></div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong>
+                    <ul>
+                        <li><code>sort()</code> mutates the original array</li>
+                        <li>Use <code>.slice()</code> to create a copy first</li>
+                        <li>Numbers: <code>(a, b) => a.prop - b.prop</code></li>
+                        <li>Strings: <code>(a, b) => a.prop.localeCompare(b.prop)</code></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Advanced Operations -->
+            <section class="section">
+                <h2>⚡ Example 6: Advanced Operations</h2>
+                <p>Combining multiple array methods:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="comment">// Chain methods: filter + map + sort</span>
+<span class="keyword">const</span> lowCalNames = fruits
+    .<span class="function">filter</span>(fruit => fruit.calories < <span class="number">100</span>)
+    .<span class="function">map</span>(fruit => fruit.name)
+    .<span class="function">sort</span>();
+<span class="comment">// ["Apple", "Cherry"]</span>
+
+<span class="comment">// Get unique colors</span>
+<span class="keyword">const</span> uniqueColors = [
+    ...<span class="keyword">new Set</span>(fruits.<span class="function">map</span>(f => f.color))
+];
+<span class="comment">// ["red", "yellow"]</span>
+
+<span class="comment">// Group by color</span>
+<span class="keyword">const</span> groupedByColor = fruits.<span class="function">reduce</span>((groups, fruit) => {
+    <span class="keyword">const</span> color = fruit.color;
+    <span class="keyword">if</span> (!groups[color]) {
+        groups[color] = [];
+    }
+    groups[color].<span class="function">push</span>(fruit);
+    <span class="keyword">return</span> groups;
+}, {});
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoAdvanced()">▶ Run Advanced Demo</button>
+                <div class="output-box" id="output6"></div>
+            </section>
+
+            <!-- Method Summary Table -->
+            <section class="section">
+                <h2>📋 Array Methods Quick Reference</h2>
+                <table>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                        <th>Returns</th>
+                        <th>Mutates?</th>
+                    </tr>
+                    <tr>
+                        <td><code>map()</code></td>
+                        <td>Transform each element</td>
+                        <td>New array</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><code>filter()</code></td>
+                        <td>Keep matching elements</td>
+                        <td>New array</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><code>find()</code></td>
+                        <td>Find first match</td>
+                        <td>Element or undefined</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><code>forEach()</code></td>
+                        <td>Loop through all</td>
+                        <td>undefined</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><code>reduce()</code></td>
+                        <td>Aggregate to single value</td>
+                        <td>Any type</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><code>sort()</code></td>
+                        <td>Sort elements</td>
+                        <td>Sorted array</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>push()</code></td>
+                        <td>Add to end</td>
+                        <td>New length</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>pop()</code></td>
+                        <td>Remove from end</td>
+                        <td>Removed element</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>unshift()</code></td>
+                        <td>Add to start</td>
+                        <td>New length</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>shift()</code></td>
+                        <td>Remove from start</td>
+                        <td>Removed element</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>splice()</code></td>
+                        <td>Add/remove at position</td>
+                        <td>Removed elements</td>
+                        <td>Yes</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="section">
+                <h2>✅ Best Practices</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>✅ DO</h4>
+                        <ul>
+                            <li>Use consistent property names</li>
+                            <li>Use <code>map()</code> for transformations</li>
+                            <li>Use <code>filter()</code> for selections</li>
+                            <li>Chain methods for clarity</li>
+                            <li>Use <code>.slice()</code> before <code>sort()</code></li>
+                            <li>Validate data structure</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>❌ DON'T</h4>
+                        <ul>
+                            <li>Don't modify objects during iteration</li>
+                            <li>Don't use <code>forEach()</code> for transformations</li>
+                            <li>Don't forget to return in <code>map()</code></li>
+                            <li>Don't mutate original when not needed</li>
+                            <li>Don't nest too many array methods</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>💡 Tips</h4>
+                        <ul>
+                            <li>Use arrow functions for conciseness</li>
+                            <li>Destructure in callbacks</li>
+                            <li>Use <code>find()</code> vs <code>filter()[0]</code></li>
+                            <li>Consider performance for large arrays</li>
+                            <li>Use TypeScript for type safety</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>💻 Open the Browser Console (F12) to see all the examples in action!</strong></p>
+            <p>Master arrays of objects for powerful data manipulation! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Demo 1: Create
+        function demoCreate() {
+            const output = document.getElementById('output1');
+            const fruits = [
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Banana", color: "yellow", calories: 105 },
+                { name: "Cherry", color: "red", calories: 50 }
+            ];
+            
+            output.textContent = 
+                `Fruits Array:\n` +
+                JSON.stringify(fruits, null, 2) + '\n\n' +
+                `Accessing Elements:\n` +
+                `fruits[0] = ${JSON.stringify(fruits[0])}\n` +
+                `fruits[0].name = "${fruits[0].name}"\n` +
+                `fruits[1].color = "${fruits[1].color}"\n` +
+                `fruits[2].calories = ${fruits[2].calories}\n\n` +
+                `✅ Array of objects created and accessed!`;
+        }
+
+        // Demo 2: Manipulation
+        function demoManipulation() {
+            const output = document.getElementById('output2');
+            let fruits = [
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Banana", color: "yellow", calories: 105 }
+            ];
+            
+            let result = `Original: [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            fruits.push({ name: "Cherry", color: "red", calories: 50 });
+            result += `After push(): [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            fruits.pop();
+            result += `After pop(): [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            fruits.unshift({ name: "Mango", color: "orange", calories: 60 });
+            result += `After unshift(): [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            fruits.shift();
+            result += `After shift(): [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            fruits.splice(1, 0, { name: "Grape", color: "purple", calories: 70 });
+            result += `After splice(1, 0, Grape): [${fruits.map(f => f.name).join(', ')}]\n\n`;
+            
+            result += `✅ Array manipulated successfully!`;
+            output.textContent = result;
+        }
+
+        // Demo 3: Methods
+        function demoMethods() {
+            const output = document.getElementById('output3');
+            const fruits = [
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Banana", color: "yellow", calories: 105 },
+                { name: "Cherry", color: "red", calories: 50 }
+            ];
+            
+            const names = fruits.map(f => f.name);
+            const redFruits = fruits.filter(f => f.color === "red");
+            const cherry = fruits.find(f => f.name === "Cherry");
+            
+            output.textContent = 
+                `map() - Extract names:\n` +
+                `[${names.map(n => `"${n}"`).join(', ')}]\n\n` +
+                `filter() - Red fruits:\n` +
+                JSON.stringify(redFruits, null, 2) + '\n\n' +
+                `find() - Find Cherry:\n` +
+                JSON.stringify(cherry, null, 2) + '\n\n' +
+                `✅ Array methods executed successfully!`;
+        }
+
+        // Demo 4: Reduce
+        function demoReduce() {
+            const output = document.getElementById('output4');
+            const fruits = [
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Banana", color: "yellow", calories: 105 },
+                { name: "Cherry", color: "red", calories: 50 }
+            ];
+            
+            const max = fruits.reduce((max, f) => Math.max(max, f.calories), 0);
+            const min = fruits.reduce((min, f) => Math.min(min, f.calories), Infinity);
+            const total = fruits.reduce((sum, f) => sum + f.calories, 0);
+            const avg = total / fruits.length;
+            
+            output.textContent = 
+                `Calorie Statistics:\n\n` +
+                `Maximum: ${max} calories\n` +
+                `Minimum: ${min} calories\n` +
+                `Total: ${total} calories\n` +
+                `Average: ${avg.toFixed(1)} calories\n\n` +
+                `✅ Aggregation complete!`;
+        }
+
+        // Demo 5: Sort
+        function demoSort() {
+            const output = document.getElementById('output5');
+            const fruits = [
+                { name: "Banana", color: "yellow", calories: 105 },
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Cherry", color: "red", calories: 50 }
+            ];
+            
+            const byCalories = fruits.slice().sort((a, b) => a.calories - b.calories);
+            const byName = fruits.slice().sort((a, b) => a.name.localeCompare(b.name));
+            
+            output.textContent = 
+                `Original order:\n` +
+                fruits.map(f => `${f.name} (${f.calories})`).join(', ') + '\n\n' +
+                `Sorted by calories:\n` +
+                byCalories.map(f => `${f.name} (${f.calories})`).join(', ') + '\n\n' +
+                `Sorted by name:\n` +
+                byName.map(f => f.name).join(', ') + '\n\n' +
+                `✅ Sorting complete!`;
+        }
+
+        // Demo 6: Advanced
+        function demoAdvanced() {
+            const output = document.getElementById('output6');
+            const fruits = [
+                { name: "Apple", color: "red", calories: 95 },
+                { name: "Banana", color: "yellow", calories: 105 },
+                { name: "Cherry", color: "red", calories: 50 }
+            ];
+            
+            const lowCalNames = fruits
+                .filter(f => f.calories < 100)
+                .map(f => f.name)
+                .sort();
+            
+            const uniqueColors = [...new Set(fruits.map(f => f.color))];
+            
+            const grouped = fruits.reduce((groups, fruit) => {
+                const color = fruit.color;
+                if (!groups[color]) groups[color] = [];
+                groups[color].push(fruit.name);
+                return groups;
+            }, {});
+            
+            output.textContent = 
+                `Low-calorie fruit names (< 100):\n` +
+                `[${lowCalNames.map(n => `"${n}"`).join(', ')}]\n\n` +
+                `Unique colors:\n` +
+                `[${uniqueColors.map(c => `"${c}"`).join(', ')}]\n\n` +
+                `Grouped by color:\n` +
+                JSON.stringify(grouped, null, 2) + '\n\n' +
+                `✅ Advanced operations complete!`;
+        }
+    </script>
+    <script src="arrayobj.js"></script>
+</body>
+</html>

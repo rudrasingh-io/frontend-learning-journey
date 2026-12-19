@@ -1,0 +1,672 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    INTERACTIVE CALCULATOR - HTML FILE                        ║
+║                         Professional Web Calculator                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+FILE PURPOSE:
+    This HTML file creates a fully functional, interactive calculator with modern
+    UI design, keyboard support, and comprehensive error handling.
+
+MAIN COMPONENTS:
+    1. Info Panel - Displays features and keyboard shortcuts
+    2. Calculator Interface - Main calculator with display and buttons
+    3. Inline Styles - Custom styling for info panel
+    4. JavaScript Functions - Toggle functionality and console logging
+
+FEATURES INCLUDED:
+    ✅ Basic arithmetic operations (+, −, ×, ÷)
+    ✅ Decimal number support with validation
+    ✅ Keyboard input support (numbers, operators, shortcuts)
+    ✅ Error handling and validation
+    ✅ Visual feedback animations (ripple, glow, shake)
+    ✅ Responsive design (mobile, tablet, desktop)
+    ✅ 3D button effects with gradients
+    ✅ Custom scrollbar for info panel
+    ✅ ARIA labels for accessibility
+    ✅ Console logging for debugging
+
+EXTERNAL FILES:
+    • calculator.css - Contains all styling (3D effects, animations, responsive)
+    • calculator.js  - Contains all functionality (calculations, validation, keyboard)
+
+KEYBOARD SHORTCUTS:
+    0-9         : Number input
+    + - * /     : Operators
+    Enter / =   : Calculate result
+    Esc / Del   : Clear display
+    Backspace   : Delete last character
+    .           : Decimal point
+
+RESPONSIVE BREAKPOINTS:
+    • Desktop:      Full size (max 400px wide)
+    • Tablet:       768px and below
+    • Mobile:       480px and below
+    • Small Mobile: 360px and below
+
+AUTHOR: Frontend Learning Project
+DATE: October 2025
+VERSION: 1.0
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         META TAGS & DOCUMENT SETUP
+         ═══════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Character encoding - UTF-8 for international character support -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport meta tag - Ensures responsive design on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO description - Helps search engines understand the page content -->
+    <meta name="description" content="Interactive calculator with keyboard support and beautiful UI">
+    
+    <!-- Page title - Appears in browser tab -->
+    <title>🧮 Interactive Calculator</title>
+    
+    <!-- External CSS file link - Contains all styling for calculator -->
+    <!-- Includes: 3D effects, animations, responsive design, button styles -->
+    <link rel="stylesheet" href="calculator.css">
+    
+    <!-- ═══════════════════════════════════════════════════════════════════
+         INLINE STYLES FOR INFO PANEL
+         These styles are embedded here for the info panel component
+         ═══════════════════════════════════════════════════════════════════ -->
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════
+           INFO PANEL CONTAINER
+           Fixed position panel that displays features and keyboard shortcuts
+           ═══════════════════════════════════════════════════════════════════ */
+        .info-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 300px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1000;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           CUSTOM SCROLLBAR STYLING
+           Creates a beautiful purple gradient scrollbar matching calculator theme
+           ═══════════════════════════════════════════════════════════════════ */
+        .info-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .info-panel::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .info-panel::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        .info-panel::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5568d3, #6539a0);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           SLIDE-IN ANIMATION
+           Smooth entrance animation for info panel from right side
+           ═══════════════════════════════════════════════════════════════════ */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           INFO PANEL TYPOGRAPHY
+           Styling for headings, lists, and text elements
+           ═══════════════════════════════════════════════════════════════════ */
+        .info-panel h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .info-panel ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .info-panel li {
+            padding: 6px 0;
+            color: #555;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Custom bullet points - Green checkmarks for feature list */
+        .info-panel li::before {
+            content: '✓';
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           KEYBOARD SHORTCUTS SECTION
+           Displays all available keyboard shortcuts in formatted layout
+           ═══════════════════════════════════════════════════════════════════ */
+        .info-panel .keyboard-shortcuts {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .info-panel .keyboard-shortcuts h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .info-panel .shortcut {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.85em;
+        }
+
+        /* Keyboard key styling - Purple buttons for keyboard keys */
+        .info-panel .shortcut kbd {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           TOGGLE BUTTON
+           Button to show/hide the info panel
+           ═══════════════════════════════════════════════════════════════════ */
+        .toggle-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Hidden state for info panel */
+        .info-panel.hidden {
+            display: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           RESPONSIVE DESIGN - MOBILE ADJUSTMENTS
+           Adjusts layout for smaller screens (tablets and phones)
+           ═══════════════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .info-panel {
+                position: static;
+                margin: 20px auto;
+                max-width: 90%;
+            }
+
+            .toggle-info {
+                position: static;
+                display: block;
+                margin: 20px auto;
+                width: fit-content;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           FEATURES GRID LAYOUT
+           2-column grid displaying feature badges
+           ═══════════════════════════════════════════════════════════════════ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Individual feature badges with gradient background */
+        .feature-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         TOGGLE BUTTON FOR INFO PANEL
+         
+         FUNCTIONALITY:
+         - Positioned at top-right corner (fixed position)
+         - Toggles visibility of the information panel
+         - Changes text when opened/closed
+         - onclick calls toggleInfoPanel() function (defined at bottom)
+         
+         PURPOSE:
+         - Provides quick access to features and keyboard shortcuts
+         - Improves user experience by showing available functionality
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <button class="toggle-info" onclick="toggleInfoPanel()">ℹ️ Features & Shortcuts</button>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         INFORMATION PANEL
+         
+         CONTAINS:
+         1. Feature List (8 main features)
+         2. Feature Badges Grid (visual icons for 8 features)
+         3. Keyboard Shortcuts Guide (complete list of shortcuts)
+         4. Pro Tip Section (console logging tip)
+         
+         BEHAVIOR:
+         - Initially hidden (class="hidden")
+         - Toggles visibility via button click
+         - Scrollable when content exceeds screen height
+         - Custom purple scrollbar
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="infoPanel" class="info-panel hidden">
+        <!-- Panel Header -->
+        <h3>🧮 Calculator Features</h3>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             FEATURE LIST
+             Comprehensive list of all calculator capabilities
+             ═══════════════════════════════════════════════════════════════ -->
+        <ul>
+            <li>Basic Operations (+, −, ×, ÷)</li>
+            <li>Decimal Support</li>
+            <li>Error Handling</li>
+            <li>Keyboard Input</li>
+            <li>Visual Animations</li>
+            <li>Responsive Design</li>
+            <li>3D Effects</li>
+            <li>Console Logging</li>
+        </ul>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             FEATURE BADGES GRID
+             Visual representation of main features in 2-column grid
+             Each badge represents a core calculator capability
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="features-grid">
+            <div class="feature-badge">✅ Add</div>
+            <div class="feature-badge">➖ Subtract</div>
+            <div class="feature-badge">✖️ Multiply</div>
+            <div class="feature-badge">➗ Divide</div>
+            <div class="feature-badge">🔢 Decimals</div>
+            <div class="feature-badge">🚫 No Zero Div</div>
+            <div class="feature-badge">⌨️ Keyboard</div>
+            <div class="feature-badge">📱 Mobile</div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             KEYBOARD SHORTCUTS GUIDE
+             
+             DISPLAYS:
+             - All available keyboard inputs
+             - Formatted as key-value pairs
+             - Visual kbd elements for keys
+             
+             HELPS USERS:
+             - Learn keyboard shortcuts
+             - Improve calculator efficiency
+             - Quick reference guide
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="keyboard-shortcuts">
+            <h4>⌨️ Keyboard Shortcuts</h4>
+            <div class="shortcut">
+                <span>Numbers:</span>
+                <kbd>0-9</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Add:</span>
+                <kbd>+</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Subtract:</span>
+                <kbd>-</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Multiply:</span>
+                <kbd>*</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Divide:</span>
+                <kbd>/</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Calculate:</span>
+                <kbd>Enter</kbd> or <kbd>=</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Clear:</span>
+                <kbd>Esc</kbd> or <kbd>Del</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Delete Last:</span>
+                <kbd>Backspace</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Decimal:</span>
+                <kbd>.</kbd>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             PRO TIP SECTION
+             Highlights console logging feature for developers
+             ═══════════════════════════════════════════════════════════════ -->
+        <div style="margin-top: 15px; padding: 10px; background: #e7f3ff; border-radius: 8px; border-left: 4px solid #667eea;">
+            <strong style="color: #667eea;">💡 Pro Tip:</strong>
+            <p style="margin: 5px 0 0 0; font-size: 0.85em; color: #555;">
+                Open the browser console (F12) to see detailed logs of all operations!
+            </p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CALCULATOR MAIN CONTAINER
+         
+         STRUCTURE:
+         1. Display Input (shows numbers and results)
+         2. Buttons Grid (4x4 grid + full-width clear button)
+         
+         DISPLAY:
+         - Readonly input field (prevents direct typing)
+         - Shows current calculation
+         - Receives input via button clicks or keyboard
+         - Has visual animations (pulse, glow, shake, flash)
+         
+         BUTTONS LAYOUT:
+         Row 1: 7, 8, 9, ÷
+         Row 2: 4, 5, 6, ×
+         Row 3: 1, 2, 3, −
+         Row 4: 0, ., =, +
+         Row 5: CLEAR (full width)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div id="calculator">
+        <!-- ═══════════════════════════════════════════════════════════════
+             CALCULATOR DISPLAY
+             
+             ATTRIBUTES:
+             - id="display" : Referenced by JavaScript functions
+             - readonly : Prevents manual keyboard typing (controlled input only)
+             - placeholder="0" : Shows 0 when empty
+             - aria-label : Accessibility for screen readers
+             
+             FUNCTIONALITY:
+             - Shows input as user types
+             - Displays calculation results
+             - Has neon green text with glow effect
+             - Animations: pulse, glow, shake, flash
+             ═══════════════════════════════════════════════════════════════ -->
+        <input id="display" readonly placeholder="0" aria-label="Calculator display">
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             BUTTONS CONTAINER
+             
+             LAYOUT: 4-column grid with gap
+             TOTAL BUTTONS: 17
+             - 10 Number buttons (0-9)
+             - 4 Operator buttons (+, −, ×, ÷)
+             - 1 Decimal button (.)
+             - 1 Equals button (=)
+             - 1 Clear button (full width)
+             
+             BUTTON TYPES:
+             - Default: Number and decimal buttons (white)
+             - .operator class: Math operators (purple)
+             - Special: Equals (green), Clear (red), Decimal (yellow)
+             ═══════════════════════════════════════════════════════════════ -->
+        <div id="buttons">
+            <!-- ═══════════════════════════════════════════════════════════
+                 ROW 1: Numbers 7-9 and Division Operator
+                 
+                 BUTTON ACTIONS:
+                 - onclick="appendToDisplay('7')" : Adds '7' to display
+                 - Similar for 8, 9
+                 - Division button has .operator class for purple styling
+                 
+                 ARIA LABELS:
+                 - Provide accessibility for screen readers
+                 - Describe button function clearly
+                 ═══════════════════════════════════════════════════════════ -->
+            <button onclick="appendToDisplay('7')" aria-label="Number 7">7</button>
+            <button onclick="appendToDisplay('8')" aria-label="Number 8">8</button>
+            <button onclick="appendToDisplay('9')" aria-label="Number 9">9</button>
+            <button class="operator" onclick="appendToDisplay('/')" aria-label="Divide">÷</button>
+            
+            <!-- ═══════════════════════════════════════════════════════════
+                 ROW 2: Numbers 4-6 and Multiplication Operator
+                 ═══════════════════════════════════════════════════════════ -->
+            <button onclick="appendToDisplay('4')" aria-label="Number 4">4</button>
+            <button onclick="appendToDisplay('5')" aria-label="Number 5">5</button>
+            <button onclick="appendToDisplay('6')" aria-label="Number 6">6</button>
+            <button class="operator" onclick="appendToDisplay('*')" aria-label="Multiply">×</button>
+            
+            <!-- ═══════════════════════════════════════════════════════════
+                 ROW 3: Numbers 1-3 and Subtraction Operator
+                 ═══════════════════════════════════════════════════════════ -->
+            <button onclick="appendToDisplay('1')" aria-label="Number 1">1</button>
+            <button onclick="appendToDisplay('2')" aria-label="Number 2">2</button>
+            <button onclick="appendToDisplay('3')" aria-label="Number 3">3</button>
+            <button class="operator" onclick="appendToDisplay('-')" aria-label="Subtract">−</button>
+            
+            <!-- ═══════════════════════════════════════════════════════════
+                 ROW 4: Zero, Decimal, Equals, Addition
+                 
+                 SPECIAL BUTTONS:
+                 - 0: Larger font size
+                 - . (decimal): Yellow background, prevents multiple decimals
+                 - = (equals): Green background, calls calculateResult()
+                 - + (addition): Purple operator style
+                 ═══════════════════════════════════════════════════════════ -->
+            <button onclick="appendToDisplay('0')" aria-label="Number 0">0</button>
+            <button onclick="appendToDisplay('.')" aria-label="Decimal point">.</button>
+            <button onclick="calculateResult()" aria-label="Calculate result">=</button>
+            <button class="operator" onclick="appendToDisplay('+')" aria-label="Add">+</button>
+            
+            <!-- ═══════════════════════════════════════════════════════════
+                 ROW 5: Clear Button
+                 
+                 FUNCTIONALITY:
+                 - onclick="clearDisplay()" : Resets calculator to initial state
+                 - Clears display, resets all variables
+                 - Spans full width (grid-column: span 4)
+                 - Red background to indicate destructive action
+                 - Flash animation when clicked
+                 ═══════════════════════════════════════════════════════════ -->
+            <button onclick="clearDisplay()" aria-label="Clear display">CLEAR</button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         EXTERNAL JAVASCRIPT FILE
+         
+         FILE: calculator.js
+         
+         CONTAINS:
+         - All calculator functionality
+         - Mathematical operations
+         - Input validation
+         - Error handling
+         - Keyboard event listeners
+         - Visual feedback functions
+         - Expression evaluation
+         - Result formatting
+         
+         MAIN FUNCTIONS:
+         1. appendToDisplay(value) - Adds input to display
+         2. calculateResult() - Performs calculation
+         3. clearDisplay() - Resets calculator
+         4. backspace() - Deletes last character
+         5. evaluateExpression(expr) - Safe calculation
+         6. formatResult(num) - Formats numbers
+         7. hasInvalidSyntax(expr) - Validates expressions
+         8. isOperator(char) - Checks if character is operator
+         9. showError(message) - Displays error messages
+         10. addButtonFeedback() - Visual animation
+         
+         KEYBOARD SUPPORT:
+         - Event listener for keydown events
+         - Handles: numbers, operators, Enter, Escape, Backspace
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <script src="calculator.js"></script>
+    
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         INLINE JAVASCRIPT
+         
+         CONTAINS:
+         1. toggleInfoPanel() function - Shows/hides info panel
+         2. Console welcome message - Lists all features and functionality
+         
+         PURPOSE:
+         - Provides UI interaction for info panel
+         - Logs comprehensive feature list to console for developers
+         - Educates users about calculator capabilities
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <script>
+        /* ═══════════════════════════════════════════════════════════════════
+           TOGGLE INFO PANEL FUNCTION
+           
+           FUNCTIONALITY:
+           - Gets reference to info panel element by ID
+           - Toggles 'hidden' class on/off
+           - Changes button text based on state
+           - Provides smooth show/hide animation
+           
+           STATES:
+           - Hidden: Panel not visible, button shows "ℹ️ Features & Shortcuts"
+           - Visible: Panel displayed, button shows "✖️ Close Info"
+           ═══════════════════════════════════════════════════════════════════ */
+        function toggleInfoPanel() {
+            const panel = document.getElementById('infoPanel');
+            const button = document.querySelector('.toggle-info');
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                button.textContent = '✖️ Close Info';
+            } else {
+                panel.classList.add('hidden');
+                button.textContent = 'ℹ️ Features & Shortcuts';
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           CONSOLE WELCOME MESSAGE
+           
+           PURPOSE:
+           - Provides comprehensive documentation in browser console
+           - Lists all features added to the calculator
+           - Shows styling features and animations
+           - Documents JavaScript functions
+           - Lists responsive breakpoints
+           - Educates developers and users
+           
+           SECTIONS:
+           1. Features Added (12 items)
+           2. Styling Features (10 items)
+           3. JavaScript Functionality (11 functions)
+           4. Responsive Breakpoints (4 sizes)
+           5. Pro Tip
+           
+           ACCESS:
+           - Open browser console (F12 or Right-click > Inspect > Console)
+           - Logs automatically on page load
+           ═══════════════════════════════════════════════════════════════════ */
+        console.log("%c╔══════════════════════════════════════════════════════════════════╗", "color: #667eea; font-weight: bold;");
+        console.log("%c║           🧮 INTERACTIVE CALCULATOR v1.0                        ║", "color: #667eea; font-weight: bold;");
+        console.log("%c╚══════════════════════════════════════════════════════════════════╝", "color: #667eea; font-weight: bold;");
+        console.log("%c\n📋 FEATURES ADDED:", "color: #764ba2; font-size: 16px; font-weight: bold;");
+        console.log("%c✅ Full Calculator Functionality", "color: #28a745;");
+        console.log("%c✅ Keyboard Input Support", "color: #28a745;");
+        console.log("%c✅ Error Handling & Validation", "color: #28a745;");
+        console.log("%c✅ Beautiful 3D UI Design", "color: #28a745;");
+        console.log("%c✅ Responsive Layout (Mobile/Tablet/Desktop)", "color: #28a745;");
+        console.log("%c✅ Animated Visual Feedback", "color: #28a745;");
+        console.log("%c✅ Dark Mode Support", "color: #28a745;");
+        console.log("%c✅ Accessibility Features (ARIA labels)", "color: #28a745;");
+        console.log("%c✅ Console Logging with Colors", "color: #28a745;");
+        console.log("%c✅ Division by Zero Protection", "color: #28a745;");
+        console.log("%c✅ Decimal Point Validation", "color: #28a745;");
+        console.log("%c✅ Information Panel with Shortcuts", "color: #28a745;");
+        
+        console.log("%c\n🎨 STYLING FEATURES:", "color: #764ba2; font-size: 16px; font-weight: bold;");
+        console.log("  • Gradient background with animated grid");
+        console.log("  • 3D button effects with shadows");
+        console.log("  • Ripple animation on click");
+        console.log("  • Hover lift effects");
+        console.log("  • Neon display with glow effect");
+        console.log("  • Color-coded buttons (operators, equals, clear)");
+        console.log("  • Smooth transitions and animations");
+        console.log("  • Result glow animation");
+        console.log("  • Error shake animation");
+        console.log("  • Clear flash animation");
+        
+        console.log("%c\n⚙️ JAVASCRIPT FUNCTIONALITY:", "color: #764ba2; font-size: 16px; font-weight: bold;");
+        console.log("  • appendToDisplay() - Add input");
+        console.log("  • calculateResult() - Perform calculation");
+        console.log("  • clearDisplay() - Reset calculator");
+        console.log("  • backspace() - Delete last character");
+        console.log("  • evaluateExpression() - Safe evaluation");
+        console.log("  • formatResult() - Format numbers");
+        console.log("  • hasInvalidSyntax() - Validate expressions");
+        console.log("  • isOperator() - Check operators");
+        console.log("  • showError() - Display errors");
+        console.log("  • addButtonFeedback() - Visual feedback");
+        console.log("  • Keyboard event listeners");
+        console.log("  • Error handling with try-catch");
+        
+        console.log("%c\n📱 RESPONSIVE BREAKPOINTS:", "color: #764ba2; font-size: 16px; font-weight: bold;");
+        console.log("  • Desktop: Full size (max-width: 400px)");
+        console.log("  • Tablet: 768px and below");
+        console.log("  • Mobile: 480px and below");
+        console.log("  • Small Mobile: 360px and below");
+        
+        console.log("%c\n💡 TIP: Click the 'ℹ️ Features & Shortcuts' button to see all keyboard shortcuts!", "color: #ffc107; font-weight: bold; font-size: 14px;");
+        console.log("%c════════════════════════════════════════════════════════════════════\n", "color: #667eea; font-weight: bold;");
+    </script>
+</body>
+</html>

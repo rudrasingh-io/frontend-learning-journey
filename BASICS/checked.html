@@ -1,0 +1,326 @@
+<!-- .checked property = is used to determine if a checkbox is checked or not -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checked Property Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+        }
+
+        .info-section p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        label:hover {
+            background: #f0f0f0;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        #checkButton, #button2, #button3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            display: block;
+            margin: 20px auto 0 auto;
+        }
+
+        #checkButton:hover, #button2:hover, #button3:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        #checkButton:active, #button2:active, #button3:active {
+            transform: translateY(-1px);
+        }
+
+        #result, #result2, #result3 {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #result:not(:empty), #result2:not(:empty), #result3:not(:empty) {
+            background: white;
+            border: 3px solid #e0e0e0;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .ram {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .ram h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .ram ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .ram li {
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            color: #856404;
+        }
+
+        .info-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            label {
+                font-size: 1rem;
+            }
+
+            #checkButton, #button2, #button3 {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            #result, #result2, #result3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☑️ JavaScript .checked Property</h1>
+            <p>Learn how to work with checkboxes and radio buttons</p>
+        </div>
+
+        <div class="content">
+            <div class="info-section">
+                <p>This example demonstrates how to use the <code>.checked</code> property to determine if a checkbox or radio button is checked or not. This is essential for form validation and user input handling.</p>
+            </div>
+
+            <!-- Checkbox Section 1 -->
+            <div class="section">
+                <h2>📋 Checkbox Example</h2>
+                <label>
+                    <input type="checkbox" id="myCheckbox">
+                    <span>I agree to the terms and conditions</span>
+                </label>
+                
+                <button id="checkButton">✓ Check Status</button>
+                <div id="result"></div>
+            </div>
+
+            <!-- Checkbox Section 2 -->
+            <div class="section">
+                <h2>📧 Newsletter Subscription</h2>
+                <label>
+                    <input type="checkbox" id="newsletterCheckbox">
+                    <span>Subscribe to newsletter</span>
+                </label>
+                <button id="button2">✓ SUBSCRIBE</button>
+                <div id="result2"></div>
+            </div>
+
+            <!-- Radio Buttons Section -->
+            <div class="section">
+                <div class="ram">
+                    <h2>📱 Preferred Contact Method:</h2>
+                    <ul>
+                        <li>
+                            <label>
+                                <input type="radio" name="contact" id="R1">
+                                <span>📧 E-Mail</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="radio" name="contact" id="R2">
+                                <span>💬 WhatsApp</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label>
+                                <input type="radio" name="contact" id="R3">
+                                <span>💭 Message</span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <button id="button3">✓ SUBMIT</button>
+                <div id="result3"></div>
+            </div>
+    
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <strong>💡 Key Points:</strong>
+                <p>• The <code>.checked</code> property returns <code>true</code> if checked, <code>false</code> otherwise</p>
+                <p>• Radio buttons in the same group (same name) are mutually exclusive</p>
+                <p>• Checkboxes can be checked independently</p>
+                <p>• Press F12 to see console output!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="checked.js"></script>
+</body>
+</html>

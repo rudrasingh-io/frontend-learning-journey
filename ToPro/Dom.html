@@ -1,0 +1,868 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      DOM NAVIGATOR - HTML FILE                               ║
+║            Document Object Model (DOM) Learning Guide                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+FILE PURPOSE:
+    Educational tutorial demonstrating DOM (Document Object Model) concepts,
+    manipulation techniques, and practical examples.
+
+WHAT IS DOM?
+    The DOM is a programming interface for web documents. It represents the page
+    so that programs can change the document structure, style, and content.
+
+DOM TREE STRUCTURE:
+    Document
+    └── html
+        ├── head
+        │   ├── meta
+        │   ├── title
+        │   └── style
+        └── body
+            ├── h1
+            ├── p
+            ├── div
+            └── script
+
+KEY CONCEPTS COVERED:
+    1. DOM Definition and Structure
+    2. Accessing DOM Elements
+    3. Manipulating Content (textContent, innerHTML)
+    4. Changing Styles Dynamically
+    5. DOM Properties and Methods
+    6. Parent-Child Relationships
+    7. DOM Traversal
+    8. Live Demonstrations
+
+LEARNING OUTCOMES:
+    ✅ Understand DOM structure
+    ✅ Select and manipulate elements
+    ✅ Change content and styles
+    ✅ Navigate DOM tree
+    ✅ Use DOM properties and methods
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn DOM manipulation with interactive examples">
+    <title>🌳 DOM Navigator - Interactive Learning</title>
+    
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════
+           GLOBAL STYLES
+           ═══════════════════════════════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           MAIN CONTAINER
+           ═══════════════════════════════════════════════════════════════════ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           TYPOGRAPHY
+           ═══════════════════════════════════════════════════════════════════ */
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           INTRO SECTION
+           ═══════════════════════════════════════════════════════════════════ */
+        .intro {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro strong {
+            color: #764ba2;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           WELCOME MESSAGE (DOM MANIPULATED)
+           ═══════════════════════════════════════════════════════════════════ */
+        #welcome-msg {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           DOM TREE VISUALIZATION
+           ═══════════════════════════════════════════════════════════════════ */
+        .dom-tree {
+            background: #2d2d2d;
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .dom-tree pre {
+            margin: 0;
+            white-space: pre;
+            line-height: 1.8;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           FEATURE BOXES
+           ═══════════════════════════════════════════════════════════════════ */
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           DEMO SECTIONS
+           ═══════════════════════════════════════════════════════════════════ */
+        .demo-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .demo-section h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           INTERACTIVE DEMOS
+           ═══════════════════════════════════════════════════════════════════ */
+        .interactive-demo {
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+
+        .interactive-demo h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           DOM METHODS TABLE
+           ═══════════════════════════════════════════════════════════════════ */
+        .methods-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .methods-table th,
+        .methods-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .methods-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .methods-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .methods-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .methods-table code {
+            background: #2d2d2d;
+            color: #00ff88;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           CODE BLOCKS
+           ═══════════════════════════════════════════════════════════════════ */
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           KEY CONCEPTS GRID
+           ═══════════════════════════════════════════════════════════════════ */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(145deg, #fff5f5, #ffe5e5);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .concept-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .concept-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           NOTE BOXES
+           ═══════════════════════════════════════════════════════════════════ */
+        .note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        .note p {
+            color: #856404;
+            margin: 5px 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           LIST STYLES
+           ═══════════════════════════════════════════════════════════════════ */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        li code {
+            font-size: 0.85em;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           DEMO ELEMENTS STYLES
+           ═══════════════════════════════════════════════════════════════════ */
+        .demo-paragraph {
+            background: #fff3cd;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+            font-weight: 500;
+        }
+
+        #parent-element {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+        }
+
+        #parent-element p {
+            background: #e3f2fd;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #2196F3;
+            color: #1565c0;
+        }
+
+        #first-child {
+            background: #e8f5e9 !important;
+            border-left-color: #4caf50 !important;
+            color: #2e7d32 !important;
+        }
+
+        #last-child {
+            background: #fce4ec !important;
+            border-left-color: #e91e63 !important;
+            color: #c2185b !important;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           SCROLLBAR STYLING
+           ═══════════════════════════════════════════════════════════════════ */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           RESPONSIVE DESIGN
+           ═══════════════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .methods-table {
+                font-size: 0.85em;
+            }
+
+            pre {
+                font-size: 0.8em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ═══════════════════════════════════════════════════════════════
+             MAIN HEADING
+             ═══════════════════════════════════════════════════════════════ -->
+        <h1>🌳 DOM Navigator</h1>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             WELCOME MESSAGE (Manipulated by JavaScript)
+             This element's content is set dynamically using DOM manipulation
+             ═══════════════════════════════════════════════════════════════ -->
+        <p id="welcome-msg"></p>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             INTRODUCTION SECTION
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="intro">
+            <p><strong>📚 What is the DOM?</strong></p>
+            <p>The DOM (Document Object Model) is a programming interface for web documents. It represents the structure of a document as a tree of objects that can be manipulated with JavaScript.</p>
+            <p><strong>Why is it Important?</strong> The DOM allows developers to dynamically change content, structure, and style of web pages, making websites interactive and responsive to user actions.</p>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             DOM DEFINITION
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>📖 Understanding the DOM</h2>
+        <div class="feature-box">
+            <h3>DOM Definition</h3>
+            <p>The <strong>Document Object Model (DOM)</strong> is:</p>
+            <ul>
+                <li>An <strong>Object</strong> that represents the web page you see in the browser</li>
+                <li>Provides an <strong>API</strong> to interact with HTML elements</li>
+                <li>Created by the web browser when it loads an HTML document</li>
+                <li>Structures all elements in a <strong>tree-like representation</strong></li>
+                <li><strong>Platform and language independent</strong></li>
+                <li>Allows <strong>dynamic changes</strong> to content, structure, and style</li>
+            </ul>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             DOM TREE STRUCTURE
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🌲 DOM Tree Structure</h2>
+        <div class="feature-box">
+            <p>The DOM represents your HTML document as a tree structure where each element is a node:</p>
+            <div class="dom-tree">
+                <pre>
+Document (Root)
+│
+└── html (Element Node)
+    │
+    ├── head (Element Node)
+    │   ├── meta (Element Node)
+    │   ├── title (Element Node)
+    │   │   └── "DOM Navigator" (Text Node)
+    │   └── style (Element Node)
+    │
+    └── body (Element Node)
+        ├── div.container (Element Node)
+        │   ├── h1 (Element Node)
+        │   │   └── "🌳 DOM Navigator" (Text Node)
+        │   ├── p#welcome-msg (Element Node)
+        │   │   └── "Welcome: Guest" (Text Node)
+        │   └── div.intro (Element Node)
+        │
+        └── script (Element Node)
+                </pre>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             KEY CONCEPTS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🎯 Key Concepts</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <h4>🔍 Element Selection</h4>
+                <p>Access HTML elements using methods like getElementById(), querySelector(), etc.</p>
+            </div>
+            <div class="concept-card">
+                <h4>✏️ Content Manipulation</h4>
+                <p>Change text and HTML content using textContent, innerHTML, and innerText.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🎨 Style Changes</h4>
+                <p>Modify CSS styles dynamically using the style property.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🔗 DOM Traversal</h4>
+                <p>Navigate between parent, child, and sibling elements.</p>
+            </div>
+            <div class="concept-card">
+                <h4>➕ Creating Elements</h4>
+                <p>Create new elements with createElement() and add them to the DOM.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🗑️ Removing Elements</h4>
+                <p>Delete elements using remove() or removeChild() methods.</p>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             DOM METHODS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>⚙️ Common DOM Methods</h2>
+        <table class="methods-table">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>getElementById()</code></td>
+                    <td>Select element by ID</td>
+                    <td><code>document.getElementById("myId")</code></td>
+                </tr>
+                <tr>
+                    <td><code>querySelector()</code></td>
+                    <td>Select first matching element</td>
+                    <td><code>document.querySelector(".myClass")</code></td>
+                </tr>
+                <tr>
+                    <td><code>querySelectorAll()</code></td>
+                    <td>Select all matching elements</td>
+                    <td><code>document.querySelectorAll("p")</code></td>
+                </tr>
+                <tr>
+                    <td><code>createElement()</code></td>
+                    <td>Create new element</td>
+                    <td><code>document.createElement("div")</code></td>
+                </tr>
+                <tr>
+                    <td><code>appendChild()</code></td>
+                    <td>Add child element</td>
+                    <td><code>parent.appendChild(child)</code></td>
+                </tr>
+                <tr>
+                    <td><code>removeChild()</code></td>
+                    <td>Remove child element</td>
+                    <td><code>parent.removeChild(child)</code></td>
+                </tr>
+                <tr>
+                    <td><code>setAttribute()</code></td>
+                    <td>Set element attribute</td>
+                    <td><code>element.setAttribute("class", "active")</code></td>
+                </tr>
+                <tr>
+                    <td><code>addEventListener()</code></td>
+                    <td>Attach event listener</td>
+                    <td><code>element.addEventListener("click", fn)</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             INTERACTIVE DEMOS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>✨ Live Demonstrations</h2>
+        
+        <div class="demo-section">
+            <h3>Demo 1: Content Manipulation</h3>
+            <div class="interactive-demo">
+                <h4>📝 This page demonstrates:</h4>
+                <ul>
+                    <li>✅ Welcome message is set using <code>textContent</code></li>
+                    <li>✅ Body background changed using <code>style.backgroundColor</code></li>
+                    <li>✅ All elements are objects that can be manipulated</li>
+                    <li>✅ Check the console to see the document object properties</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             DOM PROPERTIES
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🔧 DOM Properties</h2>
+        <div class="feature-box">
+            <h3>Common Properties:</h3>
+            <ul>
+                <li><code>textContent</code> - Get/set text content (excludes HTML tags)</li>
+                <li><code>innerHTML</code> - Get/set HTML content (includes HTML tags)</li>
+                <li><code>innerText</code> - Get/set visible text (respects CSS styling)</li>
+                <li><code>style</code> - Access inline CSS styles</li>
+                <li><code>classList</code> - Manipulate CSS classes</li>
+                <li><code>parentNode</code> - Access parent element</li>
+                <li><code>children</code> - Access child elements</li>
+                <li><code>nextSibling</code> - Access next sibling</li>
+                <li><code>previousSibling</code> - Access previous sibling</li>
+            </ul>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             BEST PRACTICES
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>✅ Best Practices</h2>
+        <ul>
+            <li><strong>Cache DOM references:</strong> Store elements in variables instead of querying repeatedly</li>
+            <li><strong>Use querySelector:</strong> Modern and flexible selector method</li>
+            <li><strong>Minimize DOM manipulation:</strong> Batch changes together for better performance</li>
+            <li><strong>Use event delegation:</strong> Attach events to parent elements when possible</li>
+            <li><strong>Check element existence:</strong> Verify elements exist before manipulating</li>
+            <li><strong>Use textContent for text:</strong> Safer than innerHTML when setting text</li>
+            <li><strong>Separate concerns:</strong> Keep JavaScript, CSS, and HTML separate when possible</li>
+        </ul>
+
+        <div class="note">
+            <strong>💡 Pro Tip:</strong>
+            <p>Open the browser console (F12) to see <code>console.dir(document)</code> output, which shows all properties of the document object as a JavaScript object!</p>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             CONSOLE OUTPUT SECTION
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🖥️ Check Your Browser Console</h2>
+        <div class="demo-section">
+            <div class="interactive-demo">
+                <h4>📊 Open Developer Tools to See Live Output:</h4>
+                <ol>
+                    <li><strong>Windows/Linux:</strong> Press <code>F12</code> or <code>Ctrl + Shift + I</code></li>
+                    <li><strong>Mac:</strong> Press <code>Cmd + Option + I</code></li>
+                    <li><strong>Or:</strong> Right-click → "Inspect" → Go to "Console" tab</li>
+                </ol>
+                <p style="margin-top: 15px;">The JavaScript file logs detailed information about:</p>
+                <ul>
+                    <li>✅ Element selection methods and their results</li>
+                    <li>✅ DOM traversal demonstrations</li>
+                    <li>✅ Document object properties</li>
+                    <li>✅ Page statistics (element counts)</li>
+                    <li>✅ Performance tips and best practices</li>
+                    <li>✅ Complete DOM manipulation workflow</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             ADDITIONAL DEMO ELEMENTS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🎮 Interactive Demo Elements</h2>
+        
+        <div class="demo-section">
+            <h3>Demo 2: DOM Selection Examples</h3>
+            <p>These elements are used in the JavaScript demonstrations:</p>
+            
+            <div class="interactive-demo">
+                <p class="demo-paragraph">This is a demo paragraph with class "demo-paragraph"</p>
+                <p class="demo-paragraph">Another demo paragraph with the same class</p>
+                <p class="demo-paragraph">Third paragraph for querySelectorAll demonstration</p>
+                
+                <div id="demo-box" style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <span>This is a nested element inside #demo-box</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>Demo 3: DOM Traversal</h3>
+            <div class="interactive-demo">
+                <div id="parent-element">
+                    <p id="first-child">First child element</p>
+                    <p id="middle-child">Middle child element (has siblings)</p>
+                    <p id="last-child">Last child element</p>
+                </div>
+                <p style="margin-top: 15px;"><strong>Try in Console:</strong></p>
+                <pre style="background: #2d2d2d; color: #00ff88; padding: 15px; border-radius: 8px; font-size: 0.9em;">
+const middle = document.getElementById('middle-child');
+console.log('Parent:', middle.parentElement);
+console.log('Previous Sibling:', middle.previousElementSibling);
+console.log('Next Sibling:', middle.nextElementSibling);
+                </pre>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             EXPERIMENT SECTION
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🧪 Try It Yourself</h2>
+        <div class="demo-section">
+            <h3>Console Experiments</h3>
+            <p>Open the browser console and try these commands:</p>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 15px;">
+                <h4 style="color: #667eea; margin-top: 0;">Selection Methods:</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; margin: 10px 0; overflow-x: auto;">
+// Select by ID
+document.getElementById('welcome-msg');
+
+// Select by CSS selector
+document.querySelector('.intro');
+document.querySelectorAll('p');
+
+// Get all headings
+document.querySelectorAll('h1, h2, h3');
+
+// Count elements
+document.querySelectorAll('*').length;
+                </pre>
+
+                <h4 style="color: #667eea; margin-top: 25px;">Content Manipulation:</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; margin: 10px 0; overflow-x: auto;">
+// Change text content
+const msg = document.getElementById('welcome-msg');
+msg.textContent = 'New welcome message!';
+
+// Change styles
+msg.style.color = 'blue';
+msg.style.fontSize = '24px';
+msg.style.backgroundColor = 'yellow';
+                </pre>
+
+                <h4 style="color: #667eea; margin-top: 25px;">DOM Traversal:</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; margin: 10px 0; overflow-x: auto;">
+// Get body's children
+document.body.children;
+
+// Get first child
+document.body.firstElementChild;
+
+// Get last child
+document.body.lastElementChild;
+
+// Navigate up the tree
+msg.parentElement.parentElement;
+                </pre>
+
+                <h4 style="color: #667eea; margin-top: 25px;">Inspect Document Object:</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; margin: 10px 0; overflow-x: auto;">
+// View document as an object
+console.dir(document);
+
+// Document properties
+console.log('Title:', document.title);
+console.log('URL:', document.URL);
+console.log('Domain:', document.domain);
+console.log('Charset:', document.characterSet);
+                </pre>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             KEY TAKEAWAYS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🎓 Key Takeaways</h2>
+        <div class="feature-box">
+            <ul>
+                <li>✅ The DOM is a tree-like representation of your HTML document</li>
+                <li>✅ Every HTML element is an object with properties and methods</li>
+                <li>✅ JavaScript can access and manipulate the DOM dynamically</li>
+                <li>✅ You can change content, structure, and style without CSS files</li>
+                <li>✅ The DOM is platform and language independent</li>
+                <li>✅ Understanding DOM is essential for interactive web development</li>
+                <li>✅ Use <code>console.dir()</code> to inspect DOM objects</li>
+                <li>✅ Cache DOM references in variables for better performance</li>
+                <li>✅ Always check if elements exist before manipulating them</li>
+                <li>✅ Modern methods like <code>querySelector()</code> are more flexible</li>
+            </ul>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             NEXT STEPS
+             ═══════════════════════════════════════════════════════════════ -->
+        <h2>🚀 Next Steps in Your Learning Journey</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <h4>📅 Event Handling</h4>
+                <p>Learn to respond to user interactions with addEventListener() and event objects.</p>
+            </div>
+            <div class="concept-card">
+                <h4>➕ Creating Elements</h4>
+                <p>Master createElement(), appendChild(), and insertBefore() to build dynamic content.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🎨 Class Manipulation</h4>
+                <p>Use classList.add(), .remove(), .toggle() for efficient CSS class management.</p>
+            </div>
+            <div class="concept-card">
+                <h4>📋 Form Handling</h4>
+                <p>Work with form elements, validate input, and handle form submissions.</p>
+            </div>
+            <div class="concept-card">
+                <h4>🔄 Event Delegation</h4>
+                <p>Handle events efficiently by attaching listeners to parent elements.</p>
+            </div>
+            <div class="concept-card">
+                <h4>⚡ Performance</h4>
+                <p>Learn about DocumentFragment, debouncing, and efficient DOM manipulation.</p>
+            </div>
+        </div>
+
+        <div class="note" style="margin-top: 30px;">
+            <strong>📚 Learning Resources:</strong>
+            <p style="margin-top: 10px;">Keep practicing! The best way to master DOM manipulation is through hands-on projects. Try building:</p>
+            <ul style="margin-top: 10px;">
+                <li>Todo List Application</li>
+                <li>Dynamic Form Validator</li>
+                <li>Interactive Image Gallery</li>
+                <li>Real-time Search Filter</li>
+                <li>Modal/Popup System</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         EXTERNAL JAVASCRIPT FILE
+         Contains all DOM manipulation code and demonstrations
+         ═══════════════════════════════════════════════════════════════════ -->
+    <script src="Dom.js"></script>
+</body>
+</html>

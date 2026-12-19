@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Key Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .alert {
+            background: rgba(255, 59, 48, 0.2);
+            border-left: 5px solid #ff3b30;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .step-number {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step p, .step li {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .step ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .link {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .success {
+            background: rgba(52, 199, 89, 0.2);
+            border-left: 5px solid #34c759;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 API Key Setup Guide</h1>
+
+        <div class="alert">
+            <h3>🔐 Use your own API key</h3>
+            <p>This demo does not include an API key. Follow the steps below to use your own key.</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">1</span> Visit OpenWeatherMap</h3>
+            <p>Click the button below to visit OpenWeatherMap:</p>
+            <a href="https://openweathermap.org/api" target="_blank" class="link">
+                🌐 Open OpenWeatherMap API
+            </a>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">2</span> Sign Up (Free)</h3>
+            <p>Create a free account:</p>
+            <ul>
+                <li>Click "Sign Up" button</li>
+                <li>Fill in your email, username, and password</li>
+                <li>Agree to terms and create account</li>
+            </ul>
+            <a href="https://home.openweathermap.org/users/sign_up" target="_blank" class="link">
+                📝 Sign Up Here
+            </a>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">3</span> Verify Email</h3>
+            <p>Check your email inbox and click the verification link.</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">4</span> Get Your API Key</h3>
+            <p>After logging in:</p>
+            <ul>
+                <li>Go to "API keys" section</li>
+                <li>Copy your default API key and keep it private.</li>
+            </ul>
+            <a href="https://home.openweathermap.org/api_keys" target="_blank" class="link">
+                🔑 Get API Key
+            </a>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">5</span> Enter Your Key</h3>
+            <p>Open <strong>Weather.html</strong> and enter your key in the password field above the city search. The key stays in the page for the current browser session and is not saved in the project files.</p>
+            <p>Browser-based API keys are visible to the weather service and can be seen in network requests. Use a key you own, restrict it in your provider account where possible, and never commit it to source control. Production apps should make authenticated API requests through a server.</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">6</span> Check Key Activation</h3>
+            <p>If a newly created key is rejected, check its status and activation guidance in your OpenWeatherMap account.</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">7</span> Test Your App</h3>
+            <p>After waiting:</p>
+            <ul>
+                <li>Refresh the page and enter your key again</li>
+                <li>Try searching: London, Paris, Tokyo</li>
+                <li>Press F12 to check console for errors</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h3>🎉 What You Get FREE:</h3>
+            <ul>
+                <li>✅ 60 API calls per minute</li>
+                <li>✅ 1,000,000 calls per month</li>
+                <li>✅ Current weather data</li>
+                <li>✅ No credit card required</li>
+            </ul>
+        </div>
+
+        <center>
+            <a href="Weather.html" class="btn">← Back to Weather App</a>
+            <a href="https://openweathermap.org/api" target="_blank" class="btn">Get API Key Now →</a>
+        </center>
+    </div>
+</body>
+</html>

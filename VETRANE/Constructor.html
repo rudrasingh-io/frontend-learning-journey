@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Constructors Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .definition-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .tip-box {
+            background: #f1f8e9;
+            border-left: 5px solid #8bc34a;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+        }
+
+        .output-box {
+            background: #f5f5f5;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 50px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+            border: 2px solid #667eea;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 8px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ JavaScript Constructors</h1>
+            <p>Master Constructor Functions and Object Creation Patterns</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction -->
+            <section class="section">
+                <h2>📚 What are Constructors?</h2>
+                <div class="definition-box">
+                    <h3>Definition</h3>
+                    <p><strong>A constructor</strong> is a special function used to create and initialize objects. It serves as a blueprint for creating multiple instances of objects with the same structure and behavior.</p>
+                    <p style="margin-top: 15px;"><strong>Key Feature:</strong> Constructors use the <code>new</code> keyword to create object instances!</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Why Use Constructors?</strong>
+                    <ul>
+                        <li><strong>Reusability:</strong> Create multiple objects with the same structure</li>
+                        <li><strong>Consistency:</strong> All instances have the same properties and methods</li>
+                        <li><strong>Efficiency:</strong> Avoid repetitive object creation code</li>
+                        <li><strong>Organization:</strong> Better code structure and maintenance</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Basic Constructor Function -->
+            <section class="section">
+                <h2>1️⃣ Basic Constructor Function</h2>
+                <p>The traditional way to create constructors using function syntax:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">function</span> <span class="function">Car</span>(make, model, year, color) {
+    <span class="keyword">this</span>.make = make;
+    <span class="keyword">this</span>.model = model;
+    <span class="keyword">this</span>.year = year;
+    <span class="keyword">this</span>.color = color;
+    <span class="keyword">this</span>.drive = <span class="keyword">function</span>() {
+        <span class="keyword">console</span>.log(<span class="string">"Vroom Vroom!"</span>);
+    };
+}
+
+<span class="comment">// Creating instances using 'new' keyword</span>
+<span class="keyword">const</span> car1 = <span class="keyword">new</span> Car(<span class="string">"Ford"</span>, <span class="string">"Mustang"</span>, <span class="number">2024</span>, <span class="string">"red"</span>);
+<span class="keyword">const</span> car2 = <span class="keyword">new</span> Car(<span class="string">"Chevrolet"</span>, <span class="string">"Camaro"</span>, <span class="number">2025</span>, <span class="string">"blue"</span>);
+
+car1.drive(); <span class="comment">// "Vroom Vroom!"</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoBasicConstructor()">▶ Run Car Constructor Demo</button>
+                <div class="output-box" id="output1"></div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important Convention:</strong> Constructor function names should start with a capital letter (e.g., <code>Car</code>, <code>Person</code>) to distinguish them from regular functions.
+                </div>
+            </section>
+
+            <!-- The "new" Keyword -->
+            <section class="section">
+                <h2>2️⃣ Understanding the "new" Keyword</h2>
+                <p>The <code>new</code> keyword performs special operations when creating objects:</p>
+
+                <div class="step-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Creates Empty Object:</strong> A new empty object is created <code>{}</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Sets "this":</strong> The <code>this</code> keyword is bound to the new object
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Executes Constructor:</strong> The constructor function runs with the new <code>this</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <strong>Returns Object:</strong> The new object is automatically returned (unless explicitly returning another object)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <code>
+<span class="comment">// Without "new" - Won't work correctly!</span>
+<span class="keyword">const</span> wrongCar = Car(<span class="string">"Tesla"</span>, <span class="string">"Model 3"</span>, <span class="number">2024</span>, <span class="string">"white"</span>);
+<span class="keyword">console</span>.log(wrongCar); <span class="comment">// undefined - "this" refers to global object</span>
+
+<span class="comment">// With "new" - Works correctly!</span>
+<span class="keyword">const</span> correctCar = <span class="keyword">new</span> Car(<span class="string">"Tesla"</span>, <span class="string">"Model 3"</span>, <span class="number">2024</span>, <span class="string">"white"</span>);
+<span class="keyword">console</span>.log(correctCar); <span class="comment">// Car object with all properties</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoNewKeyword()">▶ Run "new" Keyword Demo</button>
+                <div class="output-box" id="output2"></div>
+            </section>
+
+            <!-- Constructor with Prototype -->
+            <section class="section">
+                <h2>3️⃣ Constructors with Prototype Methods</h2>
+                <p>For better performance, define methods on the prototype instead of inside the constructor:</p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>❌ Methods Inside Constructor</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">function</span> <span class="function">Person</span>(name) {
+    <span class="keyword">this</span>.name = name;
+    <span class="keyword">this</span>.greet = <span class="keyword">function</span>() {
+        <span class="keyword">console</span>.log(<span class="string">"Hi!"</span>);
+    };
+}
+<span class="comment">// Each instance gets its own</span>
+<span class="comment">// copy of the method! ❌</span>
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>✅ Methods on Prototype</h4>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">function</span> <span class="function">Person</span>(name) {
+    <span class="keyword">this</span>.name = name;
+}
+Person.prototype.greet = <span class="keyword">function</span>() {
+    <span class="keyword">console</span>.log(<span class="string">"Hi!"</span>);
+};
+<span class="comment">// All instances share</span>
+<span class="comment">// the same method! ✅</span>
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">function</span> <span class="function">Person</span>(name, age) {
+    <span class="keyword">this</span>.name = name;
+    <span class="keyword">this</span>.age = age;
+}
+
+<span class="comment">// Add method to prototype - shared by all instances</span>
+Person.prototype.sayHello = <span class="keyword">function</span>() {
+    <span class="keyword">console</span>.log(<span class="string">"Hello, my name is "</span> + <span class="keyword">this</span>.name);
+};
+
+Person.prototype.getAge = <span class="keyword">function</span>() {
+    <span class="keyword">return</span> <span class="keyword">this</span>.age;
+};
+
+<span class="keyword">const</span> alice = <span class="keyword">new</span> Person(<span class="string">"Alice"</span>, <span class="number">30</span>);
+<span class="keyword">const</span> bob = <span class="keyword">new</span> Person(<span class="string">"Bob"</span>, <span class="number">25</span>);
+
+alice.sayHello(); <span class="comment">// "Hello, my name is Alice"</span>
+bob.sayHello();   <span class="comment">// "Hello, my name is Bob"</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoPrototype()">▶ Run Prototype Demo</button>
+                <div class="output-box" id="output3"></div>
+
+                <div class="success-box">
+                    <strong>✅ Benefits of Prototype Methods:</strong>
+                    <ul>
+                        <li><strong>Memory Efficiency:</strong> Method is stored once, shared by all instances</li>
+                        <li><strong>Performance:</strong> Faster object creation</li>
+                        <li><strong>Dynamic Updates:</strong> Changes to prototype affect all instances</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ES6 Class Syntax -->
+            <section class="section">
+                <h2>4️⃣ ES6 Class Syntax (Modern Approach)</h2>
+                <p>ES6 introduced the <code>class</code> syntax - a cleaner way to write constructors:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">class</span> <span class="function">Person</span> {
+    <span class="function">constructor</span>(name, age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+
+    <span class="comment">// Methods are automatically added to prototype</span>
+    <span class="function">sayHello</span>() {
+        <span class="keyword">console</span>.log(<span class="string">`Hello, my name is ${<span class="keyword">this</span>.name}`</span>);
+    }
+
+    <span class="function">getAge</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>.age;
+    }
+}
+
+<span class="keyword">const</span> person1 = <span class="keyword">new</span> Person(<span class="string">"Alice"</span>, <span class="number">30</span>);
+<span class="keyword">const</span> person2 = <span class="keyword">new</span> Person(<span class="string">"Bob"</span>, <span class="number">25</span>);
+
+person1.sayHello(); <span class="comment">// "Hello, my name is Alice"</span>
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoClass()">▶ Run Class Demo</button>
+                <div class="output-box" id="output4"></div>
+
+                <div class="info-box">
+                    <strong>💡 Class vs Function Constructor:</strong>
+                    <ul>
+                        <li>Classes are syntactic sugar over constructor functions</li>
+                        <li>Both create objects the same way under the hood</li>
+                        <li>Class syntax is more readable and modern</li>
+                        <li>Classes have built-in support for inheritance and super</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Multiple Instances -->
+            <section class="section">
+                <h2>5️⃣ Creating Multiple Instances</h2>
+                <p>Constructors shine when creating multiple similar objects:</p>
+
+                <div class="code-block">
+                    <code>
+<span class="keyword">function</span> <span class="function">Product</span>(name, price, inStock) {
+    <span class="keyword">this</span>.name = name;
+    <span class="keyword">this</span>.price = price;
+    <span class="keyword">this</span>.inStock = inStock;
+}
+
+Product.prototype.display = <span class="keyword">function</span>() {
+    <span class="keyword">const</span> status = <span class="keyword">this</span>.inStock ? <span class="string">"In Stock"</span> : <span class="string">"Out of Stock"</span>;
+    <span class="keyword">return</span> <span class="string">`${<span class="keyword">this</span>.name} - $${<span class="keyword">this</span>.price} (${status})`</span>;
+};
+
+<span class="comment">// Create multiple product instances</span>
+<span class="keyword">const</span> laptop = <span class="keyword">new</span> Product(<span class="string">"Laptop"</span>, <span class="number">999</span>, <span class="keyword">true</span>);
+<span class="keyword">const</span> phone = <span class="keyword">new</span> Product(<span class="string">"Phone"</span>, <span class="number">699</span>, <span class="keyword">true</span>);
+<span class="keyword">const</span> tablet = <span class="keyword">new</span> Product(<span class="string">"Tablet"</span>, <span class="number">499</span>, <span class="keyword">false</span>);
+
+<span class="keyword">console</span>.log(laptop.display());
+<span class="keyword">console</span>.log(phone.display());
+<span class="keyword">console</span>.log(tablet.display());
+                    </code>
+                </div>
+
+                <button class="demo-button" onclick="demoMultipleInstances()">▶ Run Multiple Instances Demo</button>
+                <div class="output-box" id="output5"></div>
+            </section>
+
+            <!-- Constructor Properties -->
+            <section class="section">
+                <h2>6️⃣ Instance vs Static Properties</h2>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Instance Properties</h4>
+                        <p>Unique to each object instance</p>
+                        <div class="code-block">
+                            <code>
+<span class="keyword">function</span> <span class="function">Counter</span>() {
+    <span class="keyword">this</span>.count = <span class="number">0</span>;
+}
+<span class="keyword">const</span> c1 = <span class="keyword">new</span> Counter();
+<span class="keyword">const</span> c2 = <span class="keyword">new</span> Counter();
+c1.count++; <span class="comment">// Only c1 affected</span>
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>Static Properties</h4>
+                        <p>Shared across all instances</p>
+                        <div class="code-block">
+                            <code>
+Counter.totalCounters = <span class="number">0</span>;
+<span class="keyword">function</span> <span class="function">Counter</span>() {
+    Counter.totalCounters++;
+}
+<span class="comment">// Belongs to constructor</span>
+<span class="comment">// not instances</span>
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="demo-button" onclick="demoStaticProperties()">▶ Run Static Properties Demo</button>
+                <div class="output-box" id="output6"></div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="section">
+                <h2>📊 Constructor Patterns Comparison</h2>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Constructor Function</th>
+                        <th>ES6 Class</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Syntax</strong></td>
+                        <td><code>function Car() {}</code></td>
+                        <td><code>class Car {}</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Methods</strong></td>
+                        <td>Added to prototype manually</td>
+                        <td>Automatically added to prototype</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Readability</strong></td>
+                        <td>More verbose</td>
+                        <td>Cleaner, more intuitive</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inheritance</strong></td>
+                        <td>Manual prototype chain</td>
+                        <td>Built-in <code>extends</code> keyword</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Super</strong></td>
+                        <td>Complex to implement</td>
+                        <td>Built-in <code>super</code> keyword</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Browser Support</strong></td>
+                        <td>All browsers</td>
+                        <td>Modern browsers (ES6+)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hoisting</strong></td>
+                        <td>Hoisted (can use before declaration)</td>
+                        <td>Not hoisted (temporal dead zone)</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Best Practices -->
+            <section class="section">
+                <h2>✅ Best Practices</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>✅ DO</h4>
+                        <ul>
+                            <li>Use capital letters for constructor names</li>
+                            <li>Always use <code>new</code> keyword</li>
+                            <li>Add methods to prototype</li>
+                            <li>Use ES6 classes for modern code</li>
+                            <li>Initialize all properties in constructor</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>❌ DON'T</h4>
+                        <ul>
+                            <li>Don't forget the <code>new</code> keyword</li>
+                            <li>Don't use arrow functions as constructors</li>
+                            <li>Don't add methods inside constructor</li>
+                            <li>Don't return values from constructor</li>
+                            <li>Don't modify built-in constructors</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Pro Tips:</strong>
+                    <ul>
+                        <li><strong>Memory:</strong> Use prototype methods to save memory</li>
+                        <li><strong>Validation:</strong> Add parameter validation in constructors</li>
+                        <li><strong>Default Values:</strong> Provide default parameter values</li>
+                        <li><strong>Modern Code:</strong> Prefer ES6 classes for new projects</li>
+                        <li><strong>Consistency:</strong> Choose one pattern and stick to it</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="section">
+                <h2>🎯 Quick Reference</h2>
+                <div class="info-box">
+                    <h3>Common Constructor Patterns</h3>
+                    <table>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>Example</th>
+                            <th>Use Case</th>
+                        </tr>
+                        <tr>
+                            <td>Basic Constructor</td>
+                            <td><code>function Car() { this.x = 1; }</code></td>
+                            <td>Simple object creation</td>
+                        </tr>
+                        <tr>
+                            <td>With Prototype</td>
+                            <td><code>Car.prototype.drive = function() {}</code></td>
+                            <td>Shared methods</td>
+                        </tr>
+                        <tr>
+                            <td>ES6 Class</td>
+                            <td><code>class Car { constructor() {} }</code></td>
+                            <td>Modern applications</td>
+                        </tr>
+                        <tr>
+                            <td>Factory Function</td>
+                            <td><code>function createCar() { return {} }</code></td>
+                            <td>Alternative to constructors</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>💻 Open the Browser Console (F12) to see all the examples in action!</strong></p>
+            <p>Master constructors to build powerful object-oriented applications! 🚀</p>
+        </footer>
+    </div>
+
+    <script>
+        // Demo 1: Basic Constructor
+        function demoBasicConstructor() {
+            const output = document.getElementById('output1');
+            
+            function Car(make, model, year, color) {
+                this.make = make;
+                this.model = model;
+                this.year = year;
+                this.color = color;
+                this.drive = function() {
+                    return "Vroom Vroom!";
+                };
+            }
+            
+            const car1 = new Car("Ford", "Mustang", 2024, "red");
+            const car2 = new Car("Chevrolet", "Camaro", 2025, "blue");
+            
+            output.textContent = `Car 1: ${car1.year} ${car1.color} ${car1.make} ${car1.model}\n` +
+                               `${car1.drive()}\n\n` +
+                               `Car 2: ${car2.year} ${car2.color} ${car2.make} ${car2.model}\n` +
+                               `${car2.drive()}`;
+            
+            console.log("Demo 1 - Basic Constructor:", car1, car2);
+        }
+
+        // Demo 2: New Keyword
+        function demoNewKeyword() {
+            const output = document.getElementById('output2');
+            
+            function Car(make, model) {
+                this.make = make;
+                this.model = model;
+            }
+            
+            // Without new - WRONG
+            const wrongCar = Car("Tesla", "Model 3");
+            
+            // With new - CORRECT
+            const correctCar = new Car("Tesla", "Model 3");
+            
+            output.textContent = `Without 'new': ${wrongCar}\n` +
+                               `With 'new': ${JSON.stringify(correctCar)}`;
+            
+            console.log("Demo 2 - New Keyword:", {wrongCar, correctCar});
+        }
+
+        // Demo 3: Prototype
+        function demoPrototype() {
+            const output = document.getElementById('output3');
+            
+            function Person(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+            
+            Person.prototype.sayHello = function() {
+                return `Hello, my name is ${this.name}`;
+            };
+            
+            Person.prototype.getAge = function() {
+                return this.age;
+            };
+            
+            const alice = new Person("Alice", 30);
+            const bob = new Person("Bob", 25);
+            
+            output.textContent = `${alice.sayHello()}, age ${alice.getAge()}\n` +
+                               `${bob.sayHello()}, age ${bob.getAge()}\n\n` +
+                               `Methods shared? ${alice.sayHello === bob.sayHello}`;
+            
+            console.log("Demo 3 - Prototype:", alice, bob);
+        }
+
+        // Demo 4: ES6 Class
+        function demoClass() {
+            const output = document.getElementById('output4');
+            
+            class Person {
+                constructor(name, age) {
+                    this.name = name;
+                    this.age = age;
+                }
+                
+                sayHello() {
+                    return `Hello, my name is ${this.name}`;
+                }
+                
+                getAge() {
+                    return this.age;
+                }
+            }
+            
+            const person1 = new Person("Alice", 30);
+            const person2 = new Person("Bob", 25);
+            
+            output.textContent = `${person1.sayHello()}, age ${person1.getAge()}\n` +
+                               `${person2.sayHello()}, age ${person2.getAge()}`;
+            
+            console.log("Demo 4 - ES6 Class:", person1, person2);
+        }
+
+        // Demo 5: Multiple Instances
+        function demoMultipleInstances() {
+            const output = document.getElementById('output5');
+            
+            function Product(name, price, inStock) {
+                this.name = name;
+                this.price = price;
+                this.inStock = inStock;
+            }
+            
+            Product.prototype.display = function() {
+                const status = this.inStock ? "In Stock" : "Out of Stock";
+                return `${this.name} - $${this.price} (${status})`;
+            };
+            
+            const laptop = new Product("Laptop", 999, true);
+            const phone = new Product("Phone", 699, true);
+            const tablet = new Product("Tablet", 499, false);
+            
+            output.textContent = `${laptop.display()}\n${phone.display()}\n${tablet.display()}`;
+            
+            console.log("Demo 5 - Multiple Instances:", laptop, phone, tablet);
+        }
+
+        // Demo 6: Static Properties
+        function demoStaticProperties() {
+            const output = document.getElementById('output6');
+            
+            function Counter(name) {
+                this.name = name;
+                this.count = 0;
+                Counter.totalCounters++;
+            }
+            
+            Counter.totalCounters = 0;
+            
+            Counter.prototype.increment = function() {
+                this.count++;
+            };
+            
+            const c1 = new Counter("Counter 1");
+            const c2 = new Counter("Counter 2");
+            const c3 = new Counter("Counter 3");
+            
+            c1.increment();
+            c1.increment();
+            c2.increment();
+            
+            output.textContent = `${c1.name}: ${c1.count}\n` +
+                               `${c2.name}: ${c2.count}\n` +
+                               `${c3.name}: ${c3.count}\n\n` +
+                               `Total Counters Created: ${Counter.totalCounters}`;
+            
+            console.log("Demo 6 - Static Properties:", {c1, c2, c3, total: Counter.totalCounters});
+        }
+    </script>
+    <script src="Constructor.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Counter Pro</title>
+    <link rel="stylesheet" href="counter.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>🎯 Interactive Counter Pro</h1>
+        <p class="subtitle">Full-featured counter with history and statistics</p>
+        
+        <div id="counter-container">
+            <div class="counter-label">Current Count</div>
+            <div id="counter-value" class="zero">0</div>
+        </div>
+
+        <div class="controls">
+            <button id="decrement" title="Decrease by 1">➖ 1</button>
+            <button id="reset" title="Reset to 0">🔄 RESET</button>
+            <button id="increment" title="Increase by 1">➕ 1</button>
+        </div>
+
+        <div class="advanced-controls">
+            <button class="small-btn" id="decrement5" title="Decrease by 5">➖ 5</button>
+            <button class="small-btn" id="increment5" title="Increase by 5">➕ 5</button>
+            <button class="small-btn" id="decrement10" title="Decrease by 10">➖ 10</button>
+            <button class="small-btn" id="increment10" title="Increase by 10">➕ 10</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Clicks</div>
+                <div class="stat-value" id="total-clicks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Max Value</div>
+                <div class="stat-value" id="max-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Min Value</div>
+                <div class="stat-value" id="min-value">0</div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <div class="history-title">
+                <span>📜 History</span>
+                <button class="small-btn" id="clear-history" style="padding: 5px 15px; font-size: 0.85rem;">Clear</button>
+            </div>
+            <div id="history-list">
+                <div style="text-align: center; color: #999;">No actions yet. Start counting!</div>
+            </div>
+        </div>
+    </div>
+    <script src="counter.js"></script>
+</body>
+</html>

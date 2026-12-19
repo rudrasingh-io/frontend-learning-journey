@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Promises - Solving Callback Hell</title>
+    <link rel="stylesheet" href="Promises.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <h1>✨ JavaScript Promises</h1>
+        <p class="subtitle">Modern Solution to Callback Hell - Clean, Readable Asynchronous Code</p>
+    </header>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <h2>🎯 What are Promises?</h2>
+            <p class="section-description">
+                A Promise is an object representing the eventual completion or failure of an asynchronous operation. 
+                It's a cleaner alternative to callbacks, providing better structure, error handling, and readability 
+                for asynchronous JavaScript code.
+            </p>
+            
+            <div class="promise-states">
+                <div class="state-card pending">
+                    <div class="state-icon">⏳</div>
+                    <h3>Pending</h3>
+                    <p>Initial state - operation hasn't completed yet</p>
+                </div>
+                <div class="arrow-right">→</div>
+                <div class="state-card fulfilled">
+                    <div class="state-icon">✅</div>
+                    <h3>Fulfilled</h3>
+                    <p>Operation completed successfully</p>
+                </div>
+                <div class="state-card rejected">
+                    <div class="state-icon">❌</div>
+                    <h3>Rejected</h3>
+                    <p>Operation failed with an error</p>
+                </div>
+            </div>
+
+            <div class="syntax-box">
+                <h3>💡 Promise Syntax</h3>
+                <pre><code>new Promise((resolve, reject) => {
+    // Asynchronous code here
+    if (success) {
+        resolve(value);  // Success
+    } else {
+        reject(error);   // Failure
+    }
+})
+.then(result => { /* Handle success */ })
+.catch(error => { /* Handle error */ })
+.finally(() => { /* Always runs */ });</code></pre>
+            </div>
+        </section>
+
+        <!-- Before vs After Comparison -->
+        <section class="comparison-section">
+            <h2>🔄 Before & After: Callback Hell vs Promises</h2>
+            
+            <div class="comparison-grid">
+                <!-- Before: Callback Hell -->
+                <div class="comparison-card bad">
+                    <h3>❌ Before: Callback Hell</h3>
+                    <div class="comparison-content">
+                        <div class="problem-points">
+                            <div class="point">🏔️ Pyramid of Doom structure</div>
+                            <div class="point">🤯 Hard to read and understand</div>
+                            <div class="point">🐛 Complex error handling</div>
+                            <div class="point">🔧 Difficult to maintain</div>
+                        </div>
+                        <pre><code>// Nested Callback Hell
+walkDog(() => {
+    cleanKitchen(() => {
+        takeOutTrash(() => {
+            console.log("Done!");
+            // Imagine this going deeper...
+        });
+    });
+});</code></pre>
+                    </div>
+                </div>
+
+                <!-- After: Promises -->
+                <div class="comparison-card good">
+                    <h3>✅ After: Using Promises</h3>
+                    <div class="comparison-content">
+                        <div class="problem-points success">
+                            <div class="point">📏 Linear, flat structure</div>
+                            <div class="point">😊 Easy to read and understand</div>
+                            <div class="point">✨ Simple error handling (.catch)</div>
+                            <div class="point">🔧 Easy to maintain</div>
+                        </div>
+                        <pre><code>// Clean Promise Chain
+walkDogPromise()
+    .then(() => cleanKitchenPromise())
+    .then(() => takeOutTrashPromise())
+    .then(() => console.log("Done!"))
+    .catch(error => console.error(error));</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section class="demo-section">
+            <h2>🎬 Live Promise Demo</h2>
+            <p class="section-description">Watch how Promises execute chores in sequence with proper error handling</p>
+            
+            <div class="demo-controls">
+                <button id="startPromiseBtn" class="demo-btn primary">▶️ Start Chore Sequence</button>
+                <button id="startWithErrorBtn" class="demo-btn error">🔥 Start with Error</button>
+                <button id="resetPromiseBtn" class="demo-btn secondary">🔄 Reset</button>
+            </div>
+
+            <div class="chore-visualizer">
+                <div class="chore-box" id="chore1-box">
+                    <div class="chore-icon">🐕</div>
+                    <h3>Walk the Dog</h3>
+                    <p>Duration: 2000ms</p>
+                    <div class="chore-status" id="chore1-status">Pending...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="chore1-progress"></div>
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="chore-box" id="chore2-box">
+                    <div class="chore-icon">🧹</div>
+                    <h3>Clean Kitchen</h3>
+                    <p>Duration: 1000ms</p>
+                    <div class="chore-status" id="chore2-status">Pending...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="chore2-progress"></div>
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="chore-box" id="chore3-box">
+                    <div class="chore-icon">🗑️</div>
+                    <h3>Take Out Trash</h3>
+                    <p>Duration: 1500ms</p>
+                    <div class="chore-status" id="chore3-status">Pending...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="chore3-progress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promise-chain-display">
+                <h3>📊 Promise Chain Visualization</h3>
+                <div class="chain-steps">
+                    <div class="chain-step" id="chain-step-1">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <strong>walkDogPromise()</strong>
+                            <span class="step-status pending" id="step-status-1">Pending</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">↓</div>
+                    <div class="chain-step" id="chain-step-2">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <strong>.then(cleanKitchenPromise)</strong>
+                            <span class="step-status pending" id="step-status-2">Pending</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">↓</div>
+                    <div class="chain-step" id="chain-step-3">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <strong>.then(takeOutTrashPromise)</strong>
+                            <span class="step-status pending" id="step-status-3">Pending</span>
+                        </div>
+                    </div>
+                    <div class="chain-arrow">↓</div>
+                    <div class="chain-step" id="chain-step-4">
+                        <div class="step-number">4</div>
+                        <div class="step-info">
+                            <strong>.then(success)</strong>
+                            <span class="step-status pending" id="step-status-4">Pending</span>
+                        </div>
+                    </div>
+                    <div class="chain-error" id="chain-error">
+                        <div class="error-icon">⚠️</div>
+                        <strong>.catch(error)</strong>
+                        <span class="error-status" id="error-status">Waiting...</span>
+                    </div>
+                    <div class="chain-arrow">↓</div>
+                    <div class="chain-step" id="chain-step-5">
+                        <div class="step-number">5</div>
+                        <div class="step-info">
+                            <strong>.finally()</strong>
+                            <span class="step-status pending" id="step-status-5">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-console">
+                <h3>📋 Console Output</h3>
+                <div id="promise-console-output"></div>
+            </div>
+        </section>
+
+        <!-- How Promises Work -->
+        <section class="explanation-section">
+            <h2>🔍 How Promises Work</h2>
+            
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <div class="card-number">1</div>
+                    <h3>Creating a Promise</h3>
+                    <p>Wrap asynchronous code in a Promise constructor with resolve/reject functions.</p>
+                    <pre><code>new Promise((resolve, reject) => {
+    setTimeout(() => {
+        resolve("Success!");
+    }, 1000);
+});</code></pre>
+                </div>
+
+                <div class="explanation-card">
+                    <div class="card-number">2</div>
+                    <h3>Using .then()</h3>
+                    <p>Handle successful completion with .then() - receives the resolved value.</p>
+                    <pre><code>promise.then(result => {
+    console.log(result);
+    return nextPromise();
+});</code></pre>
+                </div>
+
+                <div class="explanation-card">
+                    <div class="card-number">3</div>
+                    <h3>Using .catch()</h3>
+                    <p>Handle errors with .catch() - catches any rejection in the chain.</p>
+                    <pre><code>promise.catch(error => {
+    console.error(error);
+    // Handle error
+});</code></pre>
+                </div>
+
+                <div class="explanation-card">
+                    <div class="card-number">4</div>
+                    <h3>Using .finally()</h3>
+                    <p>Cleanup code with .finally() - runs regardless of success or failure.</p>
+                    <pre><code>promise.finally(() => {
+    console.log("Done!");
+    // Cleanup code
+});</code></pre>
+                </div>
+
+                <div class="explanation-card">
+                    <div class="card-number">5</div>
+                    <h3>Chaining Promises</h3>
+                    <p>Chain multiple asynchronous operations by returning promises from .then().</p>
+                    <pre><code>promise1()
+    .then(() => promise2())
+    .then(() => promise3())
+    .then(() => console.log("All done!"));</code></pre>
+                </div>
+
+                <div class="explanation-card">
+                    <div class="card-number">6</div>
+                    <h3>Error Propagation</h3>
+                    <p>Errors automatically propagate down the chain to the nearest .catch().</p>
+                    <pre><code>promise1()
+    .then(() => promise2())
+    .then(() => promise3())
+    .catch(err => {
+        // Catches errors from any promise
+    });</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promise Methods -->
+        <section class="methods-section">
+            <h2>🛠️ Promise Static Methods</h2>
+            
+            <div class="methods-grid">
+                <div class="method-card">
+                    <h3>Promise.all()</h3>
+                    <p>Wait for all promises to resolve. Fails if any promise rejects.</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> Loading multiple resources simultaneously
+                    </div>
+                    <pre><code>Promise.all([promise1, promise2, promise3])
+    .then(results => {
+        console.log(results); // Array of all results
+    })
+    .catch(error => {
+        console.error("One failed:", error);
+    });</code></pre>
+                </div>
+
+                <div class="method-card">
+                    <h3>Promise.allSettled()</h3>
+                    <p>Wait for all promises to settle (resolve or reject). Never rejects.</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> When you need all results regardless of failures
+                    </div>
+                    <pre><code>Promise.allSettled([promise1, promise2])
+    .then(results => {
+        results.forEach(result => {
+            if (result.status === 'fulfilled') {
+                console.log('Success:', result.value);
+            } else {
+                console.log('Failed:', result.reason);
+            }
+        });
+    });</code></pre>
+                </div>
+
+                <div class="method-card">
+                    <h3>Promise.race()</h3>
+                    <p>Returns the first promise that settles (resolves or rejects).</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> Timeout implementations, fastest response wins
+                    </div>
+                    <pre><code>Promise.race([promise1, promise2])
+    .then(result => {
+        console.log("First to finish:", result);
+    })
+    .catch(error => {
+        console.error("First to fail:", error);
+    });</code></pre>
+                </div>
+
+                <div class="method-card">
+                    <h3>Promise.any()</h3>
+                    <p>Returns the first promise that fulfills. Rejects only if all fail.</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> Fallback APIs, first successful response
+                    </div>
+                    <pre><code>Promise.any([promise1, promise2])
+    .then(result => {
+        console.log("First success:", result);
+    })
+    .catch(error => {
+        console.error("All failed:", error);
+    });</code></pre>
+                </div>
+
+                <div class="method-card">
+                    <h3>Promise.resolve()</h3>
+                    <p>Creates a promise that resolves immediately with the given value.</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> Converting values to promises, testing
+                    </div>
+                    <pre><code>Promise.resolve("Hello")
+    .then(value => {
+        console.log(value); // "Hello"
+    });</code></pre>
+                </div>
+
+                <div class="method-card">
+                    <h3>Promise.reject()</h3>
+                    <p>Creates a promise that rejects immediately with the given reason.</p>
+                    <div class="use-case">
+                        <strong>Use Case:</strong> Testing error handling, early exit
+                    </div>
+                    <pre><code>Promise.reject(new Error("Failed"))
+    .catch(error => {
+        console.error(error.message); // "Failed"
+    });</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages Section -->
+        <section class="advantages-section">
+            <h2>✨ Advantages of Promises</h2>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">📖</div>
+                    <h3>Better Readability</h3>
+                    <ul>
+                        <li>Linear, flat structure instead of nested</li>
+                        <li>Clear sequential flow of operations</li>
+                        <li>Easy to understand at a glance</li>
+                        <li>Less indentation, more maintainable</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">🛡️</div>
+                    <h3>Better Error Handling</h3>
+                    <ul>
+                        <li>Single .catch() for entire chain</li>
+                        <li>Errors automatically propagate</li>
+                        <li>Clear separation of success/error paths</li>
+                        <li>Easy to add error recovery logic</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔗</div>
+                    <h3>Chainability</h3>
+                    <ul>
+                        <li>Easy to add/remove steps in sequence</li>
+                        <li>Return values flow through chain</li>
+                        <li>Can branch or merge promise chains</li>
+                        <li>Composable and reusable patterns</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">⚡</div>
+                    <h3>Better Performance</h3>
+                    <ul>
+                        <li>Can run promises in parallel</li>
+                        <li>Promise.all() for concurrent operations</li>
+                        <li>Avoid unnecessary waiting</li>
+                        <li>Optimized execution flow</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">🧪</div>
+                    <h3>Easier Testing</h3>
+                    <ul>
+                        <li>Promises are easy to mock</li>
+                        <li>Clear success/failure scenarios</li>
+                        <li>Better isolation of async logic</li>
+                        <li>Standard testing patterns</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>Standard Pattern</h3>
+                    <ul>
+                        <li>Native JavaScript feature (ES6+)</li>
+                        <li>Industry standard for async code</li>
+                        <li>Good browser support</li>
+                        <li>Foundation for async/await</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Patterns -->
+        <section class="patterns-section">
+            <h2>🎨 Common Promise Patterns</h2>
+            
+            <div class="patterns-grid">
+                <div class="pattern-card">
+                    <h3>Sequential Execution</h3>
+                    <p>Run promises one after another</p>
+                    <pre><code>// Each starts after previous completes
+promise1()
+    .then(() => promise2())
+    .then(() => promise3())
+    .then(() => console.log("All done sequentially"));</code></pre>
+                </div>
+
+                <div class="pattern-card">
+                    <h3>Parallel Execution</h3>
+                    <p>Run multiple promises simultaneously</p>
+                    <pre><code>// All start at the same time
+Promise.all([
+    promise1(),
+    promise2(),
+    promise3()
+]).then(results => {
+    console.log("All done in parallel:", results);
+});</code></pre>
+                </div>
+
+                <div class="pattern-card">
+                    <h3>Error Recovery</h3>
+                    <p>Recover from errors and continue</p>
+                    <pre><code>promise1()
+    .catch(error => {
+        console.log("Recovered from error");
+        return defaultValue; // Continue with default
+    })
+    .then(value => promise2(value));</code></pre>
+                </div>
+
+                <div class="pattern-card">
+                    <h3>Conditional Chains</h3>
+                    <p>Branch based on conditions</p>
+                    <pre><code>promise1()
+    .then(result => {
+        if (result.needsMore) {
+            return promise2(); // Do extra work
+        }
+        return result; // Skip extra work
+    })
+    .then(finalResult => console.log(finalResult));</code></pre>
+                </div>
+
+                <div class="pattern-card">
+                    <h3>Promise Retry</h3>
+                    <p>Retry failed operations</p>
+                    <pre><code>function retry(promiseFn, maxAttempts) {
+    return promiseFn().catch(error => {
+        if (maxAttempts <= 1) throw error;
+        return retry(promiseFn, maxAttempts - 1);
+    });
+}
+
+retry(() => fetchData(), 3);</code></pre>
+                </div>
+
+                <div class="pattern-card">
+                    <h3>Promise Timeout</h3>
+                    <p>Add timeout to promises</p>
+                    <pre><code>function withTimeout(promise, ms) {
+    const timeout = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Timeout")), ms)
+    );
+    return Promise.race([promise, timeout]);
+}
+
+withTimeout(fetchData(), 5000);</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real World Examples -->
+        <section class="real-world-section">
+            <h2>🌍 Real-World Promise Examples</h2>
+            
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>🌐 API Data Fetching</h3>
+                    <pre><code>fetch('https://api.example.com/users')
+    .then(response => response.json())
+    .then(users => {
+        console.log('Users:', users);
+        return fetch(`https://api.example.com/posts`);
+    })
+    .then(response => response.json())
+    .then(posts => console.log('Posts:', posts))
+    .catch(error => console.error('API Error:', error));</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>📁 File Operations</h3>
+                    <pre><code>readFile('data.json')
+    .then(content => JSON.parse(content))
+    .then(data => processData(data))
+    .then(result => writeFile('output.json', result))
+    .then(() => console.log('File processed successfully'))
+    .catch(error => console.error('File error:', error));</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>🗄️ Database Queries</h3>
+                    <pre><code>db.connect()
+    .then(connection => {
+        return connection.query('SELECT * FROM users');
+    })
+    .then(users => {
+        console.log('Found users:', users.length);
+        return db.disconnect();
+    })
+    .catch(error => console.error('DB error:', error))
+    .finally(() => console.log('DB operation complete'));</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <h3>🎬 Animation Sequence</h3>
+                    <pre><code>fadeIn(element, 1000)
+    .then(() => slideDown(element, 500))
+    .then(() => delay(2000))
+    .then(() => slideUp(element, 500))
+    .then(() => fadeOut(element, 1000))
+    .then(() => console.log('Animation complete'));</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="best-practices-section">
+            <h2>💡 Promise Best Practices</h2>
+            
+            <div class="practices-list">
+                <div class="practice-item">
+                    <div class="practice-number">1</div>
+                    <div class="practice-content">
+                        <h3>Always Handle Errors</h3>
+                        <p>Always include .catch() to handle rejected promises. Unhandled rejections can cause issues.</p>
+                        <div class="code-comparison">
+                            <div class="bad-code">
+                                <strong>❌ Bad:</strong>
+                                <code>promise.then(result => console.log(result));</code>
+                            </div>
+                            <div class="good-code">
+                                <strong>✅ Good:</strong>
+                                <code>promise.then(result => console.log(result)).catch(err => console.error(err));</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-number">2</div>
+                    <div class="practice-content">
+                        <h3>Return Promises in .then()</h3>
+                        <p>Always return promises from .then() to properly chain them.</p>
+                        <div class="code-comparison">
+                            <div class="bad-code">
+                                <strong>❌ Bad:</strong>
+                                <code>promise.then(() => { promise2(); });</code>
+                            </div>
+                            <div class="good-code">
+                                <strong>✅ Good:</strong>
+                                <code>promise.then(() => promise2());</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-number">3</div>
+                    <div class="practice-content">
+                        <h3>Avoid Creating Unnecessary Promises</h3>
+                        <p>Don't wrap promises in more promises (Promise constructor antipattern).</p>
+                        <div class="code-comparison">
+                            <div class="bad-code">
+                                <strong>❌ Bad:</strong>
+                                <code>new Promise((resolve) => { existingPromise().then(resolve); });</code>
+                            </div>
+                            <div class="good-code">
+                                <strong>✅ Good:</strong>
+                                <code>existingPromise();</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-number">4</div>
+                    <div class="practice-content">
+                        <h3>Use Promise.all() for Parallel Operations</h3>
+                        <p>When operations don't depend on each other, run them in parallel.</p>
+                        <div class="code-comparison">
+                            <div class="bad-code">
+                                <strong>❌ Slow:</strong>
+                                <code>await task1(); await task2(); await task3();</code>
+                            </div>
+                            <div class="good-code">
+                                <strong>✅ Fast:</strong>
+                                <code>await Promise.all([task1(), task2(), task3()]);</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-item">
+                    <div class="practice-number">5</div>
+                    <div class="practice-content">
+                        <h3>Keep Promise Chains Flat</h3>
+                        <p>Avoid nesting promises - defeats the purpose of using them!</p>
+                        <div class="code-comparison">
+                            <div class="bad-code">
+                                <strong>❌ Bad:</strong>
+                                <code>promise1().then(() => { promise2().then(() => { promise3(); }); });</code>
+                            </div>
+                            <div class="good-code">
+                                <strong>✅ Good:</strong>
+                                <code>promise1().then(() => promise2()).then(() => promise3());</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Takeaways -->
+        <section class="takeaways-section">
+            <h2>🎯 Key Takeaways</h2>
+            <div class="takeaways-list">
+                <div class="takeaway">
+                    <span class="takeaway-number">1</span>
+                    <p><strong>Promises are the Standard:</strong> They're the modern way to handle asynchronous operations in JavaScript, supported in all modern browsers.</p>
+                </div>
+                <div class="takeaway">
+                    <span class="takeaway-number">2</span>
+                    <p><strong>Three States Matter:</strong> Pending (waiting), Fulfilled (success), and Rejected (error). Understanding these is crucial.</p>
+                </div>
+                <div class="takeaway">
+                    <span class="takeaway-number">3</span>
+                    <p><strong>Chain with .then():</strong> Promise chaining creates linear, readable code instead of nested callbacks.</p>
+                </div>
+                <div class="takeaway">
+                    <span class="takeaway-number">4</span>
+                    <p><strong>Always Handle Errors:</strong> Use .catch() to handle rejections. Unhandled promise rejections can crash your app.</p>
+                </div>
+                <div class="takeaway">
+                    <span class="takeaway-number">5</span>
+                    <p><strong>Foundation for Async/Await:</strong> Promises are the foundation that makes async/await syntax possible and powerful.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>💡 Pro Tip: Master Promises before moving to async/await! Understanding Promises is essential for modern JavaScript development.</p>
+        <p class="copyright">© 2025 JavaScript Learning Guide | From Callback Hell to Promise Heaven</p>
+    </footer>
+
+    <script src="Promises.js"></script>
+</body>
+</html>

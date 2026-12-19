@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter 🌡️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1::before {
+            content: "🌡️ ";
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 35px;
+            padding: 15px;
+            background: linear-gradient(120deg, #667eea20 0%, #764ba220 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .converter-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .converter-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .converter-section h2 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .converter-section h2::before {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .converter-section:first-of-type h2::before {
+            content: "🔥 ";
+        }
+
+        .converter-section:last-of-type h2::before {
+            content: "❄️ ";
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        input[type="number"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+            transform: scale(1.02);
+        }
+
+        input[type="number"]:hover {
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #result {
+            min-height: 80px;
+            margin-top: 30px;
+            padding: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #667eea;
+            text-align: center;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-left: 5px solid #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        #result:not(:empty) {
+            animation: popIn 0.4s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #result::before {
+            content: "🎯 ";
+            margin-right: 10px;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            color: #856404;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #e65100;
+        }
+
+        .info-box strong::before {
+            content: "💡 ";
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .info-box ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .formula-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .formula-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .formula-box h3::before {
+            content: "📐 ";
+        }
+
+        .formula-box p {
+            color: #555;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            input[type="number"] {
+                font-size: 1rem;
+                padding: 12px 15px;
+            }
+
+            button {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+
+            #result {
+                font-size: 1.1rem;
+                min-height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter</h1>
+        
+        <p class="subtitle">🌡️ Convert temperatures between Celsius and Fahrenheit with ease!</p>
+
+        <div class="converter-section">
+            <h2>Celsius to Fahrenheit</h2>
+            <div class="input-group">
+                <label for="celsius">Enter Temperature in Celsius (°C):</label>
+                <input type="number" id="celsius" placeholder="e.g., 25" step="0.1">
+                <!-- step 0.1 allows for decimal inputs -->
+            </div>
+            <button type="button" onclick="convertToFahrenheit()">
+                🔄 Convert to Fahrenheit
+            </button>
+        </div>
+
+        <div class="converter-section">
+            <h2>Fahrenheit to Celsius</h2>
+            <div class="input-group">
+                <label for="fahrenheit">Enter Temperature in Fahrenheit (°F):</label>
+                <input type="number" id="fahrenheit" placeholder="e.g., 77" step="0.1">
+            </div>
+            <button type="button" onclick="convertToCelsius()">
+                🔄 Convert to Celsius
+            </button>
+        </div>
+
+        <div id="result"></div>
+
+        <div class="formula-box">
+            <h3>Conversion Formulas</h3>
+            <p><strong>Celsius to Fahrenheit:</strong> (°C × 9/5) + 32 = °F</p>
+            <p><strong>Fahrenheit to Celsius:</strong> (°F - 32) × 5/9 = °C</p>
+        </div>
+
+        <div class="info-box">
+            <strong>Quick Reference</strong>
+            <ul>
+                <li>Water freezes: 0°C = 32°F</li>
+                <li>Room temperature: 20-25°C = 68-77°F</li>
+                <li>Body temperature: 37°C = 98.6°F</li>
+                <li>Water boils: 100°C = 212°F</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="temperature.js"></script>
+</body>
+</html>

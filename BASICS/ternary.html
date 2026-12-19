@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ternary Operator Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .info-section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .syntax-box {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border: 3px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .syntax-box code {
+            color: #00ff00;
+            background: transparent;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .example-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        .example-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-left: 5px solid #667eea;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: #f8f8f2;
+            padding: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #667eea20 0%, #764ba220 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .info-box strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .interactive-section {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 3px solid #e0e0e0;
+        }
+
+        .input-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .input-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-label:hover {
+            border-color: #667eea;
+            background: #f0f0f0;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            margin-bottom: 0;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-label span {
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            display: block;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .result:not(:empty) {
+            background: white;
+            border: 3px solid #667eea;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .info-section, .example-section {
+                padding: 15px;
+            }
+
+            pre {
+                font-size: 0.85rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❓ Ternary Operator</h1>
+            <p>A shorthand for if-else statements in JavaScript</p>
+        </div>
+
+        <div class="content">
+            <div class="info-section">
+                <h2>📖 What is the Ternary Operator?</h2>
+                <p>The <span class="highlight">ternary operator</span> is a concise way to write conditional statements. It's called "ternary" because it takes three operands: a condition, a result for true, and a result for false.</p>
+                
+                <div class="syntax-box">
+                    <strong style="color: #00ff00;">Syntax:</strong><br>
+                    <code>condition ? expressionIfTrue : expressionIfFalse</code>
+                </div>
+            </div>
+
+            <div class="example-section">
+                <h3>💡 Basic Example</h3>
+                <pre><code>let age = 18;
+let canVote = (age &gt;= 18) ? "Yes" : "No";
+console.log(canVote); // Output: Yes</code></pre>
+                <p style="margin-top: 15px; color: #555;">This checks if age is 18 or more. If true, it returns "Yes", otherwise "No".</p>
+            </div>
+
+            <div class="example-section">
+                <h3>🔗 Nested Ternary Example</h3>
+                <pre><code>let a = 17;
+let ageGroup = (a &lt; 13) ? "Child" 
+             : (a &lt; 20) ? "Teenager" 
+             : (a &lt; 60) ? "Adult" 
+             : "Senior";
+console.log("Age Group:", ageGroup); // Output: Teenager</code></pre>
+                <p style="margin-top: 15px; color: #555;">Multiple ternary operators can be chained to handle multiple conditions.</p>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Key Benefits:</strong>
+                <ul>
+                    <li>✅ <strong>Concise:</strong> Shorter than traditional if-else statements</li>
+                    <li>✅ <strong>Readable:</strong> Easy to understand for simple conditions</li>
+                    <li>✅ <strong>Expression:</strong> Can be used inline and assigned to variables</li>
+                    <li>✅ <strong>Flexible:</strong> Can be nested for multiple conditions</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Check Your Console!</strong>
+                <p>Press <code style="background: white; color: #856404; border: 1px solid #856404;">F12</code> to open Developer Tools and see the console output with multiple ternary operator examples including age groups, greetings, student status, and discount calculations!</p>
+            </div>
+
+            <!-- Interactive Section -->
+            <div class="interactive-section">
+                <h2 style="color: #667eea; text-align: center; margin-bottom: 30px;">🎮 Try It Yourself!</h2>
+                
+                <!-- Age Verification -->
+                <div class="input-card">
+                    <h3>👤 Age Verification</h3>
+                    <p class="description">Enter your age to check voting eligibility</p>
+                    <input type="number" id="ageInput" placeholder="Enter your age" min="0" max="150">
+                    <button id="checkAge">✓ Check Eligibility</button>
+                    <div id="ageResult" class="result"></div>
+                </div>
+
+                <!-- Time Greeting -->
+                <div class="input-card">
+                    <h3>⏰ Time-based Greeting</h3>
+                    <p class="description">Enter time (0-23) to get a greeting</p>
+                    <input type="number" id="timeInput" placeholder="Enter hour (0-23)" min="0" max="23">
+                    <button id="checkTime">✓ Get Greeting</button>
+                    <div id="timeResult" class="result"></div>
+                </div>
+
+                <!-- Purchase Discount -->
+                <div class="input-card">
+                    <h3>💰 Discount Calculator</h3>
+                    <p class="description">Enter purchase amount (10% discount over $100)</p>
+                    <input type="number" id="purchaseInput" placeholder="Enter amount" min="0" step="0.01">
+                    <button id="checkDiscount">✓ Calculate</button>
+                    <div id="discountResult" class="result"></div>
+                </div>
+
+                <!-- Student Status -->
+                <div class="input-card">
+                    <h3>🎓 Student Status</h3>
+                    <p class="description">Check if you're a student</p>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="studentCheckbox">
+                        <span>I am a student</span>
+                    </label>
+                    <button id="checkStudent">✓ Check Status</button>
+                    <div id="studentResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="ternary.js"></script>
+</body>
+</html>

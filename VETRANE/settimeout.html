@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setTimeout - JavaScript Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #timerMessage, #counterMessage {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #667eea;
+            color: #764ba2;
+        }
+
+        #timerMessage:empty::after {
+            content: 'Click a button to start...';
+            color: #999;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        #counterMessage:empty::after {
+            content: 'Ready to count...';
+            color: #999;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        li code {
+            font-size: 0.85em;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏱️ JavaScript Timers</h1>
+        
+        <div class="intro">
+            <p><strong>What are JavaScript Timers?</strong></p>
+            <p>JavaScript provides two main timing functions:</p>
+            <p><strong>setTimeout()</strong> - Executes code ONCE after a specified delay (in milliseconds).</p>
+            <p><strong>setInterval()</strong> - Executes code REPEATEDLY at specified intervals (in milliseconds).</p>
+            <p>These are commonly used for creating delays, animations, clocks, or scheduling tasks.</p>
+        </div>
+
+        <h2>🎮 Interactive Demo - setTimeout</h2>
+        <div class="demo-section">
+            <h3 style="color: #667eea; margin-bottom: 15px;">One-time Timer (setTimeout)</h3>
+            <div class="button-group">
+                <button onclick="startTimer()">▶️ Start Timer (3s)</button>
+                <button onclick="cancelTimer()">❌ Cancel Timer</button>
+            </div>
+            <p id="timerMessage"></p>
+        </div>
+
+        <h2>🔄 Interactive Demo - setInterval</h2>
+        <div class="demo-section">
+            <h3 style="color: #667eea; margin-bottom: 15px;">Repeating Timer (setInterval)</h3>
+            <div class="button-group">
+                <button onclick="startCounter()">▶️ Start Counter</button>
+                <button onclick="stopCounter()">⏹️ Stop Counter</button>
+                <button onclick="resetCounter()">🔄 Reset Counter</button>
+            </div>
+            <p id="counterMessage"></p>
+        </div>
+
+        <h2>📖 Code Example - setTimeout</h2>
+        <p>Here's a simple example demonstrating setTimeout and clearTimeout:</p>
+        <pre><code>// Example 1: setTimeout with named function
+function delayedGreeting() {
+    console.log("Hello after 2 seconds!");
+}
+setTimeout(delayedGreeting, 2000);
+
+// Example 2: setTimeout with arrow function
+setTimeout(() => {
+    console.log("Hello after 4 seconds!");
+}, 4000);
+
+// Example 3: Using clearTimeout to cancel
+const timeoutID = setTimeout(() => {
+    console.log("Hello after 6 seconds!");
+}, 6000);
+
+// Cancel the scheduled timeout before it executes
+clearTimeout(timeoutID);
+console.log("Timeout cancelled before execution.");</code></pre>
+
+        <h2>📖 Code Example - setInterval</h2>
+        <p>Here's an example demonstrating setInterval and clearInterval:</p>
+        <pre><code>// Example 1: Repeat every 1 second
+let count = 0;
+const intervalID = setInterval(() => {
+    count++;
+    console.log(`Count: ${count}`);
+}, 1000);
+
+// Example 2: Stop after 5 iterations
+let counter = 0;
+const limitedInterval = setInterval(() => {
+    counter++;
+    console.log(`Counter: ${counter}`);
+    
+    if (counter === 5) {
+        clearInterval(limitedInterval);
+        console.log("Interval stopped after 5 iterations");
+    }
+}, 1000);
+
+// Example 3: Cancel interval manually
+const myInterval = setInterval(() => {
+    console.log("This repeats every 2 seconds");
+}, 2000);
+
+// Stop the interval after 10 seconds
+setTimeout(() => {
+    clearInterval(myInterval);
+    console.log("Interval cancelled");
+}, 10000);</code></pre>
+
+        <h2>💡 Understanding setTimeout</h2>
+        <ul>
+            <li>The first <code>setTimeout</code> calls the <code>delayedGreeting</code> function after 2 seconds.</li>
+            <li>The second <code>setTimeout</code> uses an arrow function to log a message after 4 seconds.</li>
+            <li>The third <code>setTimeout</code> schedules a message after 6 seconds, but it is cancelled using <code>clearTimeout</code>.</li>
+        </ul>
+
+        <h2>💡 Understanding setInterval</h2>
+        <ul>
+            <li>The first <code>setInterval</code> increments a counter and logs it every second indefinitely.</li>
+            <li>The second example shows how to stop an interval after a certain number of iterations.</li>
+            <li>The third example demonstrates using <code>setTimeout</code> to stop a <code>setInterval</code> after a specific time.</li>
+        </ul>
+
+        <div class="note">
+            <p><strong>Note:</strong> The <code>clearTimeout()</code> function is used to cancel a timeout that has been set with <code>setTimeout()</code>. Similarly, <code>clearInterval()</code> is used to stop an interval set with <code>setInterval()</code>. You need to store the ID returned by these functions to cancel them later.</p>
+        </div>
+
+        <h2>📚 Key Points - setTimeout</h2>
+        <ul>
+            <li><strong>Syntax:</strong> <code>setTimeout(callback, delay)</code></li>
+            <li><strong>Returns:</strong> A timeout ID that can be used with clearTimeout</li>
+            <li><strong>Delay:</strong> Specified in milliseconds (1000ms = 1 second)</li>
+            <li><strong>Execution:</strong> Runs ONCE after the delay</li>
+            <li><strong>Timing:</strong> Times are approximate and vary based on JavaScript runtime workload</li>
+        </ul>
+
+        <h2>📚 Key Points - setInterval</h2>
+        <ul>
+            <li><strong>Syntax:</strong> <code>setInterval(callback, delay)</code></li>
+            <li><strong>Returns:</strong> An interval ID that can be used with clearInterval</li>
+            <li><strong>Delay:</strong> Specified in milliseconds (1000ms = 1 second)</li>
+            <li><strong>Execution:</strong> Runs REPEATEDLY at the specified interval</li>
+            <li><strong>Stopping:</strong> Must be manually stopped with clearInterval, or it runs forever</li>
+            <li><strong>Use Cases:</strong> Clocks, counters, animations, polling data from servers</li>
+        </ul>
+
+        <h2>🆚 setTimeout vs setInterval</h2>
+        <div class="demo-section" style="background: #e8f5e9;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <th style="padding: 10px; text-align: left; border-bottom: 2px solid #667eea;">Feature</th>
+                    <th style="padding: 10px; text-align: left; border-bottom: 2px solid #667eea;">setTimeout</th>
+                    <th style="padding: 10px; text-align: left; border-bottom: 2px solid #667eea;">setInterval</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Execution</strong></td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Once</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Repeatedly</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Cancel Method</strong></td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">clearTimeout()</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">clearInterval()</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;"><strong>Best For</strong></td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Single delayed action</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #ddd;">Repeated actions</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Auto Stop</strong></td>
+                    <td style="padding: 10px;">Yes (after execution)</td>
+                    <td style="padding: 10px;">No (runs forever)</td>
+                </tr>
+            </table>
+        </div>
+
+        <p style="margin-top: 30px;">For more information, refer to the <a href="https://developer.mozilla.org/en-US/docs/Web/API/setTimeout" target="_blank">MDN documentation</a>.</p>
+
+        <div class="footer">
+            Happy Coding! 🚀
+        </div>
+    </div>
+
+    <script src="settimeout.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[
+  {"name": "Alex Rivera",
+    "age": 30,
+    "isEmployed": true,
+    "hobbies" : ["hiking", "photography", "cooking"]
+  },
+  {
+    "name": "Jordan Lee",
+    "age": 35,
+    "isEmployed": false,
+    "hobbies" : ["reading", "cycling", "gardening"]
+  },
+  {
+    "name": "Morgan Patel",
+    "age": 28,
+    "isEmployed": true,
+    "hobbies" : ["science", "drawing", "hiking"]
+  },
+  {
+    "name": "Taylor Kim",
+    "age": 40,
+    "isEmployed": true,
+    "hobbies" : ["music", "painting", "reading"]
+  }
+]

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Get Current Weather</title>
+    <link rel="stylesheet" href="Weather.css">
+</head>
+<body>
+    <!-- 3D Background Effects -->
+    <div class="background-3d">
+        <!-- Animated Gradient Orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        
+        <!-- Floating Geometric Shapes -->
+        <div class="geometric-shapes">
+            <div class="shape-3d cube"></div>
+            <div class="shape-3d sphere"></div>
+            <div class="shape-3d pyramid"></div>
+            <div class="shape-3d torus"></div>
+        </div>
+        
+        <!-- Particle System -->
+        <canvas id="particleCanvas"></canvas>
+        
+        <!-- Animated Waves -->
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+        
+        <!-- NEW: Floating Bubbles -->
+        <div class="bubbles-container">
+            <div class="bubble bubble-1"></div>
+            <div class="bubble bubble-2"></div>
+            <div class="bubble bubble-3"></div>
+            <div class="bubble bubble-4"></div>
+            <div class="bubble bubble-5"></div>
+            <div class="bubble bubble-6"></div>
+            <div class="bubble bubble-7"></div>
+            <div class="bubble bubble-8"></div>
+            <div class="bubble bubble-9"></div>
+            <div class="bubble bubble-10"></div>
+        </div>
+        
+        <!-- NEW: Northern Lights Effect -->
+        <div class="aurora">
+            <div class="aurora-layer aurora-1"></div>
+            <div class="aurora-layer aurora-2"></div>
+            <div class="aurora-layer aurora-3"></div>
+        </div>
+        
+        <!-- NEW: Shooting Stars -->
+        <div class="shooting-stars">
+            <div class="star star-1"></div>
+            <div class="star star-2"></div>
+            <div class="star star-3"></div>
+        </div>
+        
+        <!-- NEW: Twinkling Stars Background -->
+        <div class="stars-background">
+            <div class="twinkle-star" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+            <div class="twinkle-star" style="top: 20%; left: 80%; animation-delay: 0.5s;"></div>
+            <div class="twinkle-star" style="top: 30%; left: 40%; animation-delay: 1s;"></div>
+            <div class="twinkle-star" style="top: 45%; left: 70%; animation-delay: 1.5s;"></div>
+            <div class="twinkle-star" style="top: 55%; left: 25%; animation-delay: 2s;"></div>
+            <div class="twinkle-star" style="top: 70%; left: 60%; animation-delay: 2.5s;"></div>
+            <div class="twinkle-star" style="top: 85%; left: 35%; animation-delay: 3s;"></div>
+            <div class="twinkle-star" style="top: 15%; left: 55%; animation-delay: 3.5s;"></div>
+        </div>
+        
+        <!-- NEW: Floating Light Particles -->
+        <div class="light-particles">
+            <div class="light-particle lp-1"></div>
+            <div class="light-particle lp-2"></div>
+            <div class="light-particle lp-3"></div>
+            <div class="light-particle lp-4"></div>
+            <div class="light-particle lp-5"></div>
+        </div>
+        
+        <!-- Floating Icons -->
+        <div class="floating-icons">
+            <div class="icon icon-1">☀️</div>
+            <div class="icon icon-2">🌙</div>
+            <div class="icon icon-3">⭐</div>
+            <div class="icon icon-4">🌈</div>
+            <div class="icon icon-5">⚡</div>
+            <div class="icon icon-6">❄️</div>
+            <div class="icon icon-7">🌊</div>
+            <div class="icon icon-8">🍃</div>
+        </div>
+        
+        <!-- Animated Grid -->
+        <div class="grid-3d"></div>
+    </div>
+    
+    <!-- Enhanced 3D Clouds -->
+    <div class="clouds-3d">
+        <div class="cloud-3d cloud-3d-1">
+            <span>☁️</span>
+            <div class="cloud-shadow"></div>
+        </div>
+        <div class="cloud-3d cloud-3d-2">
+            <span>☁️</span>
+            <div class="cloud-shadow"></div>
+        </div>
+        <div class="cloud-3d cloud-3d-3">
+            <span>☁️</span>
+            <div class="cloud-shadow"></div>
+        </div>
+        <div class="cloud-3d cloud-3d-4">
+            <span>☁️</span>
+            <div class="cloud-shadow"></div>
+        </div>
+        <div class="cloud-3d cloud-3d-5">
+            <span>☁️</span>
+            <div class="cloud-shadow"></div>
+        </div>
+    </div>
+    <!-- Main container for the weather app -->
+    <div class="container" data-tilt>
+        <!-- Header section with 3D effect -->
+        <header class="header-3d">
+            <div class="title-wrapper">
+                <h1 class="app-title glowing-text">🌤️ Weather App</h1>
+                <div class="title-shadow">Weather App</div>
+            </div>
+            <p class="app-subtitle animate-fade">Get real-time weather information for any city</p>
+        </header>
+
+        <!-- Weather form section -->
+        <div class="weather-section">
+            <div class="api-key-field">
+                <label for="apiKey">OpenWeatherMap API key</label>
+                <input
+                    id="apiKey"
+                    type="password"
+                    class="cityInput apiKeyInput"
+                    placeholder="Enter your own API key"
+                    autocomplete="off">
+                <p>Used only in this browser session. Never enter a key you do not own.</p>
+            </div>
+            <form class="weatherForm">
+                <div class="input-group glass-effect">
+                    <input 
+                        type="text" 
+                        class="cityInput" 
+                        placeholder="Enter city name (e.g., London, New York)" 
+                        required
+                        autocomplete="off">
+                    <button type="submit" class="search-btn btn-3d">
+                        <span class="btn-icon">🔍</span>
+                        <span class="btn-text">Search</span>
+                        <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Weather display card with 3D flip effect -->
+            <div class="card-container">
+                <div class="card card-3d"></div>
+            </div>
+
+            <!-- Additional Weather Information -->
+            <div class="additional-info" style="display: none;">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-icon">🌡️</span>
+                        <h4>Feels Like</h4>
+                        <p class="feels-like">--°C</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🌬️</span>
+                        <h4>Wind Speed</h4>
+                        <p class="wind-speed">-- km/h</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">👁️</span>
+                        <h4>Visibility</h4>
+                        <p class="visibility">-- km</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🌅</span>
+                        <h4>Sunrise</h4>
+                        <p class="sunrise">--:--</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🌇</span>
+                        <h4>Sunset</h4>
+                        <p class="sunset">--:--</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">🧭</span>
+                        <h4>Pressure</h4>
+                        <p class="pressure">-- hPa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Searches -->
+            <div class="recent-searches">
+                <h3>🕒 Recent Searches</h3>
+                <div class="search-chips"></div>
+            </div>
+
+            <!-- Current Location Button -->
+            <div class="location-btn-container">
+                <button class="location-btn" title="Get weather for current location">
+                    <span>📍</span> Use My Location
+                </button>
+            </div>
+
+            <!-- Temperature Unit Toggle -->
+            <div class="unit-toggle-container">
+                <label class="toggle-label">Temperature Unit:</label>
+                <div class="unit-toggle">
+                    <button class="unit-btn active" data-unit="metric">°C</button>
+                    <button class="unit-btn" data-unit="imperial">°F</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Explanation Section -->
+        <div class="explanation-section">
+            <h2 class="section-title glowing-text">📚 How This Project Works</h2>
+            
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>🎯 Project Overview</h3>
+                <p>This is a real-time weather application that fetches current weather data from OpenWeatherMap API and displays it in a beautiful, interactive interface.</p>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>🛠️ Technologies Used</h3>
+                <ul class="tech-list">
+                    <li><strong>HTML5</strong> - Structure and content</li>
+                    <li><strong>CSS3</strong> - Styling, animations, and responsive design</li>
+                    <li><strong>JavaScript (ES6+)</strong> - Functionality and API integration</li>
+                    <li><strong>Fetch API</strong> - Making HTTP requests</li>
+                    <li><strong>Async/Await</strong> - Handling asynchronous operations</li>
+                    <li><strong>OpenWeatherMap API</strong> - Weather data source</li>
+                </ul>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>⚙️ How It Works - Step by Step</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h4>User Input</h4>
+                            <p>User enters a city name in the search box</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h4>Form Submission</h4>
+                            <p>JavaScript captures the form submit event and prevents page reload</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h4>API Request</h4>
+                            <p>Makes a GET request to OpenWeatherMap API with the city name</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <h4>Data Processing</h4>
+                            <p>Receives JSON data and extracts temperature, humidity, and weather conditions</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <div class="step-content">
+                            <h4>Display Results</h4>
+                            <p>Dynamically updates the DOM to show weather information with emojis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>🎨 Key Features Implemented</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <span class="feature-icon">🎭</span>
+                        <h4>Dynamic Emojis</h4>
+                        <p>Weather condition emojis change based on current weather</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <h4>Real-time Data</h4>
+                        <p>Fetches live weather updates from OpenWeatherMap</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        <h4>Error Handling</h4>
+                        <p>Displays user-friendly error messages for invalid cities</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📱</span>
+                        <h4>Responsive Design</h4>
+                        <p>Works perfectly on all devices and screen sizes</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🎬</span>
+                        <h4>Smooth Animations</h4>
+                        <p>CSS animations for better user experience</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⏳</span>
+                        <h4>Loading States</h4>
+                        <p>Shows loading indicator while fetching data</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>📝 Code Structure</h3>
+                <div class="code-structure">
+                    <div class="file-info">
+                        <h4>📄 Weather.html</h4>
+                        <p>Contains the HTML structure with semantic elements, form inputs, and display areas</p>
+                    </div>
+                    <div class="file-info">
+                        <h4>🎨 Weather.css</h4>
+                        <p>Includes gradient backgrounds, animations, responsive layouts, and hover effects</p>
+                    </div>
+                    <div class="file-info">
+                        <h4>⚙️ Weather.js</h4>
+                        <p>Handles API calls, data processing, DOM manipulation, and event listeners</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>🔑 API Integration</h3>
+                <p><strong>Endpoint:</strong> <code>https://api.openweathermap.org/data/2.5/weather</code></p>
+                <p><strong>Parameters:</strong></p>
+                <ul class="api-params">
+                    <li><code>q</code> - City name</li>
+                    <li><code>appid</code> - API key for authentication</li>
+                    <li><code>units</code> - Metric (Celsius) or Imperial (Fahrenheit)</li>
+                </ul>
+                <p class="note">💡 <strong>Note:</strong> The API key used here is for demonstration. Get your free API key at <a href="https://openweathermap.org/api" target="_blank">OpenWeatherMap</a></p>
+            </div>
+
+            <div class="explanation-card card-hover-3d">
+                <div class="card-glow"></div>
+                <h3>🎓 Learning Outcomes</h3>
+                <ul class="learning-list">
+                    <li>✅ Working with external APIs</li>
+                    <li>✅ Asynchronous JavaScript (Async/Await)</li>
+                    <li>✅ DOM manipulation and event handling</li>
+                    <li>✅ CSS animations and transitions</li>
+                    <li>✅ Responsive web design principles</li>
+                    <li>✅ Error handling and user feedback</li>
+                    <li>✅ Modern ES6+ JavaScript features</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer section -->
+        <footer>
+            <p>Powered by OpenWeatherMap API | Created with ❤️ for Learning</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="Weather.js"></script>
+    
+    <!-- 3D Background Effects Script -->
+    <script src="Background3D.js"></script>
+</body>
+</html>

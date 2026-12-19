@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 classList - JavaScript Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .info-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-left: 4px solid #764ba2;
+            padding-left: 15px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box strong {
+            color: #764ba2;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .method-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .method-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .method-card .syntax {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+
+        .method-card .description {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .demo-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .demo-section h3 {
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Demo Button Classes */
+        .blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .red {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .green {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .yellow {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .large {
+            font-size: 1.3em;
+            padding: 15px 40px;
+        }
+
+        .small {
+            font-size: 0.85em;
+            padding: 8px 20px;
+        }
+
+        .enabled {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: 2px solid #00f2fe;
+        }
+
+        .disabled {
+            background: #95a5a6;
+            color: #ecf0f1;
+            border: 2px solid #7f8c8d;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .hovered {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .rounded {
+            border-radius: 50px;
+        }
+
+        .square {
+            border-radius: 5px;
+        }
+
+        .shadow {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+        }
+
+        .code-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .code-section h3 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .code-example .comment {
+            color: #75715e;
+        }
+
+        .code-example .keyword {
+            color: #f92672;
+        }
+
+        .code-example .string {
+            color: #e6db74;
+        }
+
+        .code-example .function {
+            color: #66d9ef;
+        }
+
+        .code-example .number {
+            color: #ae81ff;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box strong {
+            color: #155724;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .badge.method {
+            background: #667eea;
+            color: white;
+        }
+
+        .status-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #667eea;
+        }
+
+        .status-display h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .class-list-display {
+            background: #2d2d2d;
+            color: #4facfe;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .methods-grid {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 classList Property</h1>
+            <p>Master CSS Class Manipulation in JavaScript</p>
+        </header>
+
+        <!-- Introduction -->
+        <div class="info-section">
+            <h2>📚 What is classList?</h2>
+            <div class="info-box">
+                <strong>Definition:</strong><br>
+                <code>classList</code> is a read-only property in JavaScript that returns a live <code>DOMTokenList</code> 
+                collection of the class attributes of an element. It provides methods to easily add, remove, toggle, 
+                and check for CSS classes without directly manipulating the className string.
+            </div>
+            <div class="info-box">
+                <strong>Why Use classList?</strong><br>
+                • Clean and readable syntax<br>
+                • Multiple class operations<br>
+                • No string manipulation required<br>
+                • Reusable classes across elements<br>
+                • Modern and recommended approach<br>
+                • Better performance than className
+            </div>
+        </div>
+
+        <!-- Methods Overview -->
+        <div class="info-section">
+            <h2>🔧 classList Methods</h2>
+            <div class="methods-grid">
+                <div class="method-card">
+                    <h3>add()</h3>
+                    <div class="syntax">element.classList.add("class1", "class2")</div>
+                    <div class="description">
+                        Adds one or more classes to the element. If class already exists, it's ignored.
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3>remove()</h3>
+                    <div class="syntax">element.classList.remove("class1", "class2")</div>
+                    <div class="description">
+                        Removes one or more classes from the element. If class doesn't exist, no error is thrown.
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3>toggle()</h3>
+                    <div class="syntax">element.classList.toggle("class")</div>
+                    <div class="description">
+                        Removes class if present, adds it if not. Returns true if added, false if removed.
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3>replace()</h3>
+                    <div class="syntax">element.classList.replace("old", "new")</div>
+                    <div class="description">
+                        Replaces an existing class with a new one. Returns true if successful, false otherwise.
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3>contains()</h3>
+                    <div class="syntax">element.classList.contains("class")</div>
+                    <div class="description">
+                        Checks if element has the specified class. Returns true or false.
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3>item()</h3>
+                    <div class="syntax">element.classList.item(index)</div>
+                    <div class="description">
+                        Returns the class at the specified index. Returns null if index is out of range.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Demos -->
+        <div class="demo-section">
+            <h2>🎮 Interactive Demos</h2>
+
+            <!-- Demo 1: add() -->
+            <h3>1️⃣ add() Method</h3>
+            <div class="success-box">
+                <strong>Click to add classes:</strong> Watch multiple classes being added at once!
+            </div>
+            <div class="button-container">
+                <button id="addBtn">Click to Add Classes</button>
+            </div>
+            <div class="status-display">
+                <h4>Current Classes:</h4>
+                <div class="class-list-display" id="addStatus">Click button to see classes</div>
+            </div>
+
+            <!-- Demo 2: remove() -->
+            <h3>2️⃣ remove() Method</h3>
+            <div class="success-box">
+                <strong>Click to remove classes:</strong> Remove specific classes from the button!
+            </div>
+            <div class="button-container">
+                <button id="removeBtn" class="blue large shadow">Click to Remove Classes</button>
+            </div>
+            <div class="status-display">
+                <h4>Current Classes:</h4>
+                <div class="class-list-display" id="removeStatus">blue, large, shadow</div>
+            </div>
+
+            <!-- Demo 3: toggle() -->
+            <h3>3️⃣ toggle() Method</h3>
+            <div class="success-box">
+                <strong>Click to toggle:</strong> Classes are added if not present, removed if present!
+            </div>
+            <div class="button-container">
+                <button id="toggleBtn">Toggle Blue & Large</button>
+            </div>
+            <div class="status-display">
+                <h4>Current Classes:</h4>
+                <div class="class-list-display" id="toggleStatus">none</div>
+            </div>
+
+            <!-- Demo 4: replace() -->
+            <h3>4️⃣ replace() Method</h3>
+            <div class="success-box">
+                <strong>Hover to replace:</strong> Blue changes to red on hover!
+            </div>
+            <div class="button-container">
+                <button id="replaceBtn" class="blue">Hover to Replace Class</button>
+            </div>
+            <div class="status-display">
+                <h4>Current Classes:</h4>
+                <div class="class-list-display" id="replaceStatus">blue</div>
+            </div>
+
+            <!-- Demo 5: contains() -->
+            <h3>5️⃣ contains() Method</h3>
+            <div class="success-box">
+                <strong>Check for classes:</strong> Contains returns true or false!
+            </div>
+            <div class="button-container">
+                <button id="containsBtn" class="green">Check if Contains 'green'</button>
+            </div>
+            <div class="status-display">
+                <h4>Check Result:</h4>
+                <div class="class-list-display" id="containsStatus">Click button to check</div>
+            </div>
+
+            <!-- Demo 6: Multiple Buttons with NodeList -->
+            <h3>6️⃣ Working with Multiple Elements (NodeList)</h3>
+            <div class="success-box">
+                <strong>Click any button:</strong> Toggle between enabled/disabled state!
+            </div>
+            <div class="button-container">
+                <button class="myButton enabled">Button 1</button>
+                <button class="myButton enabled">Button 2</button>
+                <button class="myButton enabled">Button 3</button>
+                <button class="myButton enabled">Button 4</button>
+                <button class="myButton enabled">Button 5</button>
+            </div>
+            <div class="status-display">
+                <h4>Instructions:</h4>
+                <div class="class-list-display">Click buttons to toggle enabled ↔ disabled</div>
+            </div>
+        </div>
+
+        <!-- Code Examples -->
+        <div class="code-section">
+            <h2>💻 Code Examples</h2>
+
+            <h3>1️⃣ add() - Adding Classes</h3>
+            <div class="code-example">
+<span class="comment">// Get element</span>
+<span class="keyword">const</span> button = document.<span class="function">getElementById</span>(<span class="string">"myButton"</span>);
+
+<span class="comment">// Add single class</span>
+button.classList.<span class="function">add</span>(<span class="string">"blue"</span>);
+
+<span class="comment">// Add multiple classes at once</span>
+button.classList.<span class="function">add</span>(<span class="string">"blue"</span>, <span class="string">"large"</span>, <span class="string">"shadow"</span>);
+
+<span class="comment">// Classes are added without duplicates</span>
+button.classList.<span class="function">add</span>(<span class="string">"blue"</span>); 
+<span class="comment">// Won't add again if already exists</span>
+            </div>
+
+            <h3>2️⃣ remove() - Removing Classes</h3>
+            <div class="code-example">
+<span class="comment">// Remove single class</span>
+button.classList.<span class="function">remove</span>(<span class="string">"large"</span>);
+
+<span class="comment">// Remove multiple classes</span>
+button.classList.<span class="function">remove</span>(<span class="string">"blue"</span>, <span class="string">"shadow"</span>);
+
+<span class="comment">// No error if class doesn't exist</span>
+button.classList.<span class="function">remove</span>(<span class="string">"nonexistent"</span>); 
+<span class="comment">// Safe!</span>
+            </div>
+
+            <h3>3️⃣ toggle() - Toggle Classes</h3>
+            <div class="code-example">
+<span class="comment">// Toggle class (add if not present, remove if present)</span>
+button.classList.<span class="function">toggle</span>(<span class="string">"active"</span>);
+
+<span class="comment">// Returns true if added, false if removed</span>
+<span class="keyword">const</span> wasAdded = button.classList.<span class="function">toggle</span>(<span class="string">"blue"</span>);
+
+console.<span class="function">log</span>(wasAdded); 
+<span class="comment">// true or false</span>
+
+<span class="comment">// Force add (second parameter)</span>
+button.classList.<span class="function">toggle</span>(<span class="string">"blue"</span>, <span class="keyword">true</span>);  
+<span class="comment">// Always add</span>
+
+button.classList.<span class="function">toggle</span>(<span class="string">"blue"</span>, <span class="keyword">false</span>); 
+<span class="comment">// Always remove</span>
+            </div>
+
+            <h3>4️⃣ replace() - Replace Classes</h3>
+            <div class="code-example">
+<span class="comment">// Replace old class with new class</span>
+button.classList.<span class="function">replace</span>(<span class="string">"blue"</span>, <span class="string">"red"</span>);
+
+<span class="comment">// Returns true if successful</span>
+<span class="keyword">const</span> success = button.classList.<span class="function">replace</span>(<span class="string">"old"</span>, <span class="string">"new"</span>);
+
+console.<span class="function">log</span>(success); 
+<span class="comment">// true if "old" existed, false otherwise</span>
+
+<span class="comment">// Useful for state changes</span>
+button.classList.<span class="function">replace</span>(<span class="string">"enabled"</span>, <span class="string">"disabled"</span>);
+            </div>
+
+            <h3>5️⃣ contains() - Check for Classes</h3>
+            <div class="code-example">
+<span class="comment">// Check if element has a class</span>
+<span class="keyword">if</span> (button.classList.<span class="function">contains</span>(<span class="string">"active"</span>)) {
+    console.<span class="function">log</span>(<span class="string">"Button is active!"</span>);
+}
+
+<span class="comment">// Use in conditional logic</span>
+<span class="keyword">if</span> (button.classList.<span class="function">contains</span>(<span class="string">"enabled"</span>)) {
+    button.classList.<span class="function">replace</span>(<span class="string">"enabled"</span>, <span class="string">"disabled"</span>);
+} <span class="keyword">else</span> {
+    button.classList.<span class="function">replace</span>(<span class="string">"disabled"</span>, <span class="string">"enabled"</span>);
+}
+            </div>
+
+            <h3>6️⃣ Working with Multiple Elements</h3>
+            <div class="code-example">
+<span class="comment">// Get NodeList of elements</span>
+<span class="keyword">const</span> buttons = document.<span class="function">querySelectorAll</span>(<span class="string">".myButton"</span>);
+
+<span class="comment">// Add class to all elements</span>
+buttons.<span class="function">forEach</span>(<span class="keyword">button</span> => {
+    button.classList.<span class="function">add</span>(<span class="string">"enabled"</span>);
+});
+
+<span class="comment">// Add click handlers</span>
+buttons.<span class="function">forEach</span>(<span class="keyword">button</span> => {
+    button.<span class="function">addEventListener</span>(<span class="string">"click"</span>, () => {
+        <span class="keyword">if</span> (button.classList.<span class="function">contains</span>(<span class="string">"enabled"</span>)) {
+            button.classList.<span class="function">replace</span>(<span class="string">"enabled"</span>, <span class="string">"disabled"</span>);
+        } <span class="keyword">else</span> {
+            button.classList.<span class="function">replace</span>(<span class="string">"disabled"</span>, <span class="string">"enabled"</span>);
+        }
+    });
+});
+            </div>
+        </div>
+
+        <!-- Properties Table -->
+        <div class="info-section">
+            <h2>📊 classList Properties & Methods</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Method/Property</th>
+                        <th>Syntax</th>
+                        <th>Returns</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>add()</code></td>
+                        <td><code>classList.add(class1, class2...)</code></td>
+                        <td>undefined</td>
+                        <td>Adds classes to element</td>
+                    </tr>
+                    <tr>
+                        <td><code>remove()</code></td>
+                        <td><code>classList.remove(class1, class2...)</code></td>
+                        <td>undefined</td>
+                        <td>Removes classes from element</td>
+                    </tr>
+                    <tr>
+                        <td><code>toggle()</code></td>
+                        <td><code>classList.toggle(class, force?)</code></td>
+                        <td>boolean</td>
+                        <td>Toggles class on/off</td>
+                    </tr>
+                    <tr>
+                        <td><code>replace()</code></td>
+                        <td><code>classList.replace(old, new)</code></td>
+                        <td>boolean</td>
+                        <td>Replaces old class with new</td>
+                    </tr>
+                    <tr>
+                        <td><code>contains()</code></td>
+                        <td><code>classList.contains(class)</code></td>
+                        <td>boolean</td>
+                        <td>Checks if class exists</td>
+                    </tr>
+                    <tr>
+                        <td><code>item()</code></td>
+                        <td><code>classList.item(index)</code></td>
+                        <td>string | null</td>
+                        <td>Returns class at index</td>
+                    </tr>
+                    <tr>
+                        <td><code>length</code></td>
+                        <td><code>classList.length</code></td>
+                        <td>number</td>
+                        <td>Number of classes</td>
+                    </tr>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td><code>classList.value</code></td>
+                        <td>string</td>
+                        <td>Gets/sets class attribute</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Best Practices -->
+        <div class="info-section">
+            <h2>✨ Best Practices</h2>
+            
+            <div class="success-box">
+                <strong>✅ DO:</strong><br>
+                • Use classList instead of className for manipulation<br>
+                • Use add/remove for clear intent<br>
+                • Use toggle for simple on/off states<br>
+                • Check with contains() before conditional operations<br>
+                • Chain operations when needed<br>
+                • Use descriptive class names
+            </div>
+
+            <div class="warning-box">
+                <strong>❌ DON'T:</strong><br>
+                • Manipulate className string directly<br>
+                • Add classes with spaces (use separate arguments)<br>
+                • Forget to check if class exists with contains()<br>
+                • Use inline styles when classes work better<br>
+                • Create overly specific class names
+            </div>
+        </div>
+
+        <!-- classList vs className -->
+        <div class="info-section">
+            <h2>⚖️ classList vs className - Complete Comparison</h2>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; margin-bottom: 30px; color: white;">
+                <h3 style="margin-top: 0;">🎯 Key Difference</h3>
+                <p style="font-size: 18px; margin: 10px 0;">
+                    <strong>className</strong> - A string property representing all classes as one text string<br>
+                    <strong>classList</strong> - A DOMTokenList object with methods to manipulate individual classes
+                </p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div style="overflow-x: auto; margin: 30px 0;">
+                <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">Feature</th>
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">className (Old Way)</th>
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">classList (Modern Way)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Type</td>
+                            <td style="padding: 15px;">String</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;">DOMTokenList Object</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Reading Classes</td>
+                            <td style="padding: 15px;"><code>element.className</code><br>"class1 class2 class3"</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>element.classList</code><br>DOMTokenList ["class1", "class2", "class3"]</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Adding Classes</td>
+                            <td style="padding: 15px;"><code>element.className += " newClass"</code><br>⚠️ Easy to forget space!</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>element.classList.add("newClass")</code><br>✅ No space needed</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Removing Classes</td>
+                            <td style="padding: 15px;"><code>element.className = element.className.replace("oldClass", "")</code><br>⚠️ Complex & error-prone</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>element.classList.remove("oldClass")</code><br>✅ Simple & clear</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Toggling Classes</td>
+                            <td style="padding: 15px;"><code>if (has) remove else add</code><br>⚠️ Need custom logic</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>element.classList.toggle("class")</code><br>✅ Built-in method</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Checking Classes</td>
+                            <td style="padding: 15px;"><code>className.indexOf("class") !== -1</code><br>⚠️ Can match partial strings</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>classList.contains("class")</code><br>✅ Exact match, returns boolean</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Replacing Classes</td>
+                            <td style="padding: 15px;"><code>className.replace() + validation</code><br>⚠️ Multiple steps required</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>classList.replace("old", "new")</code><br>✅ One method call</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Multiple Classes</td>
+                            <td style="padding: 15px;"><code>className = "class1 class2 class3"</code><br>⚠️ All at once only</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>classList.add("class1", "class2", "class3")</code><br>✅ Multiple arguments supported</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Iteration</td>
+                            <td style="padding: 15px;"><code>className.split(" ").forEach()</code><br>⚠️ Need to split first</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>classList.forEach()</code><br>✅ Direct iteration</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Length/Count</td>
+                            <td style="padding: 15px;"><code>className.split(" ").length</code><br>⚠️ Need to split & handle empty</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;"><code>classList.length</code><br>✅ Direct property</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Browser Support</td>
+                            <td style="padding: 15px;">All browsers (legacy)</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;">All modern browsers (IE10+)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Recommended?</td>
+                            <td style="padding: 15px; color: #ef4444; font-weight: bold;">❌ Avoid for manipulation</td>
+                            <td style="padding: 15px; color: #10b981; font-weight: bold;">✅ Use for all class operations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Code Comparison Examples -->
+            <h3 style="color: #667eea; margin-top: 40px;">📝 Side-by-Side Code Examples</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <!-- className Examples -->
+                <div style="background: #fff3f3; padding: 20px; border-radius: 10px; border: 2px solid #ef4444;">
+                    <h4 style="color: #ef4444; margin-top: 0;">❌ Using className (Not Recommended)</h4>
+                    
+                    <p><strong>Example 1: Adding a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="keyword">const</span> btn = document.<span class="function">getElementById</span>(<span class="string">"btn"</span>);
+<span class="comment">// ⚠️ Risk: Forgetting the space</span>
+btn.className += <span class="string">" active"</span>; 
+<span class="comment">// Result: "button active" ✓ or "buttonactive" ✗</span>
+                    </div>
+
+                    <p><strong>Example 2: Removing a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ⚠️ Complex and error-prone</span>
+btn.className = btn.className
+    .<span class="function">replace</span>(<span class="string">"active"</span>, <span class="string">""</span>)
+    .<span class="function">replace</span>(<span class="regex">/\s+/g</span>, <span class="string">" "</span>)
+    .<span class="function">trim</span>();
+<span class="comment">// Can leave extra spaces!</span>
+                    </div>
+
+                    <p><strong>Example 3: Toggling a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ⚠️ Need to write custom logic</span>
+<span class="keyword">if</span> (btn.className.<span class="function">indexOf</span>(<span class="string">"active"</span>) !== -<span class="number">1</span>) {
+    btn.className = btn.className
+        .<span class="function">replace</span>(<span class="string">"active"</span>, <span class="string">""</span>);
+} <span class="keyword">else</span> {
+    btn.className += <span class="string">" active"</span>;
+}
+<span class="comment">// 6 lines of code!</span>
+                    </div>
+
+                    <p><strong>Example 4: Checking if class exists</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ⚠️ Can match partial strings!</span>
+<span class="keyword">if</span> (btn.className.<span class="function">indexOf</span>(<span class="string">"act"</span>) !== -<span class="number">1</span>) {
+    <span class="comment">// Matches "act", "active", "react", etc!</span>
+}
+
+<span class="comment">// Better but still awkward:</span>
+<span class="keyword">const</span> classes = btn.className.<span class="function">split</span>(<span class="string">" "</span>);
+<span class="keyword">if</span> (classes.<span class="function">includes</span>(<span class="string">"active"</span>)) {
+    <span class="comment">// Correct but verbose</span>
+}
+                    </div>
+
+                    <p><strong>Example 5: Setting multiple classes</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ⚠️ Overwrites all existing classes!</span>
+btn.className = <span class="string">"blue large active"</span>;
+<span class="comment">// Lost all previous classes</span>
+
+<span class="comment">// To preserve existing classes:</span>
+btn.className = btn.className + 
+    <span class="string">" blue large active"</span>;
+<span class="comment">// Can create duplicate classes!</span>
+                    </div>
+                </div>
+
+                <!-- classList Examples -->
+                <div style="background: #f0fdf4; padding: 20px; border-radius: 10px; border: 2px solid #10b981;">
+                    <h4 style="color: #10b981; margin-top: 0;">✅ Using classList (Recommended)</h4>
+                    
+                    <p><strong>Example 1: Adding a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="keyword">const</span> btn = document.<span class="function">getElementById</span>(<span class="string">"btn"</span>);
+<span class="comment">// ✅ Clean and safe</span>
+btn.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+<span class="comment">// Always works correctly!</span>
+                    </div>
+
+                    <p><strong>Example 2: Removing a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ✅ Simple and clear</span>
+btn.classList.<span class="function">remove</span>(<span class="string">"active"</span>);
+<span class="comment">// One line, no errors!</span>
+                    </div>
+
+                    <p><strong>Example 3: Toggling a class</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ✅ Built-in toggle method</span>
+btn.classList.<span class="function">toggle</span>(<span class="string">"active"</span>);
+<span class="comment">// One line - adds if missing, removes if present!</span>
+                    </div>
+
+                    <p><strong>Example 4: Checking if class exists</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ✅ Exact match, returns boolean</span>
+<span class="keyword">if</span> (btn.classList.<span class="function">contains</span>(<span class="string">"active"</span>)) {
+    <span class="comment">// Only matches exact class name</span>
+}
+<span class="comment">// Clean and readable!</span>
+                    </div>
+
+                    <p><strong>Example 5: Setting multiple classes</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// ✅ Add multiple classes at once</span>
+btn.classList.<span class="function">add</span>(<span class="string">"blue"</span>, <span class="string">"large"</span>, <span class="string">"active"</span>);
+<span class="comment">// Preserves existing classes</span>
+<span class="comment">// No duplicates created</span>
+<span class="comment">// One clean line!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Scenario -->
+            <div style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); padding: 25px; border-radius: 10px; margin: 30px 0; color: white;">
+                <h3 style="margin-top: 0;">💡 Real-World Scenario: Form Validation</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h4 style="margin-top: 0; color: #fee; text-decoration: line-through;">❌ With className (12 lines)</h4>
+                        <div class="code-example" style="background: rgba(255,255,255,0.95); color: #333;">
+<span class="keyword">function</span> <span class="function">validateInput</span>(input) {
+    <span class="keyword">if</span> (input.value === <span class="string">""</span>) {
+        <span class="comment">// Add error class</span>
+        <span class="keyword">if</span> (input.className.<span class="function">indexOf</span>(<span class="string">"error"</span>) === -<span class="number">1</span>) {
+            input.className += <span class="string">" error"</span>;
+        }
+        <span class="comment">// Remove success class</span>
+        input.className = input.className
+            .<span class="function">replace</span>(<span class="string">"success"</span>, <span class="string">""</span>).<span class="function">trim</span>();
+    } <span class="keyword">else</span> {
+        input.className += <span class="string">" success"</span>;
+        input.className = input.className
+            .<span class="function">replace</span>(<span class="string">"error"</span>, <span class="string">""</span>).<span class="function">trim</span>();
+    }
+}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-top: 0; color: #d1fae5;">✅ With classList (6 lines)</h4>
+                        <div class="code-example" style="background: rgba(255,255,255,0.95); color: #333;">
+<span class="keyword">function</span> <span class="function">validateInput</span>(input) {
+    <span class="keyword">if</span> (input.value === <span class="string">""</span>) {
+        input.classList.<span class="function">add</span>(<span class="string">"error"</span>);
+        input.classList.<span class="function">remove</span>(<span class="string">"success"</span>);
+    } <span class="keyword">else</span> {
+        input.classList.<span class="function">add</span>(<span class="string">"success"</span>);
+        input.classList.<span class="function">remove</span>(<span class="string">"error"</span>);
+    }
+}
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 18px; margin: 20px 0 0 0; font-weight: bold;">
+                    📊 Result: 50% less code, 100% more readable! 
+                </p>
+            </div>
+
+            <!-- When to Use Each -->
+            <h3 style="color: #667eea;">🎯 When to Use Each Method</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <div style="background: #fff3f3; padding: 20px; border-radius: 10px; border-left: 5px solid #ef4444;">
+                    <h4 style="color: #ef4444; margin-top: 0;">📝 Use className When:</h4>
+                    <ul style="line-height: 1.8;">
+                        <li>✓ You need to <strong>replace ALL classes</strong> at once</li>
+                        <li>✓ Working with <strong>very old browsers</strong> (IE9-)</li>
+                        <li>✓ You just need to <strong>read all classes as a string</strong></li>
+                    </ul>
+                    <div class="code-example">
+<span class="comment">// Setting all classes from scratch</span>
+element.className = <span class="string">"btn btn-primary active"</span>;
+
+<span class="comment">// Reading all classes</span>
+<span class="keyword">const</span> allClasses = element.className;
+console.<span class="function">log</span>(allClasses); <span class="comment">// "btn btn-primary active"</span>
+                    </div>
+                </div>
+
+                <div style="background: #f0fdf4; padding: 20px; border-radius: 10px; border-left: 5px solid #10b981;">
+                    <h4 style="color: #10b981; margin-top: 0;">🎯 Use classList When:</h4>
+                    <ul style="line-height: 1.8;">
+                        <li>✓ <strong>Adding/removing individual</strong> classes</li>
+                        <li>✓ <strong>Toggling</strong> classes on/off</li>
+                        <li>✓ <strong>Checking</strong> if a class exists</li>
+                        <li>✓ <strong>Replacing</strong> one class with another</li>
+                        <li>✓ Working with <strong>modern browsers</strong></li>
+                        <li>✓ You want <strong>clean, maintainable code</strong></li>
+                    </ul>
+                    <div class="code-example">
+<span class="comment">// Modern, clean manipulation</span>
+element.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+element.classList.<span class="function">toggle</span>(<span class="string">"highlight"</span>);
+element.classList.<span class="function">remove</span>(<span class="string">"disabled"</span>);
+
+<span class="keyword">if</span> (element.classList.<span class="function">contains</span>(<span class="string">"error"</span>)) {
+    element.classList.<span class="function">replace</span>(<span class="string">"error"</span>, <span class="string">"success"</span>);
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Comparison -->
+            <div style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); padding: 25px; border-radius: 10px; margin: 30px 0; color: white;">
+                <h3 style="margin-top: 0;">⚡ Performance Comparison</h3>
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <p style="margin: 5px 0;"><strong>className:</strong> Triggers one DOM reflow (replaces entire string)</p>
+                    <p style="margin: 5px 0;"><strong>classList:</strong> More optimized for individual changes</p>
+                </div>
+                <p style="margin: 15px 0;"><strong>Winner:</strong> classList is generally faster and more memory-efficient for individual class manipulations! 🏆</p>
+            </div>
+
+            <!-- Final Recommendation -->
+            <div style="background: #dbeafe; padding: 25px; border-radius: 10px; border-left: 5px solid #3b82f6; margin: 30px 0;">
+                <h3 style="color: #1e40af; margin-top: 0;">🎓 Final Recommendation</h3>
+                <p style="font-size: 18px; line-height: 1.8; color: #1e3a8a;">
+                    <strong>Use <code style="background: #667eea; color: white; padding: 4px 8px; border-radius: 4px;">classList</code> for 99% of your class manipulation needs.</strong>
+                </p>
+                <p style="color: #1e3a8a; line-height: 1.8;">
+                    It's cleaner, safer, more readable, and less error-prone than className. 
+                    The only time you should use className is when you need to completely replace 
+                    all classes on an element in one operation, or when supporting very old browsers.
+                </p>
+                <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p style="color: #1e3a8a; margin: 0; font-weight: bold;">✨ Modern JavaScript Best Practice:</p>
+                    <div class="code-example" style="margin-top: 10px;">
+<span class="comment">// ✅ Always prefer classList</span>
+element.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+element.classList.<span class="function">toggle</span>(<span class="string">"highlight"</span>);
+element.classList.<span class="function">remove</span>(<span class="string">"disabled"</span>);
+
+<span class="comment">// ❌ Avoid className for manipulation</span>
+element.className += <span class="string">" active"</span>; <span class="comment">// Don't do this!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- classList vs NodeList -->
+        <div class="info-section">
+            <h2>🔄 classList vs NodeList - Understanding the Relationship</h2>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; margin-bottom: 30px; color: white;">
+                <h3 style="margin-top: 0;">🎯 Key Concept</h3>
+                <p style="font-size: 18px; margin: 10px 0;">
+                    <strong>classList</strong> - Manages classes on a <strong>SINGLE element</strong><br>
+                    <strong>NodeList</strong> - A collection of <strong>MULTIPLE elements</strong> that can each have classList
+                </p>
+                <p style="font-size: 16px; margin: 15px 0 0 0; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                    💡 <strong>They Work Together:</strong> You use NodeList to select multiple elements, 
+                    then use classList to manipulate classes on each element in the collection!
+                </p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div style="overflow-x: auto; margin: 30px 0;">
+                <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">Feature</th>
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">classList</th>
+                            <th style="padding: 15px; text-align: left; font-size: 16px;">NodeList</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Purpose</td>
+                            <td style="padding: 15px;">Manages CSS classes on <strong>one element</strong></td>
+                            <td style="padding: 15px;">Collection of <strong>multiple elements</strong></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Type</td>
+                            <td style="padding: 15px;">DOMTokenList</td>
+                            <td style="padding: 15px;">NodeList</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">How to Get It</td>
+                            <td style="padding: 15px;"><code>element.classList</code></td>
+                            <td style="padding: 15px;"><code>querySelectorAll()</code>, <code>childNodes</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">What It Contains</td>
+                            <td style="padding: 15px;">List of <strong>CSS class names</strong></td>
+                            <td style="padding: 15px;">List of <strong>DOM elements</strong></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Iteration</td>
+                            <td style="padding: 15px;">Iterates over <strong>class names</strong></td>
+                            <td style="padding: 15px;">Iterates over <strong>elements</strong></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Main Methods</td>
+                            <td style="padding: 15px;">add(), remove(), toggle(), contains()</td>
+                            <td style="padding: 15px;">forEach(), entries(), keys(), values()</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Length Property</td>
+                            <td style="padding: 15px;">Number of <strong>classes</strong> on element</td>
+                            <td style="padding: 15px;">Number of <strong>elements</strong> in collection</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Live vs Static</td>
+                            <td style="padding: 15px;">🔴 <strong>Live</strong> - Auto-updates with DOM changes</td>
+                            <td style="padding: 15px;">🔵 <strong>Static</strong> - Snapshot (querySelectorAll)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Array Methods</td>
+                            <td style="padding: 15px;">⚠️ Limited (forEach only)</td>
+                            <td style="padding: 15px;">✅ forEach, entries, keys, values</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Index Access</td>
+                            <td style="padding: 15px;"><code>classList[0]</code> or <code>classList.item(0)</code></td>
+                            <td style="padding: 15px;"><code>nodeList[0]</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Typical Use Case</td>
+                            <td style="padding: 15px;">Styling/animating <strong>one element</strong></td>
+                            <td style="padding: 15px;">Selecting <strong>multiple elements</strong> to modify</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 15px; font-weight: bold; background: #f8f9fa;">Relationship</td>
+                            <td style="padding: 15px;" colspan="2" style="text-align: center; font-size: 16px;">
+                                <strong>NodeList elements → each has → classList property</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Visual Diagram -->
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; margin: 30px 0;">
+                <h3 style="color: #667eea; margin-top: 0;">📊 Visual Relationship</h3>
+                <div style="background: white; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; line-height: 2;">
+                    <div style="border: 3px solid #667eea; padding: 15px; border-radius: 8px; background: #f0f4ff;">
+                        <strong style="color: #667eea; font-size: 18px;">NodeList (Collection)</strong>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            📦 [0] → Element 1
+                            <div style="margin-left: 30px; color: #764ba2;">
+                                └─ 🎨 <strong>classList</strong>: ["btn", "blue", "active"]
+                            </div>
+                            📦 [1] → Element 2
+                            <div style="margin-left: 30px; color: #764ba2;">
+                                └─ 🎨 <strong>classList</strong>: ["btn", "red"]
+                            </div>
+                            📦 [2] → Element 3
+                            <div style="margin-left: 30px; color: #764ba2;">
+                                └─ 🎨 <strong>classList</strong>: ["btn", "green", "large"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Comparison Examples -->
+            <h3 style="color: #667eea; margin-top: 40px;">📝 Working Together - Code Examples</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <!-- Single Element with classList -->
+                <div style="background: #e0e7ff; padding: 20px; border-radius: 10px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea; margin-top: 0;">🎯 Single Element (classList)</h4>
+                    
+                    <p><strong>Modifying ONE element:</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// Get one element</span>
+<span class="keyword">const</span> button = document
+    .<span class="function">getElementById</span>(<span class="string">"myBtn"</span>);
+
+<span class="comment">// Manipulate its classes</span>
+button.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+button.classList.<span class="function">remove</span>(<span class="string">"disabled"</span>);
+button.classList.<span class="function">toggle</span>(<span class="string">"highlight"</span>);
+
+<span class="comment">// Check classes</span>
+<span class="keyword">if</span> (button.classList.<span class="function">contains</span>(<span class="string">"active"</span>)) {
+    console.<span class="function">log</span>(<span class="string">"Button is active!"</span>);
+}
+
+<span class="comment">// Loop through classes</span>
+button.classList.<span class="function">forEach</span>(className => {
+    console.<span class="function">log</span>(<span class="string">"Class:"</span>, className);
+});
+                    </div>
+                    <p style="background: #dbeafe; padding: 10px; border-radius: 5px; font-size: 14px;">
+                        ✅ Use when working with <strong>one specific element</strong>
+                    </p>
+                </div>
+
+                <!-- Multiple Elements with NodeList + classList -->
+                <div style="background: #fce7ff; padding: 20px; border-radius: 10px; border-left: 5px solid #764ba2;">
+                    <h4 style="color: #764ba2; margin-top: 0;">📦 Multiple Elements (NodeList + classList)</h4>
+                    
+                    <p><strong>Modifying MANY elements:</strong></p>
+                    <div class="code-example" style="background: white;">
+<span class="comment">// Get multiple elements (NodeList)</span>
+<span class="keyword">const</span> buttons = document
+    .<span class="function">querySelectorAll</span>(<span class="string">".btn"</span>);
+
+console.<span class="function">log</span>(buttons.length); <span class="comment">// NodeList size</span>
+
+<span class="comment">// Loop through NodeList</span>
+buttons.<span class="function">forEach</span>(button => {
+    <span class="comment">// Use classList on EACH element</span>
+    button.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+    button.classList.<span class="function">remove</span>(<span class="string">"disabled"</span>);
+    
+    <span class="comment">// Check each element's classes</span>
+    <span class="keyword">if</span> (button.classList.<span class="function">contains</span>(<span class="string">"primary"</span>)) {
+        button.classList.<span class="function">add</span>(<span class="string">"highlight"</span>);
+    }
+});
+                    </div>
+                    <p style="background: #fce7ff; padding: 10px; border-radius: 5px; font-size: 14px;">
+                        ✅ Use when working with <strong>multiple elements at once</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Common Patterns -->
+            <h3 style="color: #667eea; margin-top: 40px;">💡 Common Patterns: Combining NodeList + classList</h3>
+            
+            <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 20px 0;">
+                <h4 style="color: #667eea;">Pattern 1: Toggle Active State on Multiple Buttons</h4>
+                <div class="code-example">
+<span class="comment">// Get all navigation links (NodeList)</span>
+<span class="keyword">const</span> navLinks = document.<span class="function">querySelectorAll</span>(<span class="string">".nav-link"</span>);
+
+navLinks.<span class="function">forEach</span>(link => {
+    link.<span class="function">addEventListener</span>(<span class="string">"click"</span>, () => {
+        <span class="comment">// Remove 'active' from all (NodeList iteration)</span>
+        navLinks.<span class="function">forEach</span>(l => l.classList.<span class="function">remove</span>(<span class="string">"active"</span>));
+        
+        <span class="comment">// Add 'active' to clicked one (classList)</span>
+        link.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+    });
+});
+                </div>
+                <p style="color: #666; margin: 10px 0 0 0;">
+                    📌 <strong>NodeList</strong> gets all links → <strong>forEach</strong> loops through them → 
+                    <strong>classList</strong> modifies each element's classes
+                </p>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 20px 0;">
+                <h4 style="color: #667eea;">Pattern 2: Enable/Disable Multiple Elements</h4>
+                <div class="code-example">
+<span class="comment">// Get all form inputs (NodeList)</span>
+<span class="keyword">const</span> inputs = document.<span class="function">querySelectorAll</span>(<span class="string">"input"</span>);
+
+<span class="comment">// Disable all function</span>
+<span class="keyword">function</span> <span class="function">disableAll</span>() {
+    inputs.<span class="function">forEach</span>(input => {
+        input.classList.<span class="function">add</span>(<span class="string">"disabled"</span>);
+        input.disabled = <span class="keyword">true</span>;
+    });
+}
+
+<span class="comment">// Enable all function</span>
+<span class="keyword">function</span> <span class="function">enableAll</span>() {
+    inputs.<span class="function">forEach</span>(input => {
+        input.classList.<span class="function">remove</span>(<span class="string">"disabled"</span>);
+        input.disabled = <span class="keyword">false</span>;
+    });
+}
+                </div>
+                <p style="color: #666; margin: 10px 0 0 0;">
+                    📌 <strong>NodeList</strong> selects all inputs → Loop applies <strong>classList</strong> changes to each
+                </p>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 20px 0;">
+                <h4 style="color: #667eea;">Pattern 3: Filter and Modify Based on Classes</h4>
+                <div class="code-example">
+<span class="comment">// Get all cards (NodeList)</span>
+<span class="keyword">const</span> cards = document.<span class="function">querySelectorAll</span>(<span class="string">".card"</span>);
+
+<span class="comment">// Find and modify cards with specific class</span>
+cards.<span class="function">forEach</span>(card => {
+    <span class="comment">// Check if card has 'premium' class</span>
+    <span class="keyword">if</span> (card.classList.<span class="function">contains</span>(<span class="string">"premium"</span>)) {
+        <span class="comment">// Add special styling to premium cards</span>
+        card.classList.<span class="function">add</span>(<span class="string">"gold-border"</span>, <span class="string">"highlight"</span>);
+    } <span class="keyword">else</span> {
+        <span class="comment">// Regular cards get standard styling</span>
+        card.classList.<span class="function">add</span>(<span class="string">"standard-border"</span>);
+    }
+});
+                </div>
+                <p style="color: #666; margin: 10px 0 0 0;">
+                    📌 <strong>NodeList</strong> gets all cards → Check each with <strong>classList.contains()</strong> → 
+                    Modify based on condition
+                </p>
+            </div>
+
+            <div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin: 20px 0;">
+                <h4 style="color: #667eea;">Pattern 4: Count Elements with Specific Class</h4>
+                <div class="code-example">
+<span class="comment">// Get all items (NodeList)</span>
+<span class="keyword">const</span> items = document.<span class="function">querySelectorAll</span>(<span class="string">".item"</span>);
+
+<span class="comment">// Count how many have 'active' class</span>
+<span class="keyword">let</span> activeCount = <span class="number">0</span>;
+
+items.<span class="function">forEach</span>(item => {
+    <span class="comment">// Use classList to check</span>
+    <span class="keyword">if</span> (item.classList.<span class="function">contains</span>(<span class="string">"active"</span>)) {
+        activeCount++;
+    }
+});
+
+console.<span class="function">log</span>(<span class="string">`Active items: ${activeCount} / ${items.length}`</span>);
+
+<span class="comment">// Alternative: Using Array.from</span>
+<span class="keyword">const</span> activeItems = Array.<span class="function">from</span>(items)
+    .<span class="function">filter</span>(item => item.classList.<span class="function">contains</span>(<span class="string">"active"</span>));
+console.<span class="function">log</span>(<span class="string">"Active count:"</span>, activeItems.length);
+                </div>
+                <p style="color: #666; margin: 10px 0 0 0;">
+                    📌 <strong>NodeList</strong> provides collection → <strong>classList.contains()</strong> checks each element
+                </p>
+            </div>
+
+            <!-- Key Differences in Practice -->
+            <div style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); padding: 25px; border-radius: 10px; margin: 30px 0; color: white;">
+                <h3 style="margin-top: 0;">⚠️ Important Distinctions</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 8px; color: #333;">
+                        <h4 style="color: #667eea; margin-top: 0;">🎯 classList Iteration</h4>
+                        <div class="code-example">
+<span class="comment">// Iterates over CLASS NAMES</span>
+<span class="keyword">const</span> btn = document.<span class="function">querySelector</span>(<span class="string">".btn"</span>);
+
+btn.classList.<span class="function">forEach</span>(className => {
+    console.<span class="function">log</span>(className);
+    <span class="comment">// Outputs: "btn", "primary", "active"</span>
+    <span class="comment">// Each item is a STRING</span>
+});
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 8px; color: #333;">
+                        <h4 style="color: #764ba2; margin-top: 0;">📦 NodeList Iteration</h4>
+                        <div class="code-example">
+<span class="comment">// Iterates over ELEMENTS</span>
+<span class="keyword">const</span> btns = document.<span class="function">querySelectorAll</span>(<span class="string">".btn"</span>);
+
+btns.<span class="function">forEach</span>(button => {
+    console.<span class="function">log</span>(button);
+    <span class="comment">// Outputs: &lt;button&gt;...&lt;/button&gt;</span>
+    <span class="comment">// Each item is an ELEMENT</span>
+});
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- When to Use Which -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0;">
+                <div style="background: #e0e7ff; padding: 20px; border-radius: 10px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea; margin-top: 0;">📌 Use classList When:</h4>
+                    <ul style="line-height: 2;">
+                        <li>Working with <strong>one element</strong></li>
+                        <li>Adding/removing classes</li>
+                        <li>Toggling classes on/off</li>
+                        <li>Checking if class exists</li>
+                        <li>Iterating through <strong>class names</strong></li>
+                    </ul>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <code style="color: #667eea; font-weight: bold;">element.classList.add("active")</code>
+                    </div>
+                </div>
+
+                <div style="background: #fce7ff; padding: 20px; border-radius: 10px; border-left: 5px solid #764ba2;">
+                    <h4 style="color: #764ba2; margin-top: 0;">📌 Use NodeList When:</h4>
+                    <ul style="line-height: 2;">
+                        <li>Selecting <strong>multiple elements</strong></li>
+                        <li>Applying changes to <strong>all elements</strong></li>
+                        <li>Iterating through <strong>elements</strong></li>
+                        <li>Filtering/finding specific elements</li>
+                        <li>Batch operations</li>
+                    </ul>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <code style="color: #764ba2; font-weight: bold;">elements.forEach(el => ...)</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real World Example -->
+            <div style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); padding: 25px; border-radius: 10px; margin: 30px 0; color: white;">
+                <h3 style="margin-top: 0;">🚀 Real-World Example: Tab System</h3>
+                <p style="font-size: 16px; margin-bottom: 20px;">
+                    Combining <strong>NodeList</strong> and <strong>classList</strong> to build an interactive tab system:
+                </p>
+                
+                <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 8px; color: #333;">
+                    <div class="code-example">
+<span class="comment">// Get all tabs and panels (NodeLists)</span>
+<span class="keyword">const</span> tabs = document.<span class="function">querySelectorAll</span>(<span class="string">".tab"</span>);
+<span class="keyword">const</span> panels = document.<span class="function">querySelectorAll</span>(<span class="string">".panel"</span>);
+
+<span class="comment">// Add click handler to each tab</span>
+tabs.<span class="function">forEach</span>((tab, index) => {
+    tab.<span class="function">addEventListener</span>(<span class="string">"click"</span>, () => {
+        
+        <span class="comment">// 1. Remove 'active' from ALL tabs (NodeList loop)</span>
+        tabs.<span class="function">forEach</span>(t => t.classList.<span class="function">remove</span>(<span class="string">"active"</span>));
+        
+        <span class="comment">// 2. Add 'active' to clicked tab (classList)</span>
+        tab.classList.<span class="function">add</span>(<span class="string">"active"</span>);
+        
+        <span class="comment">// 3. Hide all panels (NodeList loop + classList)</span>
+        panels.<span class="function">forEach</span>(p => p.classList.<span class="function">add</span>(<span class="string">"hidden"</span>));
+        
+        <span class="comment">// 4. Show corresponding panel (classList)</span>
+        panels[index].classList.<span class="function">remove</span>(<span class="string">"hidden"</span>);
+        panels[index].classList.<span class="function">add</span>(<span class="string">"active"</span>);
+    });
+});
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <p style="margin: 0; font-size: 16px; line-height: 1.8;">
+                        <strong>🎯 Breakdown:</strong><br>
+                        1️⃣ <strong>NodeList</strong> selects all tabs & panels<br>
+                        2️⃣ <strong>forEach</strong> loops through NodeList<br>
+                        3️⃣ <strong>classList</strong> modifies each element's classes<br>
+                        4️⃣ Result: Perfect tab switching! ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div style="background: #dbeafe; padding: 25px; border-radius: 10px; border-left: 5px solid #3b82f6; margin: 30px 0;">
+                <h3 style="color: #1e40af; margin-top: 0;">📚 Quick Reference Cheat Sheet</h3>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="border-bottom: 2px solid #3b82f6;">
+                            <th style="padding: 10px; text-align: left; color: #1e40af;">Task</th>
+                            <th style="padding: 10px; text-align: left; color: #1e40af;">Code</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px;"><strong>Get one element's classes</strong></td>
+                            <td style="padding: 10px;"><code>element.classList</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px;"><strong>Get multiple elements</strong></td>
+                            <td style="padding: 10px;"><code>querySelectorAll(".class")</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px;"><strong>Add class to one</strong></td>
+                            <td style="padding: 10px;"><code>element.classList.add("active")</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px;"><strong>Add class to many</strong></td>
+                            <td style="padding: 10px;"><code>elements.forEach(el => el.classList.add("active"))</code></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px;"><strong>Loop through classes</strong></td>
+                            <td style="padding: 10px;"><code>element.classList.forEach(className => ...)</code></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Loop through elements</strong></td>
+                            <td style="padding: 10px;"><code>nodeList.forEach(element => ...)</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; border-radius: 10px; margin: 30px 0; color: white;">
+                <h3 style="margin-top: 0;">🎓 Summary: classList vs NodeList</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="margin-top: 0; color: #e0e7ff;">🎯 classList</h4>
+                        <ul style="line-height: 2; margin: 0;">
+                            <li>Property of <strong>one element</strong></li>
+                            <li>Contains <strong>class names</strong></li>
+                            <li>Manages CSS classes</li>
+                            <li>Has add/remove/toggle methods</li>
+                        </ul>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h4 style="margin-top: 0; color: #fce7ff;">📦 NodeList</h4>
+                        <ul style="line-height: 2; margin: 0;">
+                            <li>Collection of <strong>multiple elements</strong></li>
+                            <li>Contains <strong>DOM nodes</strong></li>
+                            <li>Result of querySelectorAll</li>
+                            <li>Each node has classList property</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 18px; margin: 25px 0 0 0; font-weight: bold; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                    💡 They're not competitors - they work together perfectly!<br>
+                    <span style="font-size: 16px; font-weight: normal;">Use NodeList to select multiple elements, then classList to modify each one!</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="classList.js"></script>
+</body>
+</html>

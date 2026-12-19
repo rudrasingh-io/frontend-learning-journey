@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orb Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.8;
+            animation: orbFloat 20s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at center, 
+                rgba(102, 126, 234, 0.9) 0%, 
+                rgba(102, 126, 234, 0.6) 40%,
+                rgba(102, 126, 234, 0.3) 70%,
+                transparent 100%);
+            top: -100px;
+            left: -100px;
+            animation-duration: 25s;
+            animation-name: orbFloat1;
+        }
+
+        .orb-2 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle at center, 
+                rgba(118, 75, 162, 0.9) 0%, 
+                rgba(118, 75, 162, 0.6) 40%,
+                rgba(118, 75, 162, 0.3) 70%,
+                transparent 100%);
+            bottom: -100px;
+            right: -100px;
+            animation-duration: 30s;
+            animation-delay: 5s;
+            animation-name: orbFloat2;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at center, 
+                rgba(240, 147, 251, 0.9) 0%, 
+                rgba(240, 147, 251, 0.6) 40%,
+                rgba(240, 147, 251, 0.3) 70%,
+                transparent 100%);
+            top: 40%;
+            left: 40%;
+            animation-duration: 35s;
+            animation-delay: 10s;
+            animation-name: orbFloat3;
+        }
+
+        @keyframes orbFloat1 {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translate(150px, -100px) scale(1.2);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translate(100px, 50px) scale(0.9);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translate(-50px, -50px) scale(1.1);
+                opacity: 0.85;
+            }
+        }
+
+        @keyframes orbFloat2 {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.8;
+            }
+            33% {
+                transform: translate(-120px, -80px) scale(1.3);
+                opacity: 0.9;
+            }
+            66% {
+                transform: translate(-60px, 100px) scale(0.85);
+                opacity: 0.75;
+            }
+        }
+
+        @keyframes orbFloat3 {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.8;
+            }
+            20% {
+                transform: translate(-80px, -120px) scale(1.15);
+                opacity: 0.9;
+            }
+            40% {
+                transform: translate(100px, -50px) scale(0.95);
+                opacity: 0.7;
+            }
+            60% {
+                transform: translate(-50px, 80px) scale(1.1);
+                opacity: 0.85;
+            }
+            80% {
+                transform: translate(70px, -70px) scale(0.9);
+                opacity: 0.75;
+            }
+        }
+
+        .info {
+            position: relative;
+            z-index: 10;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .test-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px auto;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-3d">
+        <!-- Animated Gradient Orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="info">
+        <h1>🔮 Orb Test Page</h1>
+        <div class="test-box">
+            <p><strong>If you can see glowing, moving orbs in the background, they're working!</strong></p>
+            <p>✨ Orb 1: Blue/Purple (top-left)</p>
+            <p>💜 Orb 2: Purple (bottom-right)</p>
+            <p>🌸 Orb 3: Pink (center)</p>
+            <p style="margin-top: 20px;">They should be moving slowly in different directions.</p>
+        </div>
+        <p><a href="Weather.html" style="color: white; text-decoration: underline;">← Back to Weather App</a></p>
+    </div>
+    <script src="Background3D.js"></script>
+</body>
+</html>

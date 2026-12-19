@@ -1,0 +1,1178 @@
+/* ==============================================================================
+   ASYNC/AWAIT COMPREHENSIVE STYLING
+   Modern, Clean Design with Purple Gradient Theme
+   ============================================================================== */
+
+/* ==============================================================================
+   GLOBAL STYLES & RESET
+   ============================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==============================================================================
+   HEADER SECTION
+   ============================================================================== */
+
+.header {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    margin-bottom: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeInDown 0.8s ease;
+}
+
+.header h1 {
+    font-size: 3.5em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.4em;
+    color: #666;
+    font-weight: 300;
+}
+
+/* ==============================================================================
+   SECTION STYLES
+   ============================================================================== */
+
+section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.8s ease;
+}
+
+section h2 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.section-description {
+    font-size: 1.2em;
+    color: #555;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==============================================================================
+   FEATURES GRID
+   ============================================================================== */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+}
+
+.feature-card .icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.feature-card p {
+    font-size: 1em;
+    opacity: 0.95;
+}
+
+/* ==============================================================================
+   SYNTAX BOX
+   ============================================================================== */
+
+.syntax-box {
+    background: #f8f9fa;
+    border-left: 5px solid #667eea;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 30px 0;
+}
+
+.syntax-box h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+/* ==============================================================================
+   EVOLUTION SECTION
+   ============================================================================== */
+
+.evolution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.evolution-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.evolution-card:hover {
+    transform: translateY(-5px);
+}
+
+.evolution-card.bad {
+    border-color: #e74c3c;
+}
+
+.evolution-card.better {
+    border-color: #f39c12;
+}
+
+.evolution-card.best {
+    border-color: #27ae60;
+    box-shadow: 0 15px 40px rgba(39, 174, 96, 0.3);
+}
+
+.evolution-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.evolution-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.evolution-badge.old {
+    background: #e74c3c;
+    color: white;
+}
+
+.evolution-badge.better {
+    background: #f39c12;
+    color: white;
+}
+
+.evolution-badge.best {
+    background: #27ae60;
+    color: white;
+}
+
+.evolution-header h3 {
+    font-size: 1.8em;
+    color: #333;
+}
+
+.problems {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.problem {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+.problems.success .problem {
+    background: #f39c12;
+}
+
+.problems.best .problem {
+    background: #27ae60;
+}
+
+/* ==============================================================================
+   INTERACTIVE DEMO SECTION
+   ============================================================================== */
+
+.demo-section {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+}
+
+.demo-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.demo-btn {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.demo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.demo-btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.demo-btn.parallel {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.demo-btn.error {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+}
+
+.demo-btn.secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.demo-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ==============================================================================
+   TASK VISUALIZER
+   ============================================================================== */
+
+.task-visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.task-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 3px solid #e0e0e0;
+    position: relative;
+}
+
+.task-box .task-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.task-box h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.task-box p {
+    color: #777;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.task-status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin: 15px 0;
+    background: #f8f9fa;
+    color: #666;
+}
+
+.task-box.running {
+    border-color: #f39c12;
+    box-shadow: 0 15px 40px rgba(243, 156, 18, 0.4);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.task-box.running .task-status {
+    background: #f39c12;
+    color: white;
+}
+
+.task-box.completed {
+    border-color: #27ae60;
+    box-shadow: 0 15px 40px rgba(39, 174, 96, 0.4);
+}
+
+.task-box.completed .task-status {
+    background: #27ae60;
+    color: white;
+}
+
+.task-box.failed {
+    border-color: #e74c3c;
+    box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+    animation: shake 0.5s ease;
+}
+
+.task-box.failed .task-status {
+    background: #e74c3c;
+    color: white;
+}
+
+.arrow {
+    font-size: 3em;
+    color: #667eea;
+    font-weight: bold;
+}
+
+/* ==============================================================================
+   AWAIT INDICATOR
+   ============================================================================== */
+
+.await-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #667eea;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.await-indicator.active {
+    opacity: 1;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* ==============================================================================
+   PROGRESS BAR
+   ============================================================================== */
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.task-box.running .progress-fill {
+    background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+}
+
+.task-box.completed .progress-fill {
+    background: linear-gradient(90deg, #27ae60 0%, #229954 100%);
+}
+
+.task-box.failed .progress-fill {
+    background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+}
+
+/* ==============================================================================
+   CODE EXECUTION DISPLAY
+   ============================================================================== */
+
+.code-execution-display {
+    background: #2d3436;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.code-execution-display h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+#executing-code {
+    background: #1e272e;
+    padding: 25px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+#executing-code code {
+    color: #95afc0;
+    font-family: 'Courier New', monospace;
+    font-size: 1em;
+    line-height: 2;
+}
+
+#executing-code span {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+#executing-code span.highlight {
+    background: rgba(102, 126, 234, 0.3);
+    border-left: 4px solid #667eea;
+    transform: translateX(5px);
+}
+
+/* ==============================================================================
+   CONSOLE OUTPUT
+   ============================================================================== */
+
+.output-console {
+    background: #2d3436;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.output-console h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+#async-console-output {
+    background: #1e272e;
+    padding: 25px;
+    border-radius: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+}
+
+.console-message {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid transparent;
+    animation: fadeIn 0.3s ease;
+}
+
+.console-message.info {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+    border-color: #3498db;
+}
+
+.console-message.success {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+    border-color: #27ae60;
+}
+
+.console-message.error {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.console-message .timestamp {
+    opacity: 0.7;
+    margin-right: 10px;
+}
+
+/* ==============================================================================
+   TIMING DISPLAY
+   ============================================================================== */
+
+.timing-display {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+}
+
+.timing-display h3 {
+    color: #667eea;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.timeline-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.timeline-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-item strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1.1em;
+}
+
+.timeline-item span {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.timeline-bar {
+    height: 30px;
+    border-radius: 15px;
+    margin-top: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.timeline-bar.sequential {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.timeline-bar.parallel {
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* ==============================================================================
+   EXPLANATION SECTION
+   ============================================================================== */
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.explanation-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #667eea;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.explanation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+}
+
+.card-number {
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+.explanation-card h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    margin-top: 10px;
+    font-size: 1.4em;
+}
+
+.explanation-card p {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+/* ==============================================================================
+   PATTERNS SECTION
+   ============================================================================== */
+
+.patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.pattern-card {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #667eea;
+    transition: transform 0.3s ease;
+}
+
+.pattern-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+}
+
+.pattern-card h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.pattern-card p {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* ==============================================================================
+   COMPARISON TABLE
+   ============================================================================== */
+
+.comparison-table-wrapper {
+    overflow-x: auto;
+    margin: 40px 0;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.comparison-table th {
+    padding: 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.comparison-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.comparison-table tbody tr:hover {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.comparison-table td:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.rating-bad {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.rating-good {
+    color: #f39c12;
+    font-weight: 600;
+}
+
+.rating-best {
+    color: #27ae60;
+    font-weight: 600;
+}
+
+/* ==============================================================================
+   EXAMPLES SECTION
+   ============================================================================== */
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.example-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #667eea;
+}
+
+.example-card h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+/* ==============================================================================
+   BEST PRACTICES
+   ============================================================================== */
+
+.practices-list {
+    margin: 40px 0;
+}
+
+.practice-item {
+    display: flex;
+    gap: 25px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.practice-item:hover {
+    transform: translateX(10px);
+}
+
+.practice-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5em;
+    flex-shrink: 0;
+}
+
+.practice-content h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.practice-content p {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.code-comparison {
+    display: grid;
+    gap: 15px;
+}
+
+.bad-code,
+.good-code {
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.bad-code {
+    background: rgba(231, 76, 60, 0.1);
+    border-left: 4px solid #e74c3c;
+}
+
+.bad-code strong {
+    color: #e74c3c;
+}
+
+.good-code {
+    background: rgba(39, 174, 96, 0.1);
+    border-left: 4px solid #27ae60;
+}
+
+.good-code strong {
+    color: #27ae60;
+}
+
+.bad-code code,
+.good-code code {
+    display: block;
+    margin-top: 10px;
+    color: #333;
+}
+
+/* ==============================================================================
+   TAKEAWAYS SECTION
+   ============================================================================== */
+
+.takeaways-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.takeaway {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.takeaway:hover {
+    transform: translateX(10px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+}
+
+.takeaway-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2em;
+    flex-shrink: 0;
+}
+
+.takeaway p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05em;
+}
+
+.takeaway strong {
+    color: #667eea;
+}
+
+/* ==============================================================================
+   CODE BLOCKS
+   ============================================================================== */
+
+pre {
+    background: #2d3436;
+    padding: 25px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+code {
+    color: #95afc0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+p code,
+li code {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* ==============================================================================
+   FOOTER
+   ============================================================================== */
+
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    margin-top: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.footer p {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.copyright {
+    color: #999;
+    font-size: 0.95em;
+}
+
+/* ==============================================================================
+   ANIMATIONS
+   ============================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* ==============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================== */
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 15px;
+    }
+    
+    section {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5em;
+    }
+    
+    .subtitle {
+        font-size: 1.1em;
+    }
+    
+    section h2 {
+        font-size: 2em;
+    }
+    
+    section {
+        padding: 30px 20px;
+    }
+    
+    .features-grid,
+    .evolution-grid,
+    .explanation-grid,
+    .patterns-grid,
+    .examples-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .task-visualizer {
+        flex-direction: column;
+    }
+    
+    .arrow {
+        transform: rotate(90deg);
+        font-size: 2em;
+    }
+    
+    .demo-controls {
+        flex-direction: column;
+    }
+    
+    .demo-btn {
+        width: 100%;
+    }
+    
+    .practice-item {
+        flex-direction: column;
+    }
+    
+    .comparison-table {
+        font-size: 0.9em;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 40px 15px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .subtitle {
+        font-size: 1em;
+    }
+    
+    section h2 {
+        font-size: 1.6em;
+    }
+    
+    .section-description {
+        font-size: 1em;
+    }
+    
+    .task-box {
+        width: 100%;
+    }
+    
+    pre {
+        padding: 15px;
+        font-size: 0.85em;
+    }
+    
+    code {
+        font-size: 0.85em;
+    }
+}
+
+/* ==============================================================================
+   SCROLLBAR STYLING
+   ============================================================================== */
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* ==============================================================================
+   UTILITY CLASSES
+   ============================================================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
