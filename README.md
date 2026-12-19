@@ -58,6 +58,6 @@ This repository is a record of practice, experiments, and projects as I keep
 building my front-end skills. I plan to continue improving the projects,
 accessibility, responsive layouts, and code organization as I learn.
 
-For more of my work, visit my [GitHub profile](https://github.com/2007-RPS).
+For more of my work, visit my [GitHub profile](https://github.com/rudrasingh-io).
 
 
