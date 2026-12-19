@@ -1,0 +1,40 @@
+.dropdown button {
+    background-color: #534caf;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    /* when hovering over the button cursor changes to pointer */
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+    /* to position the dropdown content absolutely within this container */
+}
+.dropdown a{
+    display :block;
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    background-color: #f1f1f1;
+    transition: background-color 0.3s;
+}
+.dropdown .content {
+    display: none;
+    position: absolute;
+    /* will not push other content */
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+.dropdown:hover .content {
+    display: block;
+}
+.dropdown:hover button {
+    background-color: #b7569b;
+}
+.dropdown a:hover {
+    background-color: #ddd;
+}

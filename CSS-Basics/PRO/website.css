@@ -1,0 +1,96 @@
+* {
+    box-sizing: border-box;
+    /* box sizing model is used to include padding and border in element's total width and height */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+main {
+    padding: 20px;
+}
+header {
+    background-color: #333;
+    color: rgb(219, 45, 45);
+    padding: 10px 0;
+    text-align: center;
+}
+.navbar ul {
+    list-style-type: none;
+    background-color: #333;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333;
+}
+.navbar li{
+    display: block;
+    color: rgb(47, 19, 72);
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+.navbar li:hover {
+    background-color: #914f6f;
+}
+.navbar li {
+    float: left;
+}
+aside {
+    width: 200px;
+    float: left;
+    padding: 20px;
+    background-color: #f4f4f4;
+    height: calc(100vh - 120px); /* Full height minus header and footer */
+    box-sizing: border-box;
+}
+article {
+    margin-left: 220px; /* Width of the aside + some margin */
+    padding: 20px;
+}   
+article h2 {
+    color: #333;
+}
+section {
+    margin-bottom: 20px;
+}
+section h3 {
+    color: #666;
+}
+p {
+    text-align: center;
+    font-size: 18px;
+}
+footer {
+    background-color: #333;
+    color: rgb(40, 100, 73);
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+footer p {
+    color: #d2b338;
+    text-decoration: none;
+}
+footer p:hover {
+    text-decoration: underline;
+}
+/* Additional styles can be added here */
+/* for mobile devices we need to adjust the layout */
+
+
+/* This is  Responsive Styles/CSS */
+@media (max-width: 768px)
+/* if the width of the viewport is less than 768px we will change the layout */
+ {
+    aside {
+        width: 100%;
+        float: none;
+    }
+    article {
+        margin-left: 0;
+    }
+}

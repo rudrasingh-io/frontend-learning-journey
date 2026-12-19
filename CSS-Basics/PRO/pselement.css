@@ -1,0 +1,57 @@
+/* ========== FIRST LETTER PSEUDO-ELEMENT ========== */
+/* Styles the first letter of h1 element - creates drop cap effect */
+h1::first-letter{
+    color: red;                    /* Makes first letter red */
+    font-size: 200%;              /* Makes it twice as large */
+    font-weight: bold;            /* Makes it bold */
+    text-shadow: 2px 2px 5px grey; /* Adds shadow effect */
+    font-family: Arial, sans-serif; /* Sets font family */
+    text-transform: uppercase;     /* Makes it uppercase */
+    margin-right: 5px;            /* Adds space after the letter */
+    float: left;                  /* Floats it to create drop cap */
+    line-height: 1;               /* Adjusts line height */
+}
+
+/* ========== FIRST LINE PSEUDO-ELEMENT ========== */
+/* Styles only the first line of paragraph text */
+p::first-line{
+    font-weight: bold;            /* Makes first line bold */
+    font-size: 120%;              /* Makes it slightly larger */
+    color: blue;                  /* Makes it blue */
+    text-transform: uppercase;     /* Makes it uppercase */
+    letter-spacing: 1px;          /* Adds space between letters */
+}
+
+/* ========== SELECTION PSEUDO-ELEMENT ========== */
+/* Styles text when user selects/highlights it */
+p::selection{
+    background-color: yellow;     /* Yellow highlight background */
+    color: black;                 /* Black text color when selected */
+}
+
+/* ========== GENERAL BEFORE PSEUDO-ELEMENT ========== */
+/* Adds heart emoji before each list item */
+#Fruit li::before{
+    content: "❤️ ";              /* Inserts heart emoji before text */
+}
+
+/* ========== GENERAL AFTER PSEUDO-ELEMENT ========== */
+/* Adds checkmark after each list item */
+#Fruit li::after{
+    content: " ✔️";              /* Inserts checkmark after text */
+}
+
+/* ========== SPECIFIC FRUIT EMOJIS ========== */
+/* These override the general heart emoji for specific fruits */
+#apple::before{
+    content:"🍎 ";               /* Apple emoji for apple item */
+}
+
+#banana::before{
+    content:"🍌 ";               /* Banana emoji for banana item */
+}
+
+/* ✅ FIXED: Corrected spelling from 'cerry' to 'cherry' */
+#cherry::before{
+    content:"🍒 ";               /* Cherry emoji for cherry item */
+}

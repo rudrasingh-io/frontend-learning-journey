@@ -1,0 +1,46 @@
+/* External CSS file - styles.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    border-bottom: 3px solid #4CAF50;
+    padding-bottom: 10px;
+}
+
+.external-style {
+    background-color: lightgreen;
+    padding: 20px;
+    margin: 10px 0;
+    border: 2px solid green;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.external-style h2 {
+    color: darkgreen;
+    margin-top: 0;
+}
+
+.external-style p {
+    color: #2d5a2d;
+}
+
+/* Additional styling for better presentation */
+div {
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+ol {
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+}

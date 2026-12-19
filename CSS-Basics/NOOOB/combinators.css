@@ -1,0 +1,28 @@
+.container {
+    border: 10px solid black;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.container p {
+    border: 5px solid blue;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+.container > p {
+    border-color: green;
+    background-color: yellowgreen;
+}
+.container ~ p {
+    border-color: 10px solid red;
+    border-radius: 10px;
+    border-width: 20px;
+    border-color: black;
+    background-color: grey;
+    margin-left: 30px;
+    padding: 10px;
+    display: inline-block;
+
+}

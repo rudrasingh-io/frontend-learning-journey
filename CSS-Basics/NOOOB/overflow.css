@@ -1,0 +1,46 @@
+#box1{
+    border: 1px solid black;
+    height: 100px;
+    overflow: hidden;
+    /* overflow: hidden;  Content is clipped and any overflow is not visible. but when you copy the content whole contents gets copy */
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px grey;
+    padding: 10px;
+}
+#box2{
+    border: 1px solid black;
+    height: 100px;
+    overflow: scroll;
+    /* overflow: scroll; Content is clipped and a scrollbar is added to see the rest of the content */
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px grey;
+    padding: 10px;
+}
+#box3{
+    border: 1px solid black;
+    height: 100px;
+    overflow: auto;
+    /* overflow: auto; Content is clipped and a scrollbar is added to see the rest of the content only when necessary */
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px grey;
+    padding: 10px;
+}
+#box4{
+    border: 1px solid black;
+    height: 100px;
+    overflow: visible;
+    /* overflow: visible; Content is not clipped and it may be rendered outside the element's box */
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px grey;
+    padding: 10px;
+}
+#box5{
+    border: 1px solid black;
+    height: 100px;
+    width: 200px;
+    overflow-wrap: break-word;
+    /* overflow-wrap: break-word; To prevent overflow, it breaks long words and wraps them onto the next line */
+    border-radius: 5px;
+    box-shadow: 10px 10px 5px grey;
+    padding: 10px;
+}

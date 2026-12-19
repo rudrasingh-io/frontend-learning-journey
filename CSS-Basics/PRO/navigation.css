@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+main {
+    padding: 20px;
+} 
+
+
+h1{
+    text-align: center;
+    color: blue;
+}
+ .navbar ul {
+    list-style-type: none;
+    background-color: #333;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* overflow hidden to contain floated elements */
+    background-color: #333;
+} 
+ .navbar a{
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+} 
+.navbar a:hover {
+    background-color: #914f6f;
+} 
+.navbar li {
+    float: left;
+} 

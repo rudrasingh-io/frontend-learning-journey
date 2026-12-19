@@ -1,0 +1,41 @@
+#para1 {
+    color: blue;
+    font-size: 20px;
+    font-family: verdana, arial;
+    /* if a font verdana is not displayed by browser ,it will dislay arial front  */
+} 
+#para2 {
+    color: green;
+    font-family: "Bitcount Grid Double";
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
+    border-style : dashed;
+    border-width: 2px;
+    border-color:black;
+    border-radius: 15px;
+}
+#para3 {
+    color: red;
+    font-size: 16px;
+     font-family: "Poppins";
+    text-decoration: underline;
+    border-style: solid;
+    border-width: 4px;
+    border-color: brown;
+}
+#para4 {
+    color: purple;
+    font-size: 14px;
+    font-style: oblique;
+}
+#para5 {
+    color: orange;
+    font-size: 12px;
+    font-weight: lighter;
+    text-decoration: line-through;
+    border-bottom: 5px solid black;
+    border-top: 5px solid yellow;
+    border-left: 5px solid purple;
+    border-right: 5px solid blue;
+}

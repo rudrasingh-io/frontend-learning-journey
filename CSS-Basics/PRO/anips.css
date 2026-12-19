@@ -1,0 +1,27 @@
+#box{
+    width: 100px;
+    height: 50px;
+    padding: 10px;
+    margin: 10px;
+    border: 2px solid black;
+    font-size: 20px;
+    color: white;
+    border-radius: 10px;
+    background: red;
+    text-align: center;
+}
+#box:hover{
+    background: black;
+    cursor: pointer;
+    animation-name: glow;
+    animation-duration: 2s;
+}
+@keyframes glow{
+    0%{box-shadow: 0 0 5px rgb(1, 47, 252);}
+    50%{box-shadow: 0 0 20px rgb(132, 255, 8);}
+    100%{box-shadow: 0 0 5px rgb(255, 72, 0);}
+}
+#box:active{
+    transform: scale(1.5);
+    background: green;
+}

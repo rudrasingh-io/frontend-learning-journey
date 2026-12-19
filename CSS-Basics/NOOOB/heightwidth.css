@@ -1,0 +1,35 @@
+*{
+    box-sizing: border-box;
+    /* This makes sure that padding and border are included in the total width and height of the element */
+
+}
+
+/* '*'=is for all elements */
+.container{
+    background-color: grey;
+    /* we can't see the container because all our space is oucpied bt our box */
+    height: 100vh;
+    /* This will make the container take up the full height of the viewport */
+}
+.box{
+    background-color: lightblue;
+    border: 1px solid black;
+    height:auto;
+    width: 50%;
+    /* will take up 50% of the parent container's width */
+
+    float:left;
+    /* will make the boxes stack next to each other but our border takes the space */
+
+
+    padding: 10px;
+    /* Padding will create space inside the box, pushing the content away from the edges */
+
+    max-width: 30%;
+    /* This will ensure that the box does not exceed 30% of the parent container's width so, our width will be limited to 30% not 50% as declared above */
+
+    min-height: 50%;
+    /* This will ensure that the box is at least 50% of the parent container's height */
+    margin: 10px;
+    /* This will create space outside the box, pushing other elements away */
+}

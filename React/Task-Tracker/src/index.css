@@ -1,0 +1,221 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #2d3748;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.todo-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+h1 {
+  color: #4a5568;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  background: linear-gradient(120deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  position: relative;
+}
+
+/* Add a subtle animation to the heading */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+h1 {
+  animation: gradientFlow 3s ease infinite;
+  background-size: 200% auto;
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.input-section input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  outline: none;
+}
+
+.filters button {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #667eea;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.filters button:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+li {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.priority-high {
+  border-left: 4px solid #f56565;
+  background: linear-gradient(to right, rgba(245, 101, 101, 0.1), transparent);
+}
+
+.priority-medium {
+  border-left: 4px solid #ed8936;
+  background: linear-gradient(to right, rgba(237, 137, 54, 0.1), transparent);
+}
+
+.priority-low {
+  border-left: 4px solid #48bb78;
+  background: linear-gradient(to right, rgba(72, 187, 120, 0.1), transparent);
+}
+
+.category-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f7fafc;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+select {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #4a5568;
+}
+
+select:hover {
+  border-color: #667eea;
+}
+
+/* Enhanced animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+li {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Add a nice box shadow to completed tasks */
+li span[style*="line-through"] {
+  color: #a0aec0;
+  text-decoration-color: #667eea;
+}
+
+/* Add hover effects to input fields */
+input:hover {
+  border-color: #a3bffa;
+}
+
+/* Add responsive design improvements */
+@media (max-width: 768px) {
+  .todo-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  li {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+}

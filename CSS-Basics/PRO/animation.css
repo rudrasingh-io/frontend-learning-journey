@@ -1,0 +1,156 @@
+body{
+    background-color: black;
+}
+#box1{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: slideleft;
+    animation-duration: 2s;
+    animation-iteration-count: 2;
+    animation-direction: alternate;
+    /* animation will be performed two times and in alternate direction */
+    animation-timing-function: ease-in-out;
+    /* animation will start slowly and end slowly */
+
+    animation-play-state: running;
+    /* animation will run usefull funtion when using javascript */
+
+    animation-timing-function: steps(5);
+    /* animation will run in 5 steps usefull function when using javascript */
+}
+
+@keyframes slideleft{
+    from{
+        transform: translateX(100px);
+    }
+} 
+#box2{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: slideright;
+    animation-duration: 2s;
+}
+
+@keyframes slideright{
+    to{
+        transform: translateX(100px);
+    }
+} #box3{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: slideup;
+    animation-duration: 2s;
+}
+
+@keyframes slideup{
+    from{
+        transform: translateY(100px);
+    }
+    to{
+        transform: translateY(0);
+    }
+} #box4{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: slidedown;
+    animation-duration: 2s;
+}
+
+@keyframes slidedown{
+    from{
+        transform: translateY(0);
+    }
+    to{
+        transform: translateY(100px);
+    }
+} #box5{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: rotate;
+    animation-duration: 2s;
+}
+
+@keyframes rotate{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+#box6{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: rorate50;
+    animation-duration: 2s;
+}
+
+@keyframes rorate50{
+   50%{
+        transform: rotateZ(360deg);
+    }
+    /* will rotate half on z-axis 2 times  */
+} #box7{
+    width: 50px;
+    height: 50px;
+    background: red;
+    font-size: 3em;
+    text-align: center;
+    animation-name: glow;
+    animation-duration: 2s;
+    animation-iteration-count: 2;
+    /* animation will be performed two times */
+    animation-timing-function: linear;
+    /* animation will start and end at same speed */
+}
+@keyframes rotate2{
+    25%{
+        transform: rotateZ(360deg);
+    }
+}
+@keyframes grow{
+    50%{
+        transform: scale(2,2);
+        /* 2-x axis, 2-y axis */
+    }
+}
+@keyframes shrink{
+    50%{
+        transform: scale(0.5,0.5);
+    }
+}
+@keyframes fade{
+   50%{
+        opacity: 0;
+    }
+}
+@keyframes colourchange{
+    0%{background-color: red;}
+    25%{background-color: yellow;}
+    50%{background-color: blue;}
+    75%{background-color: green;}
+    100%{background-color: red;}
+}
+@keyframes glow{
+    50%{
+        box-shadow: 0 0 20px 10px yellow;
+    }
+}

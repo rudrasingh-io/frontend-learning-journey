@@ -1,0 +1,64 @@
+#first{
+    background-color: red;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* can apply width, height, padding, margin, border */
+}
+#second{
+    background-color: yellow;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* cannot apply width, height, padding, margin, border */
+
+    /* do will use display: inline-block; */
+    display: block;
+}
+#third{
+    background-color: blue;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* cannot apply width, height, padding, margin, border */
+
+    /* do will use display: inline; */
+    display: inline;
+}
+#fourth{
+    background-color: green;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* cannot apply width, height, padding, margin, border */
+
+    /* do will use display: inline; */
+    display: inline;
+}
+
+#fifth{
+    background-color: purple;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* can apply width, height, padding, margin, border */
+
+    /* do will use display: inline-block; */
+    display: inline-block;
+}
+#sixth{
+    background-color: orange;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+    /* can apply width, height, padding, margin, border */
+
+    /* do will use display: inline-block; */
+    display: inline-block;
+    /* visibility:hidden; will hide the element but still take up space */
+    visibility: hidden;
+
+    /* visibility:visible; will show the element */
+    
+    /* visibility:none; will remove the element and not take up space */
+}

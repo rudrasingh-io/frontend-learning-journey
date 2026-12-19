@@ -1,0 +1,56 @@
+#div1 {
+    background-color: lightblue;
+    height: 100px;
+    width: 100px;
+    border: 2px solid blue;
+    position: relative;
+    top: 20px;
+    /* will push 20px down from its original position */
+    left: 20px;
+}
+
+#div2 {
+    background-color: blueviolet;
+    height: 50px;
+    width: 50px;
+    border: 2px solid red;
+    position: absolute;
+    /* will position 40px down from its nearest positioned ancestor i.e from #div1 */
+    top: 40px;
+    /* will position 40px down from its nearest positioned ancestor */
+    left: 40px;
+}
+
+#div3 {
+    background-color: lightgreen;
+    height: 100px;
+    width: 100px;
+    border: 2px solid purple;
+    border-width: 5px;
+    border-radius: 10px;
+    border-bottom-style: none;
+    position: fixed;
+    /* the box will always stay in the same place even if the page is scrolled */
+    bottom: 0px;
+    right: 0px;
+    /* will be positioned 0px from the bottom and right of the viewport i.e. the browser window in right bottom corners */
+}
+#div4 {
+    background-color: orange;
+    height: 100px;
+    width: 100px;
+    border: 2px solid brown;
+    position: sticky;
+    /* will according to scroll bar */
+   /* when u scrool den the web browser will catch this element */
+   top:0px;
+   /* will be positioned 0px from the top of the viewport */
+}
+#div5 {
+    background-color: yellow;
+    height: 100px;
+    width: 100px;
+    border: 2px solid black;
+    position: static;
+    /* default position */
+}

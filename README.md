@@ -10,30 +10,41 @@ browser APIs, and React.
 | --- | --- |
 | [BASICS](BASICS/) | Variables, data types, operators, conditions, input, and introductory JavaScript |
 | [BEGINNER](BEGINNER/) | Functions, arrays, loops, and small interactive projects such as the [Dice demo](BEGINNER/Dice.html) and [Number Guessing Game](BEGINNER/numguess.html) |
+| [HTML-Basics](HTML-Basics/) | HTML structure, forms, links, lists, and tables |
+| [CSS-Basics](CSS-Basics/) | Selectors, layout, flexbox, positioning, transitions, and animation |
 | [Pro](Pro/) | DOM selection, events, class lists, image sliders, and browser-based projects |
 | [ToPro](ToPro/) | DOM and asynchronous JavaScript examples, guides, and reference notes |
 | [Pro+](<Pro+/>) | Promises, `async`/`await`, Fetch, JSON, and the [Weather App](<Pro+/Weather.html>) |
 | [VETRANE](VETRANE/) | Objects, classes, inheritance, closures, dates, and timers |
-| [Render-List](Render-List/) | A React and Vite starter for practicing components, state, and the development workflow |
+| [React](React/) | Focused React practice apps: tasks, a clock, a color picker, and list rendering |
+| [Render-List](Render-List/) | An early React and Vite starter project |
 
 Most examples are standalone HTML pages paired with JavaScript and, where
-needed, CSS. Open an HTML file in a browser to explore it. The React project
-uses the local development server described below.
+needed, CSS. Open an HTML file in a browser to explore it. Each React app uses
+its own Vite development server.
 
-## Run the React project
+## Run a React app
 
 ```bash
-cd Render-List
+cd React/Task-Tracker
 npm install
 npm run dev
 ```
 
-Useful checks from the `Render-List` directory:
+Run `npm run lint` and `npm run build` from that app's directory to check it.
+The same scripts are available in the other React demos.
 
-```bash
-npm run lint
-npm run build
-```
+## Explore the React demos
+
+- [Task Tracker](React/Task-Tracker/README.md) — task categories, priorities, filters, editing, and local storage
+- [Digital Clock](React/Digital-Clock/README.md) — live time, date, time zone, and seconds toggle
+- [Color Picker](React/Color-Picker/README.md) — controlled color input and live preview
+- [List Rendering](React/List-Rendering/README.md) — render, filter, and sort data through reusable components
+
+## Explore the HTML and CSS examples
+
+The [HTML examples](HTML-Basics/) and [CSS examples](CSS-Basics/) are small
+standalone lessons. Each folder README links to representative files.
 
 ## Weather app setup
 

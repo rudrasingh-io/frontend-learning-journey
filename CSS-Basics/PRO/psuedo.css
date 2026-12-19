@@ -1,0 +1,49 @@
+a:link {
+    color: red;
+    text-decoration: none;
+}
+
+a:hover {
+    color: green;
+    text-decoration: underline;
+    font-size: 1.1em;
+}
+a:active {
+    /* active is when you hold down the mouse button */
+    color: purple;
+    font-size: 1.1em;
+}
+a:visited {
+    color: blue;
+}
+  li:hover {
+    background-color: lightgrey;
+}
+li:not(:hover) {
+    background-color: palevioletred;
+} 
+
+li:nth-child(even) {
+    background-color: orange;
+    font-weight: bold;
+    font-size: 1.2em;
+    /* will not do for <li> elements that are not the second child */
+}
+div{
+    border: 5px solid black;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    background-color: lightgrey;
+    display: inline-block;
+}
+.container p{
+    color: blue;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-decoration: underline;
+    display: none;
+}
+.container:hover p {
+    display: block;
+}

@@ -1,0 +1,107 @@
+#box1{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: translateX(50px);
+    /* will push the element 50px to the right */
+}
+#box2{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: rgb(128, 10, 128);
+    transform: rotate(20deg);
+    /* will rotate the element 20 degrees */
+}
+#box3{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: translateY(50px);
+}
+#box4{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: rotateZ(10deg);
+}
+#box5{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: scale(2);
+}
+#box6{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: skew(40deg);
+}
+#box7{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: translateX(50px) rotate(20deg) scale(1.5);
+}
+.box{
+     width: 100px;
+    height: 100px;
+    background-color: rgb(28, 21, 103);
+    border:5px solid black;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 100px;
+    color: white;
+    transform: translateX(50px) rotate(20deg) scale(0.5);
+
+}

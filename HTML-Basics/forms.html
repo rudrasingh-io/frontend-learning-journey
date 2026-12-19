@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FORMS</title>
+    <link rel = "icon" href="Sc.png" type="image/png">
+</head>
+<body>
+    <h1>FORMS IN HTML</h1>
+    <p>Forms are used to collect user input. They are created using the <code>&lt;form&gt;</code> element,
+    along with various input elements like <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, and <code>&lt;select&gt;</code>.</p>
+    <h2>Basic Form Structure</h2>
+    <!-- action attribute specifies where to send the form data -->
+    <!-- method attribute specifies the HTTP method to use -->
+    <!-- method post is used to submit form data when data is sensitive like passwords -->
+    <!-- method get is used to retrieve data from the server and should be used for non-sensitive data -->
+    <form action="/submit" method="post">
+     <!-- for attributes are used to associate labels with their corresponding input elements and also improve accessibility and make cursor navigation easier -->
+      <label for="name">Name:</label><br>
+      <!-- id attribute is used to uniquely identify the input element and associate it with its label
+       and IT WILL ALWAYS BE SAME AS FOR ATTRIBUTE -->
+
+       <!-- id attribute is used to uniquely identify the input element and associate it with its label -->
+
+      <input type="text" id="name" placeholder="Enter your name" name="name" required><br><br>
+      <!-- placeholder attribute specifies a short hint that describes the expected value of the input field -->
+
+      <!-- required attribute specifies that the input field must be filled out before submitting the form -->
+      <label for="email">Email:</label><br>
+
+      <!-- minlength attribute specifies the minimum length of the input field -->
+       <!-- id attribute is used to uniquely identify the input element and associate it with its label that is email -->
+      <input type="email" id="email" placeholder="student@example.com" minlength="6" name="email" required><br><br>
+     <!-- type email is used to validate the input as an email address that is @xtz.com-->
+
+     <label for="passwords">Password:</label><br>
+     <input type="password" id="passwords" minlength="8" name="passwords" required><br><br>
+     <!-- type password is used to hide the input characters for security purposes that is **** -->
+
+     <label for ="phone">Phone Number:</label><br>
+     <input type="tel" id="phone" placeholder="+91- 123-4567890" pattern="[+]{1}[0-9]{2}-[0-9]{3}-[0-9]{4}" name="phone" required><br><br>
+        <!-- type tel is used to validate the input as a telephone number -->
+        <!-- pattern attribute specifies a regular expression that the input field's value must match -->
+        <!-- pattern is [+]{1}[0-9]{2}-[0-9]{3}-[0-9]{4}
+         which means it must start with a '+' followed by 2 digits the - followed by 3 digits then - followed by 4 digits the syntax is
+         [pattern] -->
+
+     <label for="message">Message:</label><br>
+     <!-- maxlength attribute specifies the maximum length of the input field -->
+     <!-- rows attribute specifies the number of visible text lines for the textarea -->
+      <!-- textarea element is used for multi-line text input -->
+     <textarea id="message" name="message" rows="4" cols="50" required></textarea><br><br>
+
+     <input type="reset"> <br><br>
+     <!-- reset button is used to clear all the input fields in the form -->
+     <input type="submit" value="Submit">
+     <!-- submit button is used to submit the form data to the server -->
+
+    </form>
+</body>
+</html>

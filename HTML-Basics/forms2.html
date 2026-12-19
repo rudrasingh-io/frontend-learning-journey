@@ -1,0 +1,84 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>more forms </title>
+    <link rel = "icon" href="Sc.png" type="image/png">
+</head>
+<body>
+    <h1>more forms</h1>
+    <p>Here are some additional form elements you can use:</p>
+
+    <h2>Checkboxes</h2>
+    <form>
+        <label for="subscribe">Subscribe to newsletter:</label>
+                <!-- name attribute is used to group radio buttons -->
+        <!-- The value attribute specifies the value to be sent to the server when the form is submitted -->
+         <!-- by using name attribute user can select only one option -->
+        <input type="checkbox" id="subscribe" name="subscribe"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <br><br> <hr>
+        <h2>TEXTAREA</h2>
+
+    <form>
+        <label for="COMMENTS">Comments:</label>
+        <textarea id ="COMMENTS" name="COMMENTS" rows="4" cols="50" required></textarea><br><br>
+    </form>
+    
+
+    <h2>Radio Buttons</h2>
+    <form>
+        <label for="gender">Gender:</label><br>
+        <!-- name attribute is used to group radio buttons -->
+        <!-- The value attribute specifies the value to be sent to the server when the form is submitted -->
+         <!-- by using name attribute user can select only one option -->
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label><br>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <h2>File Upload</h2>
+    <form>
+        <label for="file">Upload a file:</label>
+        <input type="file" id="file" name="file"><br><br>
+        <input type="submit" value="Submit">
+    </form> <br><br> <hr>
+
+    <h2 >IMAGE UPLOAD</h2>
+    <!-- action attribute specifies the URL to which the form data will be sent -->
+     <!-- method attribute specifies the HTTP method to use when sending form data -->
+      <!-- here enctype attribute is used to specify the type of content that is being sent to the server -->
+    <!-- enctype="multipart/form-data" is used for file uploads that include binary data -->
+     <!-- multipart/form-data means that the form can send files as well as text data, such as images ,data is send in parts "multipart" and then reassembled on the server  /formdata-->
+    <form action ="/upload" method="post" enctype="multipart/form-data">
+        <label for="image">Upload an image:</label>
+        <input type="file" id="image" name="image" accept="image/*"><br><br>
+        <!-- accept attribute is used to specify the types of files that the server accepts that is image/* means all image files -->
+
+        <label for="pngimage">Upload a PNG image:</label>
+        <input type="file" id="pngimage" name="pngimage" accept=".png"><br><br>
+
+        <!-- accept attribute is used to specify the types of files that the server accepts that is .png means only png files -->
+        <input type="submit" value="Submit">
+    </form>
+    <label for="bday">Birthday:</label>
+    <!-- The input element date is used to create a date picker for selecting a birthday -->
+    <input type="date" id="bday" name="bday"><br><br>
+
+    <label for="quantity">Quantity (between 1 and 5):</label>
+    </label>
+    <!-- The input element number is used to create a spinner for selecting a quantity -->
+
+     <!-- min and max attributes specify the range of valid values -->
+    <input type="number" id="quantity" name="quantity" min="1" max="5" value="1" required><br><br>
+    <!-- value attribute specifies the default value -->
+
+    <br><br> <hr>
+
+
+</body>
+</html>
+</html>
