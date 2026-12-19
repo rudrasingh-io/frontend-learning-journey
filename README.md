@@ -1,4 +1,4 @@
-# Front-End Learning Journey
+﻿# Front-End Learning Journey
 
 A growing collection of hands-on exercises and small projects documenting my
 journey with web development, from JavaScript fundamentals to DOM programming,
@@ -14,8 +14,8 @@ browser APIs, and React.
 | [CSS-Basics](CSS-Basics/) | Selectors, layout, flexbox, positioning, transitions, and animation |
 | [Pro](Pro/) | DOM selection, events, class lists, image sliders, and browser-based projects |
 | [ToPro](ToPro/) | DOM and asynchronous JavaScript examples, guides, and reference notes |
-| [Pro+](<Pro+/>) | Promises, `async`/`await`, Fetch, JSON, and the [Weather App](<Pro+/Weather.html>) |
-| [VETRANE](VETRANE/) | Objects, classes, inheritance, closures, dates, and timers |
+| [Pro-Plus](Pro-Plus/) | Promises, `async`/`await`, Fetch, JSON, and the [Weather App](Pro-Plus/Weather.html) |
+| [Advanced-JS](Advanced-JS/) | Objects, classes, inheritance, closures, dates, and timers |
 | [React](React/) | Focused React practice apps: tasks, a clock, a color picker, and list rendering |
 | [Render-List](Render-List/) | An early React and Vite starter project |
 
@@ -36,10 +36,10 @@ The same scripts are available in the other React demos.
 
 ## Explore the React demos
 
-- [Task Tracker](React/Task-Tracker/README.md) — task categories, priorities, filters, editing, and local storage
-- [Digital Clock](React/Digital-Clock/README.md) — live time, date, time zone, and seconds toggle
-- [Color Picker](React/Color-Picker/README.md) — controlled color input and live preview
-- [List Rendering](React/List-Rendering/README.md) — render, filter, and sort data through reusable components
+- [Task Tracker](React/Task-Tracker/README.md) â€” task categories, priorities, filters, editing, and local storage
+- [Digital Clock](React/Digital-Clock/README.md) â€” live time, date, time zone, and seconds toggle
+- [Color Picker](React/Color-Picker/README.md) â€” controlled color input and live preview
+- [List Rendering](React/List-Rendering/README.md) â€” render, filter, and sort data through reusable components
 
 ## Explore the HTML and CSS examples
 
@@ -50,7 +50,7 @@ standalone lessons. Each folder README links to representative files.
 
 The weather demo requires your own OpenWeatherMap API key. Enter it in the
 password field in the app; the project does not include or save a key. See the
-[API key setup guide](<Pro+/API_KEY_SETUP.md>) for details.
+[API key setup guide](Pro-Plus/API_KEY_SETUP.md) for details.
 
 ## Learning in progress
 
@@ -59,3 +59,4 @@ building my front-end skills. I plan to continue improving the projects,
 accessibility, responsive layouts, and code organization as I learn.
 
 For more of my work, visit my [GitHub profile](https://github.com/2007-RPS).
+
